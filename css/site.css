@@ -1091,21 +1091,23 @@ body[data-showing="projects"] .col--end .col-head { margin-right: calc((504px - 
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--paper-2) 80%, transparent), 0 -1px 0 color-mix(in srgb, var(--ink) 5%, transparent), 0 -14px 30px -24px rgba(18, 18, 18, .16);
 }
 .side__trust { margin-top: 30px; }
-/* two small cards above the glass, where the testimonial was: our Contra rating, and where to follow us */
-.side__proof > .side__cards { display: flex; flex-direction: column; gap: 8px; padding: 0 0 20px; border: 0; }
-.scard { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--ink) 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); text-decoration: none; transition: background .2s; }
-a.scard:hover, a.scard:focus-visible { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.scard__num { display: inline-flex; align-items: center; gap: 5px; font: 300 22px/1 var(--font-sans); letter-spacing: -0.03em; }
-.scard__num svg { width: 15px; height: 15px; color: #FF3600; }
-.scard__t { flex: 1; min-width: 0; font: 400 12.5px/1.35 var(--font-sans); color: var(--muted); }
-.scard--follow .scard__t { color: var(--ink); }
-.scard__go { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); transition: transform .25s var(--ease), background .2s, color .2s; }
-.scard__go svg { width: 11px; height: 11px; }
-a.scard:hover .scard__go { transform: rotate(-45deg); background: var(--ink); color: var(--paper); }
-.scard__socials { display: flex; gap: 6px; flex: none; }
-.scard__socials a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: background .2s, color .2s; }
-.scard__socials a:hover, .scard__socials a:focus-visible { background: var(--ink); color: var(--paper); }
-.scard__socials svg { width: 13px; height: 13px; }
+/* two sticky notes above the glass, where the testimonial was, in the notes' own pastels and with their slight tilt:
+   our Contra rating, and where to follow us */
+.side__proof > .side__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 0 22px; border: 0; }
+.scard { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 124px; min-width: 0; padding: 12px 12px 12px 14px; border-radius: var(--r-card); background: var(--bg); color: var(--fg); text-decoration: none; transform: rotate(-2deg); transition: transform .3s var(--spring); }
+.scard--follow { transform: rotate(1.6deg); }
+.scard:hover, .scard:focus-visible, .scard:focus-within { transform: translateY(-3px) rotate(0deg); }
+.scard__num { display: flex; align-items: center; gap: 5px; font: 500 30px/1 var(--font-sans); letter-spacing: -0.03em; }
+.scard__num svg { width: 16px; height: 16px; }
+.scard__t { font: 500 13px/1.35 var(--font-sans); letter-spacing: -0.01em; }
+.scard__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.scard__foot .scard__t { font-weight: 400; font-size: 12px; opacity: .75; }
+.scard__go, .scard__socials a { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); transition: transform .25s var(--ease), background .2s, color .2s; }
+.scard__go svg { width: 10px; height: 10px; }
+a.scard:hover .scard__go { transform: rotate(-45deg); background: var(--fg); color: var(--bg); }
+.scard__socials { display: flex; gap: 6px; }
+.scard__socials a:hover, .scard__socials a:focus-visible { background: var(--fg); color: var(--bg); }
+.scard__socials svg { width: 11px; height: 11px; }
 @media (max-height: 700px) { .side__proof > .side__cards { display: none; } }
 /* the note's colour carries on behind the glass, so the frost reads all the way down to the logos */
 .side__peek .card { position: relative; overflow: visible; }

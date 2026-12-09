@@ -464,12 +464,11 @@
     </div>
     <div class="side__proof">
       <div class="side__cards">
-        <a class="scard scard--contra" href="${CONTRA.href}" target="_blank" rel="noopener" aria-label="Rated ${CONTRA.rating} on Contra: see our reviews">
-          <span class="scard__num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg>${CONTRA.rating}</span>
-          <span class="scard__t">Rated on Contra</span>
-          <i class="scard__go">${icon.arrow}</i>
+        <a class="scard scard--contra tint-yellow" href="${CONTRA.href}" target="_blank" rel="noopener" aria-label="Rated ${CONTRA.rating} on Contra: see our reviews">
+          <span class="scard__num">${CONTRA.rating}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg></span>
+          <span class="scard__foot"><span class="scard__t">Rated on Contra</span><i class="scard__go">${icon.arrow}</i></span>
         </a>
-        <div class="scard scard--follow">
+        <div class="scard scard--follow tint-blue">
           <span class="scard__t">Follow us to see cool design</span>
           <span class="scard__socials">${SOCIALS.map((x) => `<a href="${x.href}" target="_blank" rel="noopener" aria-label="37degree on ${x.name}">${x.svg}</a>`).join('')}</span>
         </div>
