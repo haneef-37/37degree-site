@@ -1093,7 +1093,9 @@ body[data-showing="projects"] .col--end .col-head { margin-right: calc((504px - 
 .side__trust { margin-top: 30px; }
 /* two sticky notes above the glass, where the testimonial was, in the notes' own pastels and with their slight tilt:
    our Contra rating, and where to follow us */
-.side__proof > .side__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 0 22px; border: 0; }
+.scards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.side__proof > .scards { padding: 0 0 22px; border: 0; }
+.ag-intro .scards { max-width: 340px; margin: 18px 0 4px; }
 .scard { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 124px; min-width: 0; padding: 12px 12px 12px 14px; border-radius: var(--r-card); background: var(--bg); color: var(--fg); text-decoration: none; transform: rotate(-2deg); transition: transform .3s var(--spring); }
 .scard--follow { transform: rotate(1.6deg); }
 .scard:hover, .scard:focus-visible, .scard:focus-within { transform: translateY(-3px) rotate(0deg); }
@@ -1108,7 +1110,7 @@ a.scard:hover .scard__go { transform: rotate(-45deg); background: var(--fg); col
 .scard__socials { display: flex; gap: 6px; }
 .scard__socials a:hover, .scard__socials a:focus-visible { background: var(--fg); color: var(--bg); }
 .scard__socials svg { width: 11px; height: 11px; }
-@media (max-height: 700px) { .side__proof > .side__cards { display: none; } }
+@media (max-height: 700px) { .side__proof > .scards { display: none; } }
 /* the note's colour carries on behind the glass, so the frost reads all the way down to the logos */
 .side__peek .card { position: relative; overflow: visible; }
 .side__peek .card::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 112px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }

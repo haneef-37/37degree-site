@@ -437,8 +437,20 @@
 
   // the clients run past in a loop: two copies of the row side by side, so one picks up where the other ends
   const trustedRun = `<div class="trusted__run">${TRUSTED_ROWS.flat().map((n) => LOGOS.find((l) => l.name === n)).filter(Boolean).map((l) => logoHTML(l.src, 18)).join('')}</div>`;
+  // our Contra rating and where to follow us, as two sticky notes: at the foot of the sidebar, and in the intro on phones
+  const cardsHTML = `<div class="scards">
+        <a class="scard scard--contra tint-yellow" href="${CONTRA.href}" target="_blank" rel="noopener" aria-label="Rated ${CONTRA.rating} on Contra: see our reviews">
+          <span class="scard__num">${CONTRA.rating}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg></span>
+          <span class="scard__foot"><span class="scard__t">Rated on Contra</span><i class="scard__go">${icon.arrow}</i></span>
+        </a>
+        <div class="scard scard--follow tint-blue">
+          <span class="scard__t">Follow us to see cool design</span>
+          <span class="scard__socials">${SOCIALS.map((x) => `<a href="${x.href}" target="_blank" rel="noopener" aria-label="37degree on ${x.name}">${x.svg}</a>`).join('')}</span>
+        </div>
+      </div>`;
   const introCopy = `<h1>${HEADLINE}</h1>
     <p>${TAGLINE}</p>
+    ${cardsHTML}
     ${SHOW_LEGEND ? `<div class="legend"><span>${icon.note}Notes</span><span>${icon.folder}Work</span></div>` : ''}
     <div class="trusted"><span class="trusted__label">Trusted by</span><div class="trusted__strip">${trustedRun}${trustedRun.replace('class="trusted__run"', 'class="trusted__run" aria-hidden="true"')}</div></div>`;
 
@@ -463,16 +475,7 @@
       ${SHOW_LEGEND ? `<div class="legend"><button data-focus="note">${icon.note}Notes</button><button data-focus="work">${icon.folder}Work</button></div>` : ''}
     </div>
     <div class="side__proof">
-      <div class="side__cards">
-        <a class="scard scard--contra tint-yellow" href="${CONTRA.href}" target="_blank" rel="noopener" aria-label="Rated ${CONTRA.rating} on Contra: see our reviews">
-          <span class="scard__num">${CONTRA.rating}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg></span>
-          <span class="scard__foot"><span class="scard__t">Rated on Contra</span><i class="scard__go">${icon.arrow}</i></span>
-        </a>
-        <div class="scard scard--follow tint-blue">
-          <span class="scard__t">Follow us to see cool design</span>
-          <span class="scard__socials">${SOCIALS.map((x) => `<a href="${x.href}" target="_blank" rel="noopener" aria-label="37degree on ${x.name}">${x.svg}</a>`).join('')}</span>
-        </div>
-      </div>
+      ${cardsHTML}
       ${SHOW_SIDE_QUOTE && SIDE_QUOTE ? `<div class="side__peek">${cardHTML(SIDE_QUOTE)}</div>` : ''}
       <div class="side__pocket">
         <dl class="side__stats">${STUDIO_FACTS.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>
