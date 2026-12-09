@@ -21,7 +21,7 @@ window.CMS = {
    "date": "2024-08-05",
    "tbc": true,
    "type": "quote",
-   "title": "Design-led <em>growth</em> for Tech &amp; AI companies."
+   "title": "Creative <em>partners</em> for ambitious tech companies."
   },
   {
    "id": "puru-starts-the-studio-0d6c",

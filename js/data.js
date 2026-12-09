@@ -227,7 +227,7 @@ const EVENTS = [
     photos: ['assets/img/placeholder/start-1.jpg', 'assets/img/placeholder/start-2.jpg', 'assets/img/placeholder/start-3.jpg'],
     detail: 'A studio for founders who need design to move the business, not just decorate it. Small team, senior hands, shipped in days — not quarters.' },
   { id: 'q-design-led', date: '2024-08-05', type: 'quote', row: 4, span: 2,
-    title: 'Design-led <em>growth</em> for Tech &amp; AI companies.' },
+    title: 'Creative <em>partners</em> for ambitious tech companies.' },
   { id: 'puru', date: '2024-08-19', type: 'person', person: 'puru', row: 2, span: 3, highlight: true, tbc: true,
     photos: ['assets/img/placeholder/puru-1.jpg', 'assets/img/placeholder/puru-2.jpg', 'assets/img/placeholder/puru-3.jpg'],
     title: 'Puru starts the studio' },
