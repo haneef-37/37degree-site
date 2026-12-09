@@ -10,8 +10,15 @@
   const now = new Date();
   const TODAY = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   const ROWS = 7;
-  const VIEWS = ['days', 'projects', 'explore']; // shown as Stories, Projects and Exploration; the Months view is no longer offered
-  const MAIL = 'mailto:puru@37degr.ee?cc=haneef@37degr.ee&subject=' + encodeURIComponent('Work with 37degree');
+  // switched off for now (Haneef, 2026-12-09); set any of these back to true to bring it back
+  const SHOW_EXPLORE = false;    // the Exploration tab and its board
+  const SHOW_LEGEND = false;     // the Notes · Work guide under the intro
+  const SHOW_SIDE_QUOTE = false; // Sudhanshu's card at the foot of the sidebar
+  const VIEWS = SHOW_EXPLORE ? ['days', 'projects', 'explore'] : ['days', 'projects']; // shown as Stories, Projects and Exploration; the Months view is no longer offered
+  // "Work with us" books a call
+  const BOOK = 'https://cal.com/37degree/';
+  const HEADLINE = 'Creative partners for <br>ambitious tech companies';
+  const TAGLINE = 'We partner with founders and marketing teams at Seed to Series B startups across Crypto, AI, and B2B software to build brands, websites and launch films.';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mq = matchMedia('(max-width: 760px)');
 
@@ -246,6 +253,8 @@
   // open on Stories, the studio by the day, unless the address names another view (?view=projects, ?view=explore)
   // Projects opens first; Stories and Exploration are kept in the address (?view=stories, ?view=explore)
   let view = { stories: 'days', days: 'days', explore: 'explore' }[new URLSearchParams(location.search).get('view')] || 'projects';
+  if (!VIEWS.includes(view)) view = 'projects';
+  if (!SHOW_EXPLORE) { const b = document.querySelector('.dyn-seg [data-view="explore"]'); if (b) b.remove(); }
 
   // Projects view: one column per company, newest first, holding its projects and the work linked to them
   const CASE_EV = Object.fromEntries(ALL.filter((e) => e.type === 'case').map((e) => [e.case, e]));
@@ -422,9 +431,9 @@
 
   // the clients run past in a loop: two copies of the row side by side, so one picks up where the other ends
   const trustedRun = `<div class="trusted__run">${TRUSTED_ROWS.flat().map((n) => LOGOS.find((l) => l.name === n)).filter(Boolean).map((l) => logoHTML(l.src, 18)).join('')}</div>`;
-  const introCopy = `<h1>Our story, <em>by the day</em>.</h1>
-    <p>37degree is a design-led growth studio for Tech &amp; AI companies. Notes are how we got here. Work is what we've shipped.</p>
-    <div class="legend"><span>${icon.note}Notes</span><span>${icon.folder}Work</span></div>
+  const introCopy = `<h1>${HEADLINE}</h1>
+    <p>${TAGLINE}</p>
+    ${SHOW_LEGEND ? `<div class="legend"><span>${icon.note}Notes</span><span>${icon.folder}Work</span></div>` : ''}
     <div class="trusted"><span class="trusted__label">Trusted by</span><div class="trusted__strip">${trustedRun}${trustedRun.replace('class="trusted__run"', 'class="trusted__run" aria-hidden="true"')}</div></div>`;
 
   /* ── The sidebar, the same in both views: our Stories intro on top, and what backs it up at the foot, as on Puru's ── */
@@ -442,13 +451,13 @@
   }
   // the sidebar in two halves: our Stories intro up top, the way in right under its title, and everything that backs it up at the foot;
   // the legend is a guide too: reach for Notes or Work and the rest steps back
-  const sideHTML = () => `<div class="side__top"><h1>Our story, <em>by the day</em>.</h1></div>
+  const sideHTML = () => `<div class="side__top"><h1>${HEADLINE}</h1></div>
     <div class="side__mid">
-      <p>37degree is a design-led growth studio for Tech &amp; AI companies. Notes are how we got here. Work is what we've shipped.</p>
-      <div class="legend"><button data-focus="note">${icon.note}Notes</button><button data-focus="work">${icon.folder}Work</button></div>
+      <p>${TAGLINE}</p>
+      ${SHOW_LEGEND ? `<div class="legend"><button data-focus="note">${icon.note}Notes</button><button data-focus="work">${icon.folder}Work</button></div>` : ''}
     </div>
     <div class="side__proof">
-      ${SIDE_QUOTE ? `<div class="side__peek">${cardHTML(SIDE_QUOTE)}</div>` : ''}
+      ${SHOW_SIDE_QUOTE && SIDE_QUOTE ? `<div class="side__peek">${cardHTML(SIDE_QUOTE)}</div>` : ''}
       <div class="side__pocket">
         <dl class="side__stats">${STUDIO_FACTS.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>
         <div class="side__trust">${logosHTML()}</div>
@@ -928,8 +937,9 @@
   const ctaBar = $('.cta');
   ctaBar.innerHTML = `<span class="cta__in">Work with us<i class="cta__go">${icon.arrow}</i></span>`;
   ctaBar.classList.add('cta--bar');
+  Object.assign(ctaBar, { href: BOOK, target: '_blank', rel: 'noopener' });
   // in the sidebar (and the intro on phones) it's the same pill as the bar's, a step larger, right under the title
-  const ctaIntro = Object.assign(document.createElement('a'), { className: 'cta cta--side', href: MAIL, innerHTML: ctaBar.innerHTML });
+  const ctaIntro = Object.assign(document.createElement('a'), { className: 'cta cta--side', href: BOOK, target: '_blank', rel: 'noopener', innerHTML: ctaBar.innerHTML });
   // the bar's button only steps in once the sidebar, with its own, has slid away
   bar.append(Object.assign(document.createElement('span'), { className: 'dyn-div dyn-div--cta' }), ctaBar);
   // the sidebar (or on phones the intro) is drawn again with every view, so the button is put back each time, under the title
@@ -1316,7 +1326,7 @@
         ${nextHTML(next)}
         <div class="pp-cta">
           <div><p class="pp-cta__t">Have something to launch?</p><p class="pp-cta__s">Pick a week and tell us what you’re building.</p></div>
-          <a class="pp-btn" href="${MAIL}">Work with us<i class="cta__go">${icon.arrow}</i></a>
+          <a class="pp-btn" href="${BOOK}" target="_blank" rel="noopener">Work with us<i class="cta__go">${icon.arrow}</i></a>
         </div>
       </div>
       <div class="pp-sign" aria-label="Thanks, Puru and Haneef">
@@ -1705,15 +1715,8 @@
     if (ex) return panMoved ? undefined : openPiece(Number(ex.dataset.ex), $('img', ex));
     const pic = open && open.kind === 'sheet' && !t.closest('.pp-next') && t.closest('.paper img');
     if (pic) return openViewer(pic.getAttribute('src'), pic);
-    // "Work with us" opens the new-event invite; the mailto stays as the fallback
-    const cta = t.closest('.cta, .pp-btn');
-    if (cta) {
-      e.preventDefault();
-      const slot = ALL.find((x) => x.type === 'slot');
-      closeAll(true);
-      // it lifts off the button you pressed, or from inside a sheet, off the one in the bar
-      return openNote(slot, cta.matches('.cta') ? cta : mq.matches || document.body.classList.contains('side-hidden') ? ctaBar : ctaIntro);
-    }
+    // "Work with us" is a plain link to the booking page (BOOK), in a new tab
+    if (t.closest('.cta, .pp-btn')) return;
     const v = t.closest('[data-view]');
     if (v) return setView(v.dataset.view);
     // the end of Selected work offers all of it

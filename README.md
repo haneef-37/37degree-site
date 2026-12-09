@@ -16,6 +16,8 @@ The bottom bar holds the view switch (**Story**: every card by date; **Projects*
 
 Events with `photos` show a stack of prints on the card. When opened, the note shows a deck you click (or press Enter) to flip through. **The photos in `assets/img/placeholder/` are Pinterest mood placeholders** owned by their creators (sources in `SOURCE.txt`). Replace them with real studio photos before the site goes live. Both versions read the same `js/data.js`.
 
+**Switched off for now (2026-12-09):** the Exploration tab, the Notes · Work legend and Sudhanshu's card in the sidebar. Each has a flag at the top of `js/app.js` (`SHOW_EXPLORE`, `SHOW_LEGEND`, `SHOW_SIDE_QUOTE`); set it to `true` to bring it back. The intro's headline and line are `HEADLINE` and `TAGLINE` there, and every "Work with us" opens the booking page in `BOOK` (https://cal.com/37degree/) in a new tab instead of the in-page invite.
+
 ## Managing content: Pages CMS
 
 Everything on the calendar is a card in `content/calendar/`, one small file each, edited in **Pages CMS** (a free editor for GitHub repos):
