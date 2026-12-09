@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>37degree — Admin</title>
+  <link rel="icon" href="../assets/img/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital@1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=1">
+  <script>try { const t = localStorage.getItem('37cal.theme'); if (t) document.documentElement.dataset.theme = t; } catch (_) {}</script>
+</head>
+<body>
+  <header class="ad-top">
+    <a class="ad-brand" href="../" target="_blank" rel="noopener" title="Open the live site">
+      <svg viewBox="140 140 560 560" width="16" height="16" aria-hidden="true"><path fill="#FF3600" d="M172.635 281.507c-15.807 0-28.621 12.79-28.621 28.568v80.357c0 15.778 12.814 28.568 28.621 28.568h80.25c15.808 0 28.622-12.79 28.622-28.568V281.507zm137.494-137.493c-15.808 0-28.622 12.79-28.622 28.568v108.925H419V144.014zm137.493 412.479c-15.807 0-28.622 12.791-28.622 28.569v80.356c0 15.778 12.815 28.569 28.622 28.569h80.25c15.807 0 28.622-12.791 28.622-28.569V556.493zM419 144.014v137.493h137.494V172.582c0-15.778-12.815-28.568-28.622-28.568zm137.494 137.493V419h137.493V310.075c0-15.778-12.815-28.568-28.622-28.568zm0 137.493v137.493h108.871c15.807 0 28.622-12.79 28.622-28.568V419z"/></svg>
+      37degree <span class="ad-pill">Admin</span>
+    </a>
+    <div class="ad-seg" role="radiogroup" aria-label="Preview size" hidden>
+      <button role="radio" data-device="desktop" aria-checked="true">Desktop</button>
+      <button role="radio" data-device="phone" aria-checked="false">Phone</button>
+    </div>
+    <div class="ad-top__end" hidden>
+      <span class="ad-status" aria-live="polite"></span>
+      <button class="ad-btn ad-btn--ghost" data-act="discard" hidden>Discard</button>
+      <button class="ad-btn ad-btn--primary" data-act="publish" disabled>Publish</button>
+      <button class="ad-who" data-act="account" aria-label="Account"></button>
+    </div>
+  </header>
+
+  <main class="ad-main" hidden>
+    <aside class="ad-panel" aria-label="Edit the work"></aside>
+    <section class="ad-stage" aria-label="Preview of the site">
+      <div class="ad-frame">
+        <iframe class="ad-view is-on" title="Site preview"></iframe>
+        <iframe class="ad-view" title="Site preview" aria-hidden="true"></iframe>
+      </div>
+      <p class="ad-stage__note">This is the real site, drawn with your unpublished changes. Click around it as a visitor would.</p>
+    </section>
+  </main>
+
+  <section class="ad-gate" hidden></section>
+  <div class="ad-toasts" aria-live="polite"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/cms.js"></script>
+  <script src="../js/content-lib.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>

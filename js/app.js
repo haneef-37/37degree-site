@@ -291,7 +291,8 @@
     { key: 'deck', label: 'Pitch decks', tags: ['Pitch deck'] },
   ];
   const CASE_TAGS = { kampanion: ['Product design'], sidecar: ['Branding', 'Website', 'Event', 'Print', 'Video'], deccan: ['Website'] };
-  let filter = 'selected';
+  // Projects opens on Selected work; ?filter=all (or any filter's key) opens on another, which the admin panel's preview uses
+  let filter = FILTERS.some((f) => f.key === new URLSearchParams(location.search).get('filter')) ? new URLSearchParams(location.search).get('filter') : 'selected';
   function inFilter(ev, p, key = filter) {
     const f = FILTERS.find((x) => x.key === key);
     if (f.test) return f.test(ev, p);
@@ -325,7 +326,12 @@
     if (!clip && !pics.length) return [];
     const client = ev.client || '37degree';
     return [{ ev, client, title: workTitle(ev.title, client), tags: ev.services || [], clip, pics: clip ? pics : pics.filter((src) => !/-still\.jpg$/.test(src)), poster: pics.find((src) => /-still\.jpg$/.test(src)) }];
-  }).sort((a, b) => rank(b) - rank(a) || (a.ev.date < b.ev.date ? 1 : -1));
+  }).sort((a, b) => {
+    // an order set by hand (the admin panel) comes first; anything without one follows by the rule above
+    const sa = a.ev.sort, sb = b.ev.sort;
+    if (sa != null || sb != null) return sa == null ? 1 : sb == null ? -1 : sa - sb;
+    return rank(b) - rank(a) || (a.ev.date < b.ev.date ? 1 : -1);
+  });
   const filtered = () => PROJECTS.filter((w) => inFilter(w.ev, w.ev));
 
   // what sits under the work: public facts about the client when we have them (who backs them, what they raised), else what we did

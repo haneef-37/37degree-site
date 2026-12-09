@@ -160,6 +160,10 @@ content:
         label: Order within the day
         type: number
         description: When two cards share a date, lower comes first. Leave empty if it doesn't matter.
+      - name: work_order
+        label: Place in Projects
+        type: number
+        description: Set by dragging in the admin panel (admin/). Lower comes first in the Projects view; leave empty to follow the usual order.
       - name: publish
         label: Publish
         type: boolean

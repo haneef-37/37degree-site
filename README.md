@@ -82,3 +82,20 @@ Open `/?draft` to see every event marked `tbc: true` outlined in orange.
 - Testimonial dates are placeholders.
 - Sidecar's result is written as "$1M+ pipeline". The live page says "7 Digit Pipeline", "$1M+" and "6 digit ($)" in different places, so pick one.
 - The "Team trusted by the likes of" logos: two small logos on the live site couldn't be identified, so they were left out. The animal-head mark is assumed to be Goatfish.
+
+## Admin panel
+
+Open `/admin/` on the site (locally: `http://localhost:4370/admin/`). The left side is the list of work and its
+editor; the right side is the real site drawn with your unpublished changes, in desktop or phone size.
+
+- **Sign in** with a GitHub fine-grained personal access token for this repository (Contents: read and write).
+  The token stays in that browser only. Anyone with write access to the repo can make one.
+- **What it edits:** the cards in `content/calendar/` — add a project, change its title, text, services and facts,
+  add / replace / reorder its pictures and clips, mark it Selected, hide or delete it, and drag the work into
+  order. The order is saved in each card's `work_order` ("Place in Projects").
+- **Publish** makes one commit: the changed cards, any new uploads (`assets/img/uploads/`, `assets/video/uploads/`)
+  and a rebuilt `js/cms.js`. Until then changes are a draft in your browser.
+- **Where it saves** is set in `admin/config.js` (owner, repo, branch). Point the branch at the one the live site
+  is published from.
+- The three long case studies (Kampanion, Sidecar, Deccan) keep their write-up and pictures in `js/data.js`;
+  the panel changes only their order, Selected / Published, dates, services and facts.

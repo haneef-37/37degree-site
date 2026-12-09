@@ -8,6 +8,7 @@ on:
     paths:
       - 'content/**'
       - 'scripts/build-content.mjs'
+      - 'js/content-lib.js'
   workflow_dispatch:
 
 permissions:
