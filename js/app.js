@@ -17,6 +17,12 @@
   const VIEWS = SHOW_EXPLORE ? ['days', 'projects', 'explore'] : ['days', 'projects']; // shown as Stories, Projects and Exploration; the Months view is no longer offered
   // "Work with us" books a call
   const BOOK = 'https://cal.com/37degree/';
+  // the two cards at the foot of the sidebar, where Sudhanshu's note was: our Contra rating, and where to follow us
+  const CONTRA = { rating: '4.9', href: 'https://contra.com/madebypuru/work' };
+  const SOCIALS = [
+    { name: 'X', href: 'https://x.com/madebypuru', svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/107024182', svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>' },
+  ];
   const HEADLINE = 'Creative partners for <br>ambitious tech companies';
   const TAGLINE = 'We partner with founders and marketing teams at Seed to Series B startups across Crypto, AI, and B2B software to build brands, websites and launch films.';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -457,6 +463,17 @@
       ${SHOW_LEGEND ? `<div class="legend"><button data-focus="note">${icon.note}Notes</button><button data-focus="work">${icon.folder}Work</button></div>` : ''}
     </div>
     <div class="side__proof">
+      <div class="side__cards">
+        <a class="scard scard--contra" href="${CONTRA.href}" target="_blank" rel="noopener" aria-label="Rated ${CONTRA.rating} on Contra: see our reviews">
+          <span class="scard__num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z"/></svg>${CONTRA.rating}</span>
+          <span class="scard__t">Rated on Contra</span>
+          <i class="scard__go">${icon.arrow}</i>
+        </a>
+        <div class="scard scard--follow">
+          <span class="scard__t">Follow us to see cool design</span>
+          <span class="scard__socials">${SOCIALS.map((x) => `<a href="${x.href}" target="_blank" rel="noopener" aria-label="37degree on ${x.name}">${x.svg}</a>`).join('')}</span>
+        </div>
+      </div>
       ${SHOW_SIDE_QUOTE && SIDE_QUOTE ? `<div class="side__peek">${cardHTML(SIDE_QUOTE)}</div>` : ''}
       <div class="side__pocket">
         <dl class="side__stats">${STUDIO_FACTS.map((f) => `<div><dt>${f.label}</dt><dd>${f.value}</dd></div>`).join('')}</dl>
