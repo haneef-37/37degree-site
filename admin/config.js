@@ -5,4 +5,7 @@ window.ADMIN_CONFIG = {
   owner: 'haneef-37',
   repo: '37degree-site',
   branch: 'projects-view',
+  // false: the panel opens without a sign-in, on a copy of the site running on your own computer; only Publish asks for it.
+  // Set to true once the site is live, so the panel always reads and saves through GitHub.
+  signIn: false,
 };

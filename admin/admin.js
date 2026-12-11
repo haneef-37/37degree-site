@@ -116,6 +116,21 @@
     const t = await gh(`${REPO}/git/trees/${commit.tree.sha}?recursive=1`);
     return { head: ref.object.sha, tree: new Map(t.tree.filter((e) => e.type === 'blob').map((e) => [e.path, e.sha])) };
   }
+  // Without a sign-in the panel reads the files of the copy of the site it is served from (it needs a server that lists
+  // folders, as `python3 -m http.server` does). Everything works but Publish, which asks for the sign-in.
+  async function loadLocal() {
+    const list = async (dir) => {
+      const r = await fetch(`../${dir}/`, { cache: 'no-store' });
+      if (!r.ok) throw new Error('no folder list');
+      const names = [...new DOMParser().parseFromString(await r.text(), 'text/html').querySelectorAll('a[href$=".json"]')].map((a) => decodeURIComponent(a.getAttribute('href').split('/').pop()));
+      return names.map((n) => `${dir}/${n}`);
+    };
+    const files = [...await list(L.DIR), ...await list(L.CASES_DIR)].filter(isContent);
+    if (!files.length) throw new Error('no cards');
+    const texts = await inBatches(files, 12, async (f) => (await fetch(`../${f}`, { cache: 'no-store' })).text());
+    S.head = null; S.tree = new Map(files.map((f) => [f, ''])); S.base = new Map(); S.cards = new Map();
+    files.forEach((f, i) => { const json = JSON.parse(texts[i]); S.base.set(f, { text: texts[i], json }); S.cards.set(f, clone(json)); });
+  }
   async function loadRemote() {
     const { head, tree } = await readTree();
     const files = [...tree.keys()].filter(isContent);
@@ -833,6 +848,11 @@
     }
   }
   async function publish() {
+    if (!S.token) {
+      const ok = await dialog({ title: 'Publishing needs a sign-in', body: '<p>You are working without signing in, so changes stay in this browser. To save them to the site, sign in with a GitHub key. Your changes are kept.</p>', ok: 'Sign in' });
+      if (ok) showGate();
+      return;
+    }
     const bad = problems();
     if (bad) { S.sel = bad[0]; S.page = false; renderPanel(); return toast(bad[1], 'bad'); }
     S.busy = true; syncTop();
@@ -939,6 +959,7 @@
       renderPanel(); syncTop(); return refreshPreview(true);
     }
     if (b.dataset.act === 'account') {
+      if (!S.token) return showGate();
       const ok = await dialog({ title: S.user ? `Signed in as ${S.user.name || S.user.login}` : 'Signed in', body: `<p>Saving to <b>${esc(CFG.owner)}/${esc(CFG.repo)}</b>, branch <b>${esc(CFG.branch)}</b>.</p><p>Unpublished changes stay in this browser.</p>`, ok: 'Sign out', cancel: 'Close' });
       if (ok) { localStorage.removeItem('37admin.token'); location.reload(); }
     }
@@ -961,15 +982,18 @@
         ${error ? `<p class="ad-err">${esc(error)}</p>` : ''}
         <button class="ad-btn ad-btn--primary">Continue<i>${icon.arrow}</i></button>
         <p class="ad-fine">The key is kept in this browser only and is sent to GitHub, nowhere else.</p>
+        ${CFG.signIn === false ? '<p class="ad-fine"><a href="./" data-skip>Not now: carry on without signing in</a></p>' : ''}
       </form>`;
     $('form', gate).addEventListener('submit', (e) => { e.preventDefault(); S.token = e.target.token.value.trim(); start(); });
     $('input', gate).focus();
   }
   async function start() {
-    if (!S.token) return showGate();
+    if (!S.token && CFG.signIn !== false) return showGate();
     gate.hidden = false;
     gate.innerHTML = '<div class="ad-card ad-card--wait"><span class="ad-spin"></span><p>Opening the work…</p></div>';
-    try {
+    if (!S.token) {
+      try { await loadLocal(); } catch (_) { return showGate('Without a sign-in the panel can only open a copy of the site running on your own computer.'); }
+    } else try {
       const repo = await gh(REPO);
       if (repo.permissions && !repo.permissions.push) return showGate('That key can read the repository but not save to it. Set Contents to “Read and write”.');
       try { S.user = await gh('/user'); } catch (_) {}
@@ -979,7 +1003,7 @@
       if (err.status === 404 || err.status === 403) return showGate(`That key can’t reach ${CFG.owner}/${CFG.repo} (branch ${CFG.branch}). Check the repository it was made for.`);
       return showGate(`Couldn’t reach GitHub (${err.message}). Check the connection and try again.`);
     }
-    localStorage.setItem('37admin.token', S.token);
+    if (S.token) localStorage.setItem('37admin.token', S.token);
     await loadUploads();
     loadDraft();
     gate.hidden = true;
@@ -987,6 +1011,7 @@
     $('.ad-seg', $('.ad-top')).hidden = false;
     $('.ad-top__end').hidden = false;
     const who = $('.ad-who');
+    who.title = S.token ? '' : 'Not signed in: sign in to publish';
     who.innerHTML = S.user && S.user.avatar_url ? `<img src="${esc(S.user.avatar_url)}" alt="">` : `<i>${esc(((S.user && (S.user.name || S.user.login)) || '?')[0].toUpperCase())}</i>`;
     renderPanel(); syncTop(); fitPreview(); refreshPreview(true);
   }

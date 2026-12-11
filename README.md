@@ -105,3 +105,7 @@ editor; the right side is the real site drawn with your unpublished changes, in 
 ### Hidden case studies
 
 A case study in `content/cases/` is on the site only while a published card in `content/calendar/` points at it (`case_study`). The twelve client case studies (`case-<client>.json`) start hidden: open one in the admin to see it in the preview, and turn on Published to put it live.
+
+### Working without a sign-in
+
+While `signIn` is `false` in `admin/config.js`, the panel opens without a GitHub key on a copy of the site running on your own computer (`python3 -m http.server 4370`, then `/admin/`). It reads the files in your folder; changes stay in the browser, and only Publish asks for the sign-in. Set `signIn: true` once the site is live.
