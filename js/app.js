@@ -44,6 +44,8 @@
 
   /* ── Data ─────────────────────────────────────────── */
   // content comes from the Pages CMS cards via js/cms.js; data.js EVENTS is the offline fallback
+  // the case studies' write-ups come from content/cases/ the same way; the ones in data.js are the offline fallback
+  if (window.CMS && window.CMS.cases) Object.assign(CASES, window.CMS.cases);
   const normalize = (ev) => (ev.type === 'step' && ev.section === 'video' && CASES[ev.case] && CASES[ev.case].video
     ? { ...ev, type: 'video', src: CASES[ev.case].video, poster: CASES[ev.case].cover } : ev);
   const SOURCE = window.CMS && window.CMS.events && window.CMS.events.length ? window.CMS.events : EVENTS;
@@ -1319,14 +1321,14 @@
     </div>`;
   }
   const galleryHTML = (imgs) => `<div class="pp-gallery ${imgs.length === 1 ? 'one' : imgs.length === 3 ? 'three' : 'two'}">${imgs.map((s) => `<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
-  function blockHTML(b) {
+  function blockHTML(b, C) {
     return `<section class="pp-sec" id="sec-${b.id}">
       <h2>${b.h}</h2>
       ${(b.p || []).map((t) => `<p>${t}</p>`).join('')}
       ${b.list ? `<ul class="pp-points">${b.list.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}
       ${b.days ? daysHTML(b.days) : ''}
       ${b.img ? galleryHTML(b.img) : ''}
-      ${b.video ? `<video src="${b.video}" controls playsinline preload="none" poster="assets/img/side-cover.png"></video>` : ''}
+      ${b.video ? `<video src="${b.video}" controls playsinline preload="none"${C.cover ? ` poster="${C.cover}"` : ''}></video>` : ''}
       ${b.metrics ? `<div class="pp-results">${b.metrics.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
       ${b.quote ? `<figure class="pp-quote"><blockquote>“${b.quote.text}”</blockquote><figcaption>${b.quote.who}, ${b.quote.role}</figcaption></figure>` : ''}
       ${b.scorecard ? `<div class="pp-score">${b.scorecard.map(([t, d]) => `<div><span>${t}</span><b>${d}</b></div>`).join('')}</div>` : ''}
@@ -1379,7 +1381,7 @@
         </header>
         <dl class="pp-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         ${C.results ? `<div class="pp-results">${C.results.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-        ${C.blocks.map(blockHTML).join('')}
+        ${C.blocks.map((b) => blockHTML(b, C)).join('')}
         ${shotsHTML(C.stack)}
         ${endHTML(nextCase(C))}
       </article>`;

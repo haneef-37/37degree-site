@@ -33,6 +33,8 @@ const PEOPLE = {
   studio: { name: '37degree', short: '37degree', mono: '37', role: 'Studio' },
 };
 
+// The long case studies. These are the offline fallback: the site reads them from content/cases/*.json (via js/cms.js),
+// which is what the admin panel edits. Change them there, not here.
 const CASES = {
   kampanion: {
     id: 'kampanion',

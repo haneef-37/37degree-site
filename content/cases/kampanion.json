@@ -1,0 +1,151 @@
+{
+  "title": "Building an Enterprise *AI* Product in 6 Months",
+  "short": "KAMpanion",
+  "client": "DemandFarm",
+  "lede": "How we built and validated an AI-native account-intelligence product for enterprise account managers, starting inside the tool they already used every day.",
+  "start": "2025-01-13",
+  "end": "2025-07-14",
+  "duration": "6 months",
+  "logo": "",
+  "live": "",
+  "tags": [
+    "Product Management",
+    "Product Design",
+    "Strategy"
+  ],
+  "stack": [
+    "assets/img/kam-cover.png",
+    "assets/img/kam-03.png",
+    "assets/img/kam-07.png"
+  ],
+  "results": [
+    [
+      "6 mo",
+      "From concept to a product in daily use"
+    ],
+    [
+      "2 mo",
+      "To a working alpha inside Teams"
+    ],
+    [
+      "4",
+      "Data sources answered from one chat"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "DemandFarm"
+    ],
+    [
+      "Industry",
+      "AI · CRM · Enterprise SaaS"
+    ],
+    [
+      "Product",
+      "KAMpanion"
+    ],
+    [
+      "Timeline",
+      "6 months · alpha in 2"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "problem",
+      "h": "Insight scattered across *four* systems",
+      "p": [
+        "Account managers were spending hours hunting for answers that should have been instant: which accounts have white space, what the risk is on the top three deals, who they haven’t spoken to in 60 days.",
+        "CRM reporting couldn’t answer those questions in context, and static dashboards needed too much digging. The opportunity: an AI-native interface that understands plain-language questions and returns account intelligence in seconds."
+      ]
+    },
+    {
+      "id": "challenges",
+      "h": "Six tools, zero *trust* in AI",
+      "list": [
+        [
+          "Adoption friction",
+          "Sales teams already switch between 6+ tools a day. Another app would be a burden."
+        ],
+        [
+          "Trust gap",
+          "Enterprise users need to know why an insight exists and where it came from."
+        ],
+        [
+          "Data complexity",
+          "Intelligence lives across Salesforce, engagement tools, email and meeting notes."
+        ],
+        [
+          "Dense answers in a chat UI",
+          "Responses need tables, relationship maps and context, not just text."
+        ]
+      ]
+    },
+    {
+      "id": "teams",
+      "h": "Start where users *already* are",
+      "p": [
+        "We built the MVP inside Microsoft Teams instead of as a standalone app. Account managers already lived there, and it let us test the core value (AI account insights via chat) without building auth, navigation or a full UI.",
+        "That decision shipped an alpha in 2 months instead of 4+. Users asked questions with @Kampanion and got answers without leaving their workspace."
+      ],
+      "img": [
+        "assets/img/kam-03.png",
+        "assets/img/kam-05.png"
+      ]
+    },
+    {
+      "id": "trust",
+      "h": "Design for *trust*, not just speed",
+      "list": [
+        [
+          "Show the sources",
+          "Every insight links back to the CRM record, email thread or meeting note it came from."
+        ],
+        [
+          "A persistent account selector",
+          "Better accuracy, faster queries, and the user stays in control of context."
+        ],
+        [
+          "Templates that teach",
+          "“Which stakeholders haven’t I engaged in 60 days?” — product education disguised as convenience."
+        ]
+      ],
+      "img": [
+        "assets/img/kam-07.png",
+        "assets/img/kam-10.png"
+      ]
+    },
+    {
+      "id": "density",
+      "h": "Conversational UX with *data* density",
+      "p": [
+        "Hybrid responses pair a text summary with embedded tables, heatmaps or relationship graphs. Answers start high-level and let users drill in, and can trigger actions like “schedule a follow-up”. KAMpanion became a command centre, not a Q&A bot."
+      ],
+      "img": [
+        "assets/img/kam-12.png",
+        "assets/img/kam-14.png"
+      ]
+    },
+    {
+      "id": "impact",
+      "h": "*Impact*",
+      "p": [
+        "No public metrics, but early internal adoption showed a clear drop in time spent searching for account insights, higher engagement than the CRM dashboards it replaced, and better alignment across sales, customer success and account teams."
+      ],
+      "metrics": [
+        [
+          "6 mo",
+          "Concept to product"
+        ],
+        [
+          "2 mo",
+          "To alpha"
+        ],
+        [
+          "4",
+          "Systems unified"
+        ]
+      ]
+    }
+  ]
+}

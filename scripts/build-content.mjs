@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds js/cms.js from the calendar cards in content/calendar/*.json (edited in the admin panel or Pages CMS, see .pages.yml).
+// Builds js/cms.js from the calendar cards in content/calendar/*.json (edited in the admin panel or Pages CMS, see .pages.yml)
+// and the case studies in content/cases/*.json (edited in the admin panel).
 // Run: node scripts/build-content.mjs   (the "Build content" GitHub Action runs it on every save)
 // The cards-to-site rules live in js/content-lib.js, shared with the admin panel.
 
@@ -7,7 +8,7 @@ import { readdirSync, readFileSync, writeFileSync, openSync, readSync, closeSync
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 
-const { build, render, DIR, OUT } = createRequire(import.meta.url)('../js/content-lib.js');
+const { build, buildCases, render, DIR, CASES_DIR, OUT } = createRequire(import.meta.url)('../js/content-lib.js');
 
 /* ── Image sizes ───────────────────────────────────── */
 // every image's width and height, read from the file's own header, so a layout can hold each one's place before it loads
@@ -36,11 +37,13 @@ function sizesIn(dir, out = {}) {
 }
 
 /* ── Run ────────────────────────────────────────────── */
-const rows = readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => {
-  const file = join(DIR, f);
+const read = (dir) => readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => {
+  const file = join(dir, f);
   return { ...JSON.parse(readFileSync(file, 'utf8')), file };
 });
+const rows = read(DIR);
 const events = build(rows);
+const cases = buildCases(read(CASES_DIR));
 const sizes = sizesIn('assets/img');
-writeFileSync(OUT, render(events, sizes));
-console.log(`Wrote ${OUT}: ${events.length} cards (${rows.length - events.length} unpublished or skipped), ${Object.keys(sizes).length} image sizes.`);
+writeFileSync(OUT, render(events, sizes, cases));
+console.log(`Wrote ${OUT}: ${events.length} cards (${rows.length - events.length} unpublished or skipped), ${Object.keys(cases).length} case studies, ${Object.keys(sizes).length} image sizes.`);

@@ -1,7 +1,8 @@
 /* 37degree — admin panel.
    The site itself, framed, drawn with your unpublished changes; beside it, the work: add a project, edit it, set its
-   pictures and clips, and drag the order. Publish makes one commit to GitHub (see config.js): the edited cards in
-   content/calendar/, new images and clips, and js/cms.js rebuilt by the same code the site's build uses (js/content-lib.js). */
+   pictures and clips, and drag the order. The long case studies (content/cases/) are edited the same way, section by
+   section. Publish makes one commit to GitHub (see config.js): the edited cards in content/calendar/, case studies, new
+   images and clips, and js/cms.js rebuilt by the same code the site's build uses (js/content-lib.js). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,12 +41,13 @@
     head: null,            // the commit the cards were read at
     tree: new Map(),       // path → blob sha, at that commit
     base: new Map(),       // file → { text, json } as published
-    cards: new Map(),      // file → json, with your changes
+    cards: new Map(),      // file → json, with your changes (the cards, and the case studies' own files)
     fresh: new Set(),      // files made here and not yet published (their names are settled on publish)
     uploads: new Map(),    // path → { blob, url, w, h, done }
     tab: 'selected',
     sel: null,             // the file being edited
     page: false,           // the preview shows the selected project's own page
+    openBlk: null,         // the case-study section open in the editor
     device: 'desktop',
     busy: false,
   };
@@ -106,6 +108,8 @@
     return out;
   }
   const isCard = (p) => p.startsWith(`${L.DIR}/`) && p.endsWith('.json') && !p.slice(L.DIR.length + 1).includes('/');
+  const isCaseFile = (p) => p.startsWith(`${L.CASES_DIR}/`) && p.endsWith('.json') && !p.slice(L.CASES_DIR.length + 1).includes('/');
+  const isContent = (p) => isCard(p) || isCaseFile(p);
   async function readTree() {
     const ref = await gh(`${REPO}/git/ref/heads/${CFG.branch}`);
     const commit = await gh(`${REPO}/git/commits/${ref.object.sha}`);
@@ -114,7 +118,7 @@
   }
   async function loadRemote() {
     const { head, tree } = await readTree();
-    const files = [...tree.keys()].filter(isCard);
+    const files = [...tree.keys()].filter(isContent);
     const texts = await inBatches(files, 12, (f) => blobText(tree.get(f)));
     S.head = head; S.tree = tree; S.base = new Map(); S.cards = new Map();
     files.forEach((f, i) => { const json = JSON.parse(texts[i]); S.base.set(f, { text: texts[i], json }); S.cards.set(f, clone(json)); });
@@ -160,15 +164,19 @@
   /* ── The work, in the site's own order ─────────────── */
   const urlFor = (path) => (S.uploads.has(path) ? S.uploads.get(path).url : `../${path}`);
   const isWorkRow = (r) => r.card === 'Project' || (r.card === 'Moment' && !r.case_study);
-  const rowsNow = () => [...S.cards].map(([file, json]) => ({ ...json, file }));
+  const rowsNow = () => [...S.cards].filter(([file]) => isCard(file)).map(([file, json]) => ({ ...json, file }));
+  const caseRowsNow = () => [...S.cards].filter(([file]) => isCaseFile(file)).map(([file, json]) => ({ ...json, file }));
+  // a case study is two files: its card on the calendar, and its write-up
+  const caseFileOf = (r) => { const f = r && r.card === 'Project' && r.case_study ? `${L.CASES_DIR}/${r.case_study}.json` : null; return f && S.cards.has(f) ? f : null; };
+  const plainT = (t) => String(t || '').replace(/\*/g, '').trim();
   const isStill = (src) => /-still\.jpg$/.test(src);
   function workItems() {
     const rows = rowsNow(), byPath = new Map(rows.map((r) => [r.file, r]));
     const items = rows.filter(isWorkRow).map((r) => {
       const ev = L.toEvent({ ...r, date: r.date || today() }, byPath) || {};
       if (ev.type === 'case') {
-        const C = (typeof CASES !== 'undefined' && CASES[ev.case]) || {};
-        return { file: r.file, r, ev, isCase: true, client: C.client || 'Case study', title: strip(C.title).replace(/&amp;/g, '&') || r.name, thumb: (C.stack || [])[0], shown: true };
+        const cfile = caseFileOf(r), C = (cfile && S.cards.get(cfile)) || {};
+        return { file: r.file, r, ev, isCase: true, cfile, client: C.client || 'Case study', title: plainT(C.title) || r.name, thumb: (C.stack || [])[0], shown: true };
       }
       const clip = ev.clips && ev.clips[0];
       const pics = (ev.photos || []).filter((src) => !src.includes('/img/mock/'));
@@ -201,7 +209,7 @@
   function previewData() {
     const sizes = { ...((window.CMS && window.CMS.sizes) || {}) };
     for (const [path, u] of S.uploads) if (u.w && /\.(jpe?g|png)$/i.test(path)) sizes[path] = [u.w, u.h];
-    let json = JSON.stringify({ events: L.build(rowsNow()), sizes });
+    let json = JSON.stringify({ events: L.build(rowsNow()), cases: L.buildCases(caseRowsNow()), sizes });
     // files that aren't on the site yet are shown straight from this browser
     for (const [path, u] of S.uploads) json = json.split(path).join(u.url);
     return json;
@@ -248,6 +256,7 @@
           const tile = focus && (doc.querySelector(`.col--wall [data-open-id="${focus}"]`) || doc.querySelector(`.ag-wall [data-open-id="${focus}"]`));
           if (tile && tile !== lastFocus.el && focus !== lastFocus.id) tile.scrollIntoView({ inline: 'center', block: 'center' });
           lastFocus = { id: focus };
+          if (wantSec) { showSection(doc, wantSec); wantSec = null; }
           next.classList.add('is-on'); next.removeAttribute('aria-hidden');
           cur.classList.remove('is-on'); cur.setAttribute('aria-hidden', 'true');
           shown = 1 - shown;
@@ -256,7 +265,15 @@
       next.src = previewURL();
     }, now ? 0 : 450);
   }
-  let lastFocus = {};
+  let lastFocus = {}, wantSec = null;
+  // by where the section sits in the page, not where it is drawn: a page that has just opened is still easing into place
+  function showSection(doc, id) {
+    const sheet = doc.querySelector('.sheet'), sec = doc.querySelector(`#sec-${CSS.escape(id)}`);
+    if (!sheet || !sec) return;
+    let y = 0;
+    for (let el = sec; el && el !== sheet; el = el.offsetParent) y += el.offsetTop;
+    sheet.scrollTop = Math.max(0, y - 24);
+  }
   function fitPreview() {
     const stage = $('.ad-stage'), frame = $('.ad-frame');
     const w = stage.clientWidth - 32, h = stage.clientHeight - 60;
@@ -297,7 +314,7 @@
     const row = (w, i) => {
       const badge = w.isCase ? '<span class="ad-tag">Case study</span>' : '';
       const off = !w.r.publish ? '<span class="ad-tag ad-tag--off">Hidden</span>' : !w.shown ? '<span class="ad-tag ad-tag--off">Needs a picture</span>' : '';
-      return `<li class="ad-row${isDirty(w.file) ? ' is-dirty' : ''}" draggable="true" data-file="${esc(w.file)}">
+      return `<li class="ad-row${isDirty(w.file) || (w.cfile && isDirty(w.cfile)) ? ' is-dirty' : ''}" draggable="true" data-file="${esc(w.file)}">
         <span class="ad-grip" title="Drag to reorder">${icon.grip}</span>
         <button class="ad-row__open" data-edit aria-label="Edit ${esc(w.client)}: ${esc(w.title)}">
           <span class="ad-thumb">${thumbHTML(w)}</span>
@@ -373,10 +390,32 @@
         ${toggle(r, 'publish', 'Published', 'Off hides it from the site without deleting it.')}
       </div>`;
     if (isCase) {
-      return `${head}<div class="ad-form">
-        <p class="ad-note">This is one of the long-form case studies. Its title, text and pictures are written in the site’s code (<code>js/data.js</code>), so here you can set where it sits, its dates, services and facts.</p>
+      const c = w.cfile && S.cards.get(w.cfile);
+      if (!c) return `${head}<div class="ad-form">
+        <p class="ad-note">This case study’s write-up isn’t in <code>${L.CASES_DIR}/</code> yet, so here you can set where it sits, its dates, services and facts.</p>
         ${flags}
         <div class="ad-grid2">${field('Start date', text(r, 'date', '', 'date'))}${field('End date', text(r, 'end', '', 'date'))}</div>
+        ${servicesHTML(r)}${factsHTML(r)}
+      </div>`;
+      return `${head}<div class="ad-form">
+        ${field('Title', cin(c, 'title', 'Launching an AI-native product in *4 days*'), 'Wrap one word in *asterisks* to set it in italics.')}
+        <div class="ad-grid2">${field('Client', cin(c, 'client', 'Deccan AI'))}${field('Short name', cin(c, 'short', 'Deccan AI · EnterpriseOS'))}</div>
+        ${field('Intro', carea(c, 'lede', 3, 'One or two lines under the title.'))}
+        ${flags}
+        <div class="ad-sec"><h3>Dates <span>Where it sits on the calendar, and the dates printed at the top of its page.</span></h3>
+          <div class="ad-grid2">${field('On the calendar, from', text(r, 'date', '', 'date'))}${field('to', text(r, 'end', '', 'date'))}</div>
+          <div class="ad-grid2">${field('On its page, from', cin(c, 'start', '', 'date'))}${field('to', cin(c, 'end', '', 'date'))}</div>
+          ${field('Length', cin(c, 'duration', '10 days'), 'Shown on its folder and beside the dates.')}
+        </div>
+        <div class="ad-sec"><h3>Pictures <span>The first is the cover. They show in Projects, on its folder, and at full width at the end of its page. Drag to reorder.</span></h3>
+          ${ctiles(c, 'stack', 'Cover')}</div>
+        <div class="ad-sec"><h3>Numbers <span>The big figures under the intro.</span></h3>${pairsHTML(c, 'results', 'Number', 'What it counts', 'Add a number')}</div>
+        <div class="ad-sec"><h3>Details <span>The list at the top of its page.</span></h3>${pairsHTML(c, 'meta', 'Label', 'Value', 'Add a detail')}
+          ${field('Live link', cin(c, 'live', 'https://', 'url'))}</div>
+        <div class="ad-sec"><h3>Sections <span>The story, top to bottom. Drag to reorder; open one to edit it.</span></h3>
+          <ol class="ad-blks" data-sort="blocks">${(c.blocks || []).map((b, i) => blockEd(c, b, i)).join('')}</ol>
+          <button class="ad-link" data-cadd-blk>${icon.plus}Add a section</button>
+        </div>
         ${servicesHTML(r)}${factsHTML(r)}
       </div>`;
     }
@@ -398,6 +437,52 @@
         </div>
         <div class="ad-sec ad-sec--end"><button class="ad-link ad-link--danger" data-act="delete">Delete this project</button></div>
       </div>`;
+  }
+
+  /* ── Panel: a case study's own fields ─────────────── */
+  // fields are addressed by where they sit in the case study's file: title, results.0.1, blocks.2.quote.text
+  const getPath = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
+  const parentOf = (o, path) => { const ks = path.split('.'), last = ks.pop(); return [ks.reduce((x, k) => x[k], o), last]; };
+  function setPath(o, path, v) { const [at, k] = parentOf(o, path); at[k] = v; }
+  const cin = (c, path, ph = '', type = 'text', more = '') => `<input class="ad-input" type="${type}" data-c="${path}" value="${esc(getPath(c, path))}" placeholder="${esc(ph)}" ${more}>`;
+  const carea = (c, path, rows, ph = '') => `<textarea class="ad-input" data-c="${path}" rows="${rows}" placeholder="${esc(ph)}">${esc(getPath(c, path))}</textarea>`;
+  // rows of two: a number and its label, a point and its line
+  const pairsHTML = (c, path, a, b, add, tall) => `<ul class="ad-facts${tall ? ' ad-facts--tall' : ''}">${(getPath(c, path) || []).map((x, i) => `<li>${cin(c, `${path}.${i}.0`, a)}${tall ? carea(c, `${path}.${i}.1`, 2, b) : cin(c, `${path}.${i}.1`, b)}<button class="ad-ico" data-cdel="${path}.${i}" title="Remove">${icon.x}</button></li>`).join('')}</ul>
+      <button class="ad-link" data-cadd="${path}">${icon.plus}${add}</button>`;
+  const ctiles = (c, path, first = '') => `<ul class="ad-tiles" data-sort="c:${path}">${(getPath(c, path) || []).map((src, i) => `<li class="ad-tile" draggable="true" data-i="${i}">
+        <img src="${esc(urlFor(src))}" alt="" loading="lazy">${i === 0 && first ? `<span class="ad-tile__tag">${first}</span>` : ''}
+        <span class="ad-tile__acts"><button class="ad-ico" data-cswap="${path}.${i}" title="Replace">${icon.swap}</button><button class="ad-ico" data-cdel="${path}.${i}" title="Remove">${icon.x}</button></span>
+      </li>`).join('')}
+      <li class="ad-add"><button data-cpick="${path}">${icon.plus}<span>Add pictures</span></button></li></ul>`;
+  // what a section can hold besides its heading and text
+  const PARTS = [['list', 'Points'], ['img', 'Pictures'], ['video', 'Clip'], ['metrics', 'Numbers'], ['quote', 'Quote'], ['scorecard', 'Scorecard'], ['days', 'Schedule']];
+  const NEW_PART = { list: () => [['', '']], img: () => [], metrics: () => [['', '']], quote: () => ({ text: '', who: '', role: '' }), scorecard: () => [['', '']], days: () => ({ total: 5, items: [{ label: '', from: 1, to: 2 }] }) };
+  function blockEd(c, b, i) {
+    const p = `blocks.${i}`, open = S.openBlk === b.id, n = c.blocks.length;
+    const holds = PARTS.filter(([k]) => b[k] != null).map(([, l]) => l.toLowerCase());
+    const part = (k, label, hint, html) => (b[k] == null ? '' : `<div class="ad-part"><h4><b>${label}</b><span>${hint}</span><button class="ad-ico" data-cpart-del="${p}.${k}" title="Remove the ${label.toLowerCase()}">${icon.x}</button></h4>${html}</div>`);
+    const body = !open ? '' : `<div class="ad-blk__body">
+        ${field('Heading', cin(c, `${p}.h`, 'Start where users *already* are'), 'Wrap one word in *asterisks* to set it in italics.')}
+        ${field('Text', `<textarea class="ad-input" data-cp="${p}.p" rows="6" placeholder="What happened, and why it mattered.">${esc((b.p || []).join('\n\n'))}</textarea>`, 'Leave an empty line between paragraphs.')}
+        ${part('list', 'Points', 'A short list: a few words in bold, then a line.', pairsHTML(c, `${p}.list`, 'In bold', 'The line after it', 'Add a point', true))}
+        ${part('days', 'Schedule', 'A bar for each stage, across the days of the project.', b.days ? `${field('Days in all', cin(c, `${p}.days.total`, '', 'number', 'data-num min="1"'))}
+          <ul class="ad-facts ad-facts--days">${(b.days.items || []).map((d, j) => `<li>${cin(c, `${p}.days.items.${j}.label`, 'Stage')}${cin(c, `${p}.days.items.${j}.from`, 'From', 'number', 'data-num min="1" title="From day"')}${cin(c, `${p}.days.items.${j}.to`, 'To', 'number', 'data-num min="1" title="To day"')}<button class="ad-ico" data-cdel="${p}.days.items.${j}" title="Remove">${icon.x}</button></li>`).join('')}</ul>
+          <button class="ad-link" data-cadd="${p}.days.items" data-row="day">${icon.plus}Add a stage</button>` : '')}
+        ${part('img', 'Pictures', 'Shown side by side under the text. Drag to reorder.', ctiles(c, `${p}.img`))}
+        ${part('video', 'Clip', 'A film that plays in the section.', b.video ? `<ul class="ad-tiles"><li class="ad-tile"><video src="${esc(urlFor(b.video))}#t=0.5" muted preload="metadata"></video><span class="ad-tile__acts"><button class="ad-ico" data-cswap="${p}.video" data-kind="clips" title="Replace">${icon.swap}</button></span></li></ul>` : '')}
+        ${part('metrics', 'Numbers', 'Big figures at the end of the section.', pairsHTML(c, `${p}.metrics`, 'Number', 'What it counts', 'Add a number'))}
+        ${part('quote', 'Quote', 'What the client said.', b.quote ? `${carea(c, `${p}.quote.text`, 3, 'Their words, without quotation marks.')}<div class="ad-grid2">${cin(c, `${p}.quote.who`, 'Name')}${cin(c, `${p}.quote.role`, 'Role, company')}</div>` : '')}
+        ${part('scorecard', 'Scorecard', 'A list with a figure on the right of each line.', pairsHTML(c, `${p}.scorecard`, 'What', 'How long, how much', 'Add a line'))}
+        ${PARTS.some(([k]) => b[k] == null) ? `<div class="ad-part ad-part--add"><span>Add to this section</span><div class="ad-chips">${PARTS.filter(([k]) => b[k] == null).map(([k, l]) => `<button class="ad-chip" data-cpart="${p}.${k}">${l}</button>`).join('')}</div></div>` : ''}
+        <button class="ad-link ad-link--danger" data-cblk-del="${i}">Delete this section</button>
+      </div>`;
+    return `<li class="ad-blk${open ? ' is-open' : ''}" data-i="${i}">
+        <div class="ad-blk__head" draggable="true">
+          <span class="ad-grip" title="Drag to reorder">${icon.grip}</span>
+          <button class="ad-blk__t" data-blk="${esc(b.id)}" aria-expanded="${open}"><b>${esc(plainT(b.h)) || 'Untitled section'}</b><span>${holds.length ? `Text, ${holds.join(', ')}` : 'Text'}</span></button>
+          <span class="ad-blk__move"><button class="ad-ico" data-cmove="${i}:-1" title="Move up" ${i === 0 ? 'disabled' : ''}>${icon.up}</button><button class="ad-ico" data-cmove="${i}:1" title="Move down" ${i === n - 1 ? 'disabled' : ''}>${icon.down}</button></span>
+        </div>${body}
+      </li>`;
   }
 
   /* ── The write-up: a small rich-text editor ───────── */
@@ -532,6 +617,19 @@
   panel.addEventListener('input', (e) => {
     const t = e.target, r = S.sel && S.cards.get(S.sel);
     if (!r || t.closest('.ad-rte')) return;
+    if (t.dataset.c || t.dataset.cp) {
+      const c = S.cards.get(caseFileOf(r));
+      if (!c) return;
+      if (t.dataset.cp) {
+        const v = t.value.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean), [at, k] = parentOf(c, t.dataset.cp);
+        v.length ? (at[k] = v) : delete at[k];
+      } else setPath(c, t.dataset.c, 'num' in t.dataset ? (t.value === '' ? '' : Number(t.value)) : t.value);
+      const crumb = $('.ad-crumb', panel), w = workItems().find((x) => x.file === S.sel);
+      if (crumb && w) crumb.innerHTML = `<b>${esc(w.client)}</b><span>${esc(w.title)}</span>`;
+      const blk = /^blocks\.\d+\.h$/.test(t.dataset.c || '') && t.closest('.ad-blk');
+      if (blk) $('.ad-blk__t b', blk).textContent = plainT(t.value) || 'Untitled section';
+      return changed({ soft: true });
+    }
     if (t.dataset.k) setKey(r, t.dataset.k, t.type === 'checkbox' ? t.checked : t.value);
     else if (t.dataset.list) setKey(r, t.dataset.list, t.value.split(',').map((s) => s.trim()).filter(Boolean));
     else if (t.dataset.fact) { const [i, k] = t.dataset.fact.split(':'); r.facts[i][k] = t.value; }
@@ -546,9 +644,9 @@
     const row = b.closest('.ad-row'), r = S.sel && S.cards.get(S.sel);
     if (b.dataset.tab) { S.tab = b.dataset.tab; renderPanel(); return refreshPreview(true); }
     if (b.dataset.act === 'new') return newProject();
-    if (b.dataset.act === 'back') { S.sel = null; S.page = false; renderPanel(); return refreshPreview(true); }
+    if (b.dataset.act === 'back') { S.sel = null; S.page = false; S.openBlk = null; renderPanel(); return refreshPreview(true); }
     if (b.dataset.page) { S.page = b.dataset.page === '1'; lastFocus = {}; renderPanel({ keep: true }); return refreshPreview(true); }
-    if (row && b.matches('[data-edit]')) { S.sel = row.dataset.file; S.page = false; lastFocus = {}; renderPanel(); return refreshPreview(true); }
+    if (row && b.matches('[data-edit]')) { S.sel = row.dataset.file; S.page = false; S.openBlk = null; lastFocus = {}; renderPanel(); return refreshPreview(true); }
     if (row && b.matches('[data-star]')) { const c = S.cards.get(row.dataset.file); c.highlight = !c.highlight; renderPanel({ keep: true }); return changed(); }
     if (row && b.dataset.move) {
       const files = listFor(S.tab).map((w) => w.file), i = files.indexOf(row.dataset.file), j = i + Number(b.dataset.move);
@@ -558,6 +656,8 @@
       return renderPanel({ keep: true });
     }
     if (!r) return;
+    const c = S.cards.get(caseFileOf(r));
+    if (c && await caseClick(c, b) !== false) { renderPanel({ keep: true }); return changed(); }
     if (b.dataset.service) { const s = new Set(r.services || []); s.has(b.dataset.service) ? s.delete(b.dataset.service) : s.add(b.dataset.service); setKey(r, 'services', SERVICES.filter((x) => s.has(x))); }
     else if (b.dataset.act === 'fact') (r.facts = r.facts || []).push({ label: '', value: '' });
     else if (b.dataset.factDrop) { r.facts.splice(Number(b.dataset.factDrop), 1); setKey(r, 'facts', r.facts); }
@@ -582,20 +682,74 @@
     changed();
   });
 
+  // a press inside a case study's editor: false when it wasn't one of its buttons (or nothing changed)
+  async function caseClick(c, b) {
+    const d = b.dataset;
+    if (d.blk != null) {
+      S.openBlk = S.openBlk === d.blk ? null : d.blk;
+      renderPanel({ keep: true });
+      if (S.openBlk) {
+        const li = $('.ad-blk.is-open', panel);
+        li && li.scrollIntoView({ block: 'nearest' });
+        // the preview turns to the section you opened
+        if (S.page) { try { showSection(views[shown].contentDocument, S.openBlk); } catch (_) {} }
+        else { S.page = true; wantSec = S.openBlk; renderPanel({ keep: true }); refreshPreview(true); }
+      }
+      return false;
+    }
+    if (d.cadd) (getPath(c, d.cadd) || (setPath(c, d.cadd, []), getPath(c, d.cadd))).push(d.row === 'day' ? { label: '', from: 1, to: 1 } : ['', '']);
+    else if (d.cdel) { const [arr, i] = parentOf(c, d.cdel); arr.splice(Number(i), 1); }
+    else if (d.cpick) {
+      const paths = await pickFiles('photos');
+      if (!paths.length) return false;
+      setPath(c, d.cpick, [...(getPath(c, d.cpick) || []), ...paths]);
+    } else if (d.cswap) {
+      const [path] = await pickFiles(d.kind || 'photos', false);
+      if (!path) return false;
+      setPath(c, d.cswap, path);
+    } else if (d.cpart) {
+      const [blk, k] = parentOf(c, d.cpart);
+      if (k === 'video') { const [path] = await pickFiles('clips', false); if (!path) return false; blk.video = path; }
+      else blk[k] = NEW_PART[k]();
+    } else if (d.cpartDel) { const [blk, k] = parentOf(c, d.cpartDel); delete blk[k]; }
+    else if (d.cmove) {
+      const [i, by] = d.cmove.split(':').map(Number), j = i + by;
+      if (j < 0 || j >= c.blocks.length) return false;
+      c.blocks.splice(j, 0, c.blocks.splice(i, 1)[0]);
+    } else if ('caddBlk' in d) {
+      const id = `section-${hex()}`;
+      (c.blocks = c.blocks || []).push({ id, h: '' });
+      S.openBlk = id;
+    } else if (d.cblkDel) {
+      const blk = c.blocks[Number(d.cblkDel)];
+      const ok = await dialog({ title: 'Delete this section?', body: `<p>“${esc(plainT(blk.h) || 'Untitled section')}” comes off the case study when you publish.</p>`, ok: 'Delete', danger: true });
+      if (!ok) return false;
+      c.blocks.splice(Number(d.cblkDel), 1);
+    } else return false;
+  }
+
   /* ── Drag to reorder: the list, and a project's pictures and clips ── */
   let drag = null;
-  const sortItem = (t) => t.closest && t.closest('.ad-row, .ad-tile');
+  const sortItem = (t) => t.closest && t.closest('.ad-row, .ad-tile, .ad-blk');
   panel.addEventListener('dragstart', (e) => {
-    const it = sortItem(e.target), box = it && it.closest('[data-sort]');
+    const it = sortItem(e.target), box = it && it.parentElement.closest('[data-sort]');
     if (!box) return;
     drag = { it, box };
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', 'move');
-    requestAnimationFrame(() => it.classList.add('is-dragging'));
+    // an open section folds while its list is being rearranged, so every section is within reach
+    requestAnimationFrame(() => {
+      it.classList.add('is-dragging');
+      // and the panel scrolls by as much, so the one being dragged stays under the pointer
+      const was = it.getBoundingClientRect().top;
+      box.classList.add('is-sorting');
+      panel.scrollTop += it.getBoundingClientRect().top - was;
+    });
   });
   panel.addEventListener('dragover', (e) => {
-    const over = drag && sortItem(e.target);
-    if (!over || over.closest('[data-sort]') !== drag.box) return;
+    // a section is dragged past whole sections, whatever part of one the pointer is over
+    const over = drag && e.target.closest && (drag.it.matches('.ad-blk') ? e.target.closest('.ad-blk') : sortItem(e.target));
+    if (!over || over.parentElement.closest('[data-sort]') !== drag.box) return;
     e.preventDefault();
     if (over === drag.it) return;
     const b = over.getBoundingClientRect();
@@ -608,8 +762,15 @@
     const { box, it } = drag;
     drag = null;
     it.classList.remove('is-dragging');
+    box.classList.remove('is-sorting');
     if (box.dataset.sort === 'work') reorder($$('.ad-row', box).map((r) => r.dataset.file));
-    else { const r = S.cards.get(S.sel), k = box.dataset.sort; r[k] = $$('.ad-tile', box).map((t) => r[k][Number(t.dataset.i)]); changed(); }
+    else {
+      const r = S.cards.get(S.sel), c = S.cards.get(caseFileOf(r)), k = box.dataset.sort;
+      if (k === 'blocks') c.blocks = [...box.children].map((el) => c.blocks[Number(el.dataset.i)]);
+      else if (k.startsWith('c:')) { const arr = getPath(c, k.slice(2)); setPath(c, k.slice(2), $$('.ad-tile', box).map((t) => arr[Number(t.dataset.i)])); }
+      else r[k] = $$('.ad-tile', box).map((t) => r[k][Number(t.dataset.i)]);
+      changed();
+    }
     renderPanel({ keep: true });
   });
   // a picture that isn't on this copy of the site yet (someone just published it) is fetched from GitHub
@@ -630,6 +791,14 @@
   function problems() {
     for (const f of dirtyFiles()) {
       const r = S.cards.get(f);
+      if (r && isCaseFile(f)) {
+        const card = [...S.cards].find(([cf, x]) => isCard(cf) && caseFileOf(x) === f);
+        const at = card ? card[0] : f;
+        if (!plainT(r.title)) return [at, 'Give the case study a title before publishing.'];
+        if (!r.start) return [at, 'Give the case study a start date for its page before publishing.'];
+        if (r.live && !L.safeHref(r.live)) return [at, 'The live link needs a full https:// address.'];
+        continue;
+      }
       if (!r || !isWorkRow(r) || r.case_study) continue;
       if (!(r.name || '').trim()) return [f, 'Give the project a title before publishing.'];
       if (!r.date) return [f, 'Give the project a date before publishing.'];
@@ -660,7 +829,7 @@
         // anything published by someone else since this panel opened is taken in first
         const remote = await readTree();
         if (remote.head !== S.head) {
-          const files = new Set([...[...remote.tree.keys()].filter(isCard), ...S.base.keys()]);
+          const files = new Set([...[...remote.tree.keys()].filter(isContent), ...S.base.keys()]);
           for (const f of files) {
             const sha = remote.tree.get(f);
             if (sha === S.tree.get(f)) continue;
@@ -680,7 +849,7 @@
                 if (k in my) merged[k] = my[k]; else delete merged[k];
               }
               S.cards.set(f, merged);
-              if (clash) overwrote.push(strip(json.name || f).replace(/\*/g, ''));
+              if (clash) overwrote.push(strip(json.name || json.short || f).replace(/\*/g, ''));
             }
           }
           S.head = remote.head; S.tree = remote.tree;
@@ -702,11 +871,11 @@
         const m = cmsWas.match(/^window\.CMS\.sizes = (\{.*\});$/m);
         const sizes = m ? JSON.parse(m[1]) : {};
         for (const p of fresh) { const u = S.uploads.get(p); if (u.w && /\.(jpe?g|png)$/i.test(p)) sizes[p] = [u.w, u.h]; }
-        const cms = L.render(L.build(rowsNow()), inBuildOrder(sizes));
+        const cms = L.render(L.build(rowsNow()), inBuildOrder(sizes), L.buildCases(caseRowsNow()));
         if (cms !== cmsWas) entries.push({ path: L.OUT, mode: '100644', type: 'blob', content: cms });
         if (!entries.length) break;
         const edited = changes.filter((f) => !orderOnly(f)), reordered = edited.length < changes.length;
-        const names = edited.map((f) => strip((S.cards.get(f) || S.base.get(f).json).name || '').replace(/\*/g, '') || 'a case study');
+        const names = [...new Set(edited.map((f) => { const j = S.cards.get(f) || S.base.get(f).json; const cj = isCaseFile(f) ? j : S.cards.get(caseFileOf(j)); return cj ? `${cj.short || cj.client || 'a'} case study` : strip(j.name || '').replace(/\*/g, '') || 'a case study'; }))];
         const message = `Admin: ${[names.slice(0, 3).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : ''), reordered ? 'new order for the work' : ''].filter(Boolean).join('; ')}`;
         const base = await gh(`${REPO}/git/commits/${S.head}`);
         const tree = await gh(`${REPO}/git/trees`, { method: 'POST', body: { base_tree: base.tree.sha, tree: entries } });

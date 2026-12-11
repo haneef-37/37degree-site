@@ -224,3 +224,29 @@ textarea.ad-input { resize: vertical; min-height: 76px; }
   .ad-panel { border-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ── A case study's sections ───────────────────────── */
+.ad-facts--tall li { align-items: start; }
+.ad-facts--tall textarea { resize: vertical; }
+.ad-facts--days li { grid-template-columns: 1fr 64px 64px 28px; }
+.ad-blks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ad-blk { border: 1px solid var(--line-2); border-radius: 14px; background: var(--paper-2); transition: border-color .2s; }
+.ad-blk:hover, .ad-blk.is-open { border-color: var(--line); }
+.ad-blk.is-dragging { opacity: .35; }
+.ad-blk__head { display: flex; align-items: center; gap: 2px; padding: 4px 6px 4px 2px; }
+.ad-blk__head .ad-grip { opacity: 1; height: 36px; }
+.ad-blk__t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 8px 4px; text-align: left; }
+.ad-blk__t b { font: 500 13.5px/1.25 var(--font-sans); letter-spacing: -0.01em; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-blk__t span { font: 400 12px/1 var(--font-sans); color: var(--muted); }
+.ad-blk__move { display: flex; flex: none; }
+.ad-blk__body { display: flex; flex-direction: column; gap: 14px; padding: 8px 14px 14px; border-top: 1px solid var(--line-2); }
+.ad-blk__body > .ad-link { align-self: flex-start; }
+.ad-part { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line-2); }
+.ad-part h4 { margin: 0; display: grid; grid-template-columns: 1fr 28px; align-items: start; column-gap: 6px; }
+.ad-part h4 b { font: 500 13px/1.2 var(--font-sans); letter-spacing: -0.01em; }
+.ad-part h4 span { grid-column: 1; margin-top: 4px; font: 400 12px/1.4 var(--font-sans); color: var(--muted); }
+.ad-part h4 .ad-ico { grid-column: 2; grid-row: 1 / span 2; }
+.ad-part--add > span { font: 500 12px/1 var(--font-sans); color: var(--muted); }
+.ad-blks.is-sorting .ad-blk__body { display: none; }
+.ad-facts--tall li { grid-template-columns: 1fr 28px; row-gap: 6px; padding-bottom: 6px; }
+.ad-facts--tall li textarea { grid-column: 1; grid-row: 2; }

@@ -90,12 +90,14 @@ editor; the right side is the real site drawn with your unpublished changes, in 
 
 - **Sign in** with a GitHub fine-grained personal access token for this repository (Contents: read and write).
   The token stays in that browser only. Anyone with write access to the repo can make one.
-- **What it edits:** the cards in `content/calendar/` — add a project, change its title, text, services and facts,
+- **What it edits:** the cards in `content/calendar/` and the case studies in `content/cases/` — add a project, change its title, text, services and facts,
   add / replace / reorder its pictures and clips, mark it Selected, hide or delete it, and drag the work into
   order. The order is saved in each card's `work_order` ("Place in Projects").
 - **Publish** makes one commit: the changed cards, any new uploads (`assets/img/uploads/`, `assets/video/uploads/`)
   and a rebuilt `js/cms.js`. Until then changes are a draft in your browser.
 - **Where it saves** is set in `admin/config.js` (owner, repo, branch). Point the branch at the one the live site
   is published from.
-- The three long case studies (Kampanion, Sidecar, Deccan) keep their write-up and pictures in `js/data.js`;
-  the panel changes only their order, Selected / Published, dates, services and facts.
+- The long case studies (Kampanion, Sidecar, Deccan) are edited the same way. Their write-ups live in
+  `content/cases/<id>.json`: title, intro, dates, pictures, numbers, details and the sections of the story, each
+  with its text and optional points, pictures, clip, numbers, quote, scorecard or schedule. Sections can be added,
+  deleted and dragged into order. `js/data.js` keeps an old copy only as an offline fallback.

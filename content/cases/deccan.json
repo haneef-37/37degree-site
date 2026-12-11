@@ -1,0 +1,126 @@
+{
+  "title": "Launching AI-Native Product in *4 Days*",
+  "short": "Deccan AI · EnterpriseOS",
+  "client": "Deccan AI",
+  "lede": "A landing page that sells a deeply technical enterprise platform to CXOs, operations leaders and compliance heads — designed in four days.",
+  "start": "2026-02-09",
+  "end": "2026-02-12",
+  "duration": "4 days",
+  "logo": "assets/img/logos/deccan.png",
+  "live": "https://deccan.ai/enterprise-os",
+  "tags": [
+    "Product Launch",
+    "Website Design"
+  ],
+  "stack": [
+    "assets/img/dec-cover.png",
+    "assets/img/dec-02.png",
+    "assets/img/dec-05.png"
+  ],
+  "results": [
+    [
+      "4 days",
+      "From brief to a page ready to ship"
+    ],
+    [
+      "4",
+      "Buyer personas served by one page"
+    ],
+    [
+      "5",
+      "Buyer questions, each with its own section"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Deccan AI"
+    ],
+    [
+      "Industry",
+      "AI · Data infrastructure · Enterprise SaaS"
+    ],
+    [
+      "Product",
+      "EnterpriseOS"
+    ],
+    [
+      "Turnaround",
+      "4 days"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "brief",
+      "h": "Make a complex platform feel *simple*",
+      "p": [
+        "EnterpriseOS redesigns enterprise operations around AI-native workflows: agents handle execution at scale while domain experts sharpen their accuracy. The product was ready. It needed a page that felt credible, structured and sharp to buyers allergic to vague AI promises."
+      ]
+    },
+    {
+      "id": "pain",
+      "h": "Open with *pain*, not product",
+      "p": [
+        "The hero anchors on a stat every enterprise buyer already feels: 68% of enterprises are stuck in AI pilot mode. It isn’t a feature pitch, it’s a mirror. From there the page builds an argument: why pilots fail → what AI-native operations look like → how EnterpriseOS gets you there → why you can trust it."
+      ],
+      "img": [
+        "assets/img/dec-01.png",
+        "assets/img/dec-02.png"
+      ]
+    },
+    {
+      "id": "questions",
+      "h": "Every section answers one buyer *question*",
+      "list": [
+        [
+          "What is this?",
+          "Platform overview with the two-layer model: agents + experts."
+        ],
+        [
+          "How does it work?",
+          "A five-step implementation, visually sequenced."
+        ],
+        [
+          "Can I trust the outputs?",
+          "The Helix reliability layer in three capability cards."
+        ],
+        [
+          "Does it apply to my domain?",
+          "A use-case grid: compliance, HR, support, GCC operations."
+        ],
+        [
+          "Who else uses this?",
+          "Named logos, a real testimonial, SOC2 / ISO 27001 / HIPAA / GDPR."
+        ]
+      ],
+      "img": [
+        "assets/img/dec-05.png",
+        "assets/img/dec-06.png"
+      ]
+    },
+    {
+      "id": "compound",
+      "h": "Prove → Scale → *Compound*",
+      "p": [
+        "An objection handler disguised as a product section. Enterprise buyers don’t want a platform overhaul on day one, so the adoption path says: start small, prove value on one workflow, then expand."
+      ],
+      "img": [
+        "assets/img/dec-07.png"
+      ],
+      "metrics": [
+        [
+          "4",
+          "Days to design"
+        ],
+        [
+          "4",
+          "Buyer personas"
+        ],
+        [
+          "1",
+          "Page"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "title": "7-Digit *Pipeline* in 3 Days",
+  "short": "Sidecar × IICS 2025",
+  "client": "Sidecar",
+  "lede": "How we launched Sidecar’s entire brand at South Asia’s biggest logistics show in under two weeks: landing page, booth, collaterals and explainer video, end to end.",
+  "start": "2025-09-08",
+  "end": "2025-09-20",
+  "duration": "10 days",
+  "logo": "assets/img/logos/sidecar.png",
+  "live": "",
+  "tags": [
+    "Brand Launch",
+    "Website",
+    "Motion Design"
+  ],
+  "stack": [
+    "assets/img/side-cover.png",
+    "assets/img/side-05.png",
+    "assets/img/side-07.png"
+  ],
+  "results": [
+    [
+      "$1M+",
+      "Pipeline from three days on the floor"
+    ],
+    [
+      "10 days",
+      "From no brand to a live booth"
+    ],
+    [
+      "5",
+      "Deliverables, designed and shipped"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Sidecar — the AI teammate for logistics"
+    ],
+    [
+      "Event",
+      "IICS 2025, Jio World Convention Centre, Mumbai"
+    ],
+    [
+      "Scope",
+      "Brand, landing page, booth, collaterals, video"
+    ],
+    [
+      "Result",
+      "$1M+ pipeline from one show"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "room",
+      "h": "The right room. *One week* to get ready.",
+      "p": [
+        "Sidecar’s first big public moment was IICS 2025: 200+ exhibitors and 25,000 trade visitors across three days — freight forwarders, airlines, shipping lines, manufacturers.",
+        "They weren’t rebranding, they were launching. No collateral, no event presence, nothing to start from — and everything needed to hold its own in a room of established players."
+      ]
+    },
+    {
+      "id": "schedule",
+      "h": "Ten days, *day by day*",
+      "days": {
+        "total": 10,
+        "items": [
+          {
+            "label": "Brand foundation",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "label": "Collaterals & print",
+            "from": 4,
+            "to": 6
+          },
+          {
+            "label": "Explainer video",
+            "from": 6,
+            "to": 8
+          },
+          {
+            "label": "Landing page",
+            "from": 8,
+            "to": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "print",
+      "h": "Stop people *mid-walk*",
+      "p": [
+        "Booth banners, posters and handouts, all on one visual system and production-ready for print. With 200+ exhibitors competing for the same visitors, everything had to read from ten feet away."
+      ],
+      "img": [
+        "assets/img/side-05.png",
+        "assets/img/side-07.png",
+        "assets/img/side-06.png"
+      ]
+    },
+    {
+      "id": "video",
+      "h": "A video that does the *talking*",
+      "p": [
+        "60–90 seconds to introduce Sidecar, explain the product and land the value. Scripted, designed and produced end to end — built to loop at the booth and live on the landing page."
+      ],
+      "video": "assets/video/sidecar-explainer.mp4"
+    },
+    {
+      "id": "landing",
+      "h": "One page, *two* jobs",
+      "p": [
+        "Explain the product to a cold visitor, and capture leads from warm prospects who had just walked away from the booth. Tight hierarchy: what it is, why it matters, what to do next."
+      ],
+      "img": [
+        "assets/img/side-09.png",
+        "assets/img/side-10.png"
+      ]
+    },
+    {
+      "id": "result",
+      "h": "$1M+ pipeline. *Three* days. One show.",
+      "p": [
+        "Sidecar launched on time, on-brand, and without cutting corners — and turned three days on the floor into more than $1M in pipeline."
+      ],
+      "quote": {
+        "text": "In 10 days, 37degree gave us a full brand launch: landing page, booth, video, everything. The quality was there and we felt super confident and ready.",
+        "who": "Sudhanshu",
+        "role": "CEO, Sidecar"
+      },
+      "scorecard": [
+        [
+          "Brand visual system",
+          "1 day"
+        ],
+        [
+          "Landing page (design + build)",
+          "2 days"
+        ],
+        [
+          "Booth banners + posters",
+          "2 days"
+        ],
+        [
+          "Event collaterals",
+          "2 days"
+        ],
+        [
+          "Brand explainer video",
+          "3 days"
+        ]
+      ]
+    }
+  ]
+}
