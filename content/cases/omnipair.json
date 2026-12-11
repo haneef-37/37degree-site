@@ -1,0 +1,214 @@
+{
+  "title": "One gradient behind *every* launch",
+  "short": "Omnipair · brand system and launch retainer",
+  "client": "Omnipair",
+  "lede": "Omnipair runs four DeFi products on one liquidity mechanism. Since June 2026 we have been its creative retainer: a refreshed brand system first, then the teasers, announcements and templates that carry it week to week.",
+  "start": "2026-06-01",
+  "end": "2026-12-11",
+  "duration": "6 months, ongoing",
+  "logo": "assets/img/logos/omnipair.png",
+  "live": "https://omnipair.fi",
+  "tags": [
+    "Branding",
+    "Strategy",
+    "Motion",
+    "Campaign"
+  ],
+  "stack": [
+    "assets/img/cases/omnipair/cover.jpg",
+    "assets/img/work/omnipair-brandbook-cover.jpg",
+    "assets/img/work/omnipair-social-private-beta.jpg",
+    "assets/img/work/omnipair-palette.jpg",
+    "assets/img/work/omnipair-social-lp-fees-2.jpg"
+  ],
+  "results": [
+    [
+      "33",
+      "Slides in the guidelines deck, across six chapters"
+    ],
+    [
+      "33",
+      "Colour variables in the Figma colour system"
+    ],
+    [
+      "4",
+      "Products carried by one identity"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Omnipair, a permissionless, oracleless DeFi protocol on Solana"
+    ],
+    [
+      "Industry",
+      "Crypto · DeFi"
+    ],
+    [
+      "Engagement",
+      "Marketing design retainer, June 2026 to present"
+    ],
+    [
+      "Scope",
+      "Brand refresh, guidelines, launch campaigns, motion, social design"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "brief",
+      "h": "One mechanism, *four* products",
+      "p": [
+        "Omnipair is a permissionless, oracleless protocol on Solana. One liquidity pool mechanism sits behind four products: swap, borrow, earn and leverage. Its audience is DeFi-native: early adopters, independent operators, liquidity strategists.",
+        "That structure creates a design problem. Someone who discovers Omnipair through a Spot Margin announcement might never see the explainer or the homepage. Our work began with the question of what would make those separate encounters feel like the same company.",
+        "The answer had to be a system a small team could run every week, and it had to hold across a product teaser, a fee announcement and a trading statistic."
+      ]
+    },
+    {
+      "id": "open-horizons",
+      "h": "Open Horizons and the *Sky* Axis",
+      "p": [
+        "We started with strategy: a brand prism that set the character as technical, rational and confident, built around control, reliability and opportunity. From there we developed the Open Horizons visual territory, a meeting of digital impressionism and quiet surrealism: wide painted skies, still water, a lot of room.",
+        "The colour system is called the Sky Axis. The palette is sampled from a horizon at first light, one continuous gradient from deep blue through turquoise to warm orange. The three primaries are stops on that gradient, and tints travel along the axis instead of fading toward white. That gives a designer a rule for choosing the next colour.",
+        "Warm neutrals sit underneath as a deliberate counter to the cold indigo most DeFi brands default to. The identity works in three layers: a glass asterisk for the infrastructure, the aurora gradient for what the protocol does, and people lit by the spill of that gradient for the culture around it."
+      ],
+      "img": [
+        "assets/img/work/omnipair-gradient.jpg",
+        "assets/img/work/omnipair-palette.jpg",
+        "assets/img/work/omnipair-shaders-1.jpg",
+        "assets/img/work/omnipair-shaders-2.jpg"
+      ]
+    },
+    {
+      "id": "guidelines",
+      "h": "A guide the team could *build* with",
+      "p": [
+        "The system is written down in a guidelines deck of 33 slides in six chapters, and built into Figma as 33 colour variables with gradient recipes, so the rules are usable inside the file where the work happens.",
+        "The deck covers the wordmark and its clear space, the construction of the asterisk logomark, the colour shades, typography in M Saans and the dither treatment that gives the imagery its texture, with the settings for square and portrait formats.",
+        "We also used the guide to correct how the products are named, so swap and leverage are described the same way in every place the brand appears. The voice follows the same idea as the visuals: calm and declarative, with no DeFi hype."
+      ],
+      "img": [
+        "assets/img/work/omnipair-brandbook-cover.jpg",
+        "assets/img/work/omnipair-lockup.jpg",
+        "assets/img/work/omnipair-logomark-construction.jpg",
+        "assets/img/work/omnipair-logo.jpg",
+        "assets/img/work/omnipair-typography.jpg"
+      ]
+    },
+    {
+      "id": "lockups",
+      "h": "Profile, cover, *favicon*",
+      "p": [
+        "Most people meet Omnipair as a small square next to a post. Profile picture, social cover and favicon lockups were the priorities in the identity brief, so we built them first and previewed them in place on X, Discord and LinkedIn, in light and dark.",
+        "We also planned a set of print mockups as a further application of the identity, narrowing a list of 21 pieces to 14."
+      ],
+      "img": [
+        "assets/img/work/omnipair-x-profile.jpg",
+        "assets/img/work/omnipair-discord.jpg",
+        "assets/img/work/omnipair-linkedin.jpg"
+      ]
+    },
+    {
+      "id": "dusk",
+      "h": "Dusk: a teaser made of *light*",
+      "p": [
+        "Dusk is the name of Omnipair V2, and its private beta needed a teaser. We built the film around the glass mark: light passes through it and reveals it gradually, a reveal we composited in code.",
+        "The cut then moves through the products on the gradient itself, spot, leverage and borrow, and lands on the promise of any token on Solana before the wordmark and the beta address. It is the brand system in motion: the same axis of colour, now carrying a launch."
+      ],
+      "img": [
+        "assets/img/work/omnipair-dusk-teaser-still.jpg",
+        "assets/img/work/omnipair-social-teaser-1.jpg",
+        "assets/img/work/omnipair-social-teaser-2.jpg"
+      ],
+      "video": "assets/video/work/omnipair-dusk-teaser.mp4"
+    },
+    {
+      "id": "v2",
+      "h": "The V2 *campaign*",
+      "p": [
+        "Around the teaser, the V2 campaign work extended into article-cover direction and launch imagery. The private beta post puts the Open Horizons landscape behind a plain list of what is new: leveraged LP, isolated spot margin, the new pool design, adaptive fees and fee claims in any token.",
+        "The cover imagery uses the same ingredients at banner scale: the asterisk, a painted sky and a single figure on the horizon."
+      ],
+      "img": [
+        "assets/img/work/omnipair-social-private-beta.jpg",
+        "assets/img/work/omnipair-social-quarterly-cover.jpg"
+      ]
+    },
+    {
+      "id": "genesis",
+      "h": "Genesis: *Season* Zero",
+      "p": [
+        "For the Genesis incentive programme, we worked with the Omnipair team on how the campaign should be told and how it should feel to take part.",
+        "That meant the Season Zero story, a piggy-bank mascot concept and a Collect All interaction for the deposit experience. These were campaign and interaction directions developed together with the team."
+      ]
+    },
+    {
+      "id": "spot-margin",
+      "h": "Spot Margin, shown in the *product*",
+      "p": [
+        "Spot Margin needed a short film for X that explained the feature to someone who had never opened the app. We used the interface itself as the set: an introduction card walks through the steps, pick a market and a side, then trade at market or limit, while the real controls respond beside it.",
+        "The film borrows the warm neutral surfaces and the blue of the Sky Axis, so a product walkthrough still reads as Omnipair."
+      ],
+      "img": [
+        "assets/img/work/omnipair-spot-margin-still.jpg"
+      ],
+      "video": "assets/video/work/omnipair-spot-margin.mp4"
+    },
+    {
+      "id": "explainer",
+      "h": "A product explainer for *X*",
+      "p": [
+        "The same format carried the product explainer. Borrowing is shown as two steps, choose collateral and an amount, then choose what to borrow, with the breakdown of loan-to-value, rate and liquidation price in view.",
+        "Each product gets its own short film, and all of them share one layout, one typeface and one palette. Someone who sees only one of them still sees the whole brand."
+      ],
+      "img": [
+        "assets/img/work/omnipair-borrow-still.jpg"
+      ],
+      "video": "assets/video/work/omnipair-borrow.mp4"
+    },
+    {
+      "id": "earn-leverage",
+      "h": "Earn and leverage, as *charts*",
+      "p": [
+        "The earn and leverage piece moves from interface to data. A chart of an hLP vault over one year, drawn on sample data, sits on the gradient and compares the position with simply holding the token. The film then turns to Leverage and the trade panel.",
+        "The gradient frames the chart here instead of filling the screen, which keeps the numbers readable and the piece recognisably part of the set."
+      ],
+      "img": [
+        "assets/img/cases/omnipair/earn-leverage-explainer-still.jpg"
+      ],
+      "video": "assets/video/work/omnipair-leverage.mp4"
+    },
+    {
+      "id": "lp-fees",
+      "h": "A fee announcement worth *stopping* for",
+      "p": [
+        "When liquidity providers on Omnipair had earned more than $25,000 in fees, the team wanted to mark it. A number like that is easy to post and easy to scroll past.",
+        "We set it in the Open Horizons world: a painted coastline at dusk, the figure large, one line of copy. The animated version counts the total up over the landscape, and a second still turns the mark into a glass coin."
+      ],
+      "img": [
+        "assets/img/work/omnipair-social-lp-fees.jpg",
+        "assets/img/work/omnipair-social-lp-fees-2.jpg"
+      ],
+      "video": "assets/video/work/omnipair-lp-fee.mp4"
+    },
+    {
+      "id": "everyday",
+      "h": "The work *between* launches",
+      "p": [
+        "A retainer is mostly the weeks when nothing is launching. For those we built the pieces the team reaches for again and again: a statistics template, a set of four to five post templates, a trading-volume counter animation and the Veto/USDC post.",
+        "The counter animation sets the figure above a glass asterisk keycap and counts total volume upward. Partner posts, such as the Proposal Passed announcement with Solomon, use the dark side of the system with the same glass material."
+      ],
+      "img": [
+        "assets/img/work/omnipair-social-5m-volume.jpg",
+        "assets/img/work/omnipair-social-solomon.jpg"
+      ]
+    },
+    {
+      "id": "gained",
+      "h": "What Omnipair gained",
+      "p": [
+        "A product teaser, a fee announcement and a trading statistic each ask for a different composition. Omnipair now has examples of all three, and the design rules behind them.",
+        "The progression is visible in the work itself: from the gradient variables, to Dusk, to the everyday stats template. Each one is the same sky, used for a different job. That is what lets separate encounters with four products feel like one company."
+      ]
+    }
+  ]
+}
