@@ -1,0 +1,19 @@
+{
+  "name": "Three films for the *question* a demo can’t answer",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-08-24",
+  "end": "2026-09-24",
+  "client": "Almanac",
+  "case_study": "almanac",
+  "services": [
+    "Video",
+    "Motion",
+    "Copy",
+    "Campaign",
+    "Print"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}

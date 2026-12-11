@@ -1,0 +1,178 @@
+{
+  "title": "A flipping *calendar* made the cost of a rollout visible",
+  "short": "Lab0 · Launch films",
+  "client": "Lab0",
+  "lede": "Lab0 builds AI agents for enterprise software implementation. We wrote and produced its launch film, a Demo Day cut and a product showcase, then designed the deck it took to PwC.",
+  "start": "2026-04-01",
+  "end": "2026-08-31",
+  "duration": "April to August 2026",
+  "logo": "assets/img/logos/lab0.png",
+  "tags": [
+    "Video",
+    "Motion",
+    "Copy",
+    "Pitch deck"
+  ],
+  "stack": [
+    "assets/img/cases/lab0/cover.jpg",
+    "assets/img/cases/lab0/launch-kickoff-calendar.jpg",
+    "assets/img/cases/lab0/listens-to-discovery-calls.jpg",
+    "assets/img/work/lab0-launch-still.jpg",
+    "assets/img/cases/lab0/founder-on-camera.jpg"
+  ],
+  "results": [
+    [
+      "2",
+      "Cuts of the film: launch and Demo Day"
+    ],
+    [
+      "52s",
+      "Animatic used to test the timing"
+    ],
+    [
+      "3",
+      "Agents shown working side by side"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Lab0 (YC)"
+    ],
+    [
+      "Industry",
+      "Enterprise tech · AI"
+    ],
+    [
+      "Engagement",
+      "Project partnership from April 2026"
+    ],
+    [
+      "Scope",
+      "Launch film, Demo Day cut, product showcase, pitch deck"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "brief",
+      "h": "Show the person who is *waiting*",
+      "p": [
+        "Enterprise implementation is a chain of ordinary tasks. Someone captures the discovery call. Someone writes up the requirements. Someone configures the product. Lab0’s challenge was to show why changing that sequence matters to the person waiting for the rollout.",
+        "We started with a strategy session and three script routes, each with a different hook: a metaphor, the customer’s journey after the deal closes, and a slow ratchet of delay. The ratchet won. Every new request adds a week or a month, until going live takes six months."
+      ],
+      "img": [
+        "assets/img/cases/lab0/system-diagram.jpg"
+      ]
+    },
+    {
+      "id": "storyboard",
+      "h": "The storyboard and a 52-second *animatic*",
+      "p": [
+        "In the launch storyboard, the calendar takes longer to flip each time another week or month is added. Once the delay is felt, the screen splits into three. One agent works on live discovery, another generates documentation, and a third handles configuration and integrations.",
+        "Side by side, the three views explain the product’s central idea in a way a list of agent names could never demonstrate. The 52-second animatic let us test whether the viewer had enough time to understand each action before we committed to full motion."
+      ],
+      "img": [
+        "assets/img/cases/lab0/launch-kickoff-calendar.jpg"
+      ]
+    },
+    {
+      "id": "launch",
+      "h": "The launch cut: from kickoff to *go-live*",
+      "p": [
+        "The primary cut gives the film room to establish the buyer’s frustration. The script opens on a blunt line, that enterprise software implementation is broken, and lets the delays stack up before Lab0 makes its claim.",
+        "The payoff uses the same calendar the opening spent on delay. The team always knows exactly what everyone is working on, and the days from kickoff to go-live run past in a single strip."
+      ],
+      "img": [
+        "assets/img/work/lab0-launch-still.jpg"
+      ],
+      "video": "assets/video/work/lab0-launch.mp4"
+    },
+    {
+      "id": "founders",
+      "h": "Three founders, *on camera*",
+      "p": [
+        "The middle of the film belongs to the founders. They had watched implementation teams repeat the same process and the same configurations from scratch for every customer, and that observation is the reason the company exists.",
+        "They recorded their section on camera and we built it into the cut with kinetic captions, so the founding story keeps the pace of the motion work on either side of it."
+      ],
+      "img": [
+        "assets/img/cases/lab0/founder-on-camera.jpg"
+      ],
+      "video": "assets/video/work/lab0-founder.mp4"
+    },
+    {
+      "id": "demo-day",
+      "h": "The *Demo Day* cut",
+      "p": [
+        "Demo Day is a room where a succession of companies is pitching. We made a separate version of the film for it, built for an audience that has already seen a hundred pitches.",
+        "Both cuts keep the same explanation of where the waiting time goes. Lab0 could choose the one that fit the occasion."
+      ],
+      "img": [
+        "assets/img/work/lab0-discover-integration-still.jpg"
+      ]
+    },
+    {
+      "id": "showcase",
+      "h": "The product showcase: meet the AI Solutions *Architect*",
+      "p": [
+        "The launch film sells the outcome. The showcase shows the product doing the work, one capability at a time, in the same green, grid and cursor-tag language.",
+        "One scene introduces Lab0’s AI Solutions Architect, then joins a discovery call. A tag marks the call as in progress while the agent listens."
+      ],
+      "img": [
+        "assets/img/cases/lab0/listens-to-discovery-calls.jpg"
+      ],
+      "video": "assets/video/work/lab0-discover-integration.mp4"
+    },
+    {
+      "id": "calls",
+      "h": "On the call: the *question* to ask next",
+      "p": [
+        "During the call, the agent reads what the customer says and prompts the consultant with the question to ask next."
+      ],
+      "img": [
+        "assets/img/cases/lab0/discovery-call-questions.jpg",
+        "assets/img/work/lab0-product-video-still.jpg"
+      ],
+      "video": "assets/video/work/lab0-product-video.mp4"
+    },
+    {
+      "id": "search",
+      "h": "When information is *missing*",
+      "p": [
+        "When something is missing, Lab0 searches the project files for it. We reduced the scene to a sentence, a search and a cursor tag, so the behaviour reads in a second."
+      ],
+      "img": [
+        "assets/img/cases/lab0/searching-project-files.jpg"
+      ],
+      "video": "assets/video/work/lab0-interview-chat.mp4"
+    },
+    {
+      "id": "documents",
+      "h": "Documents that *update* themselves",
+      "p": [
+        "After the call, the artifact agent updates the statement of work and the project plan with what was said. The scene shows the document changing and the agent handing it back."
+      ],
+      "img": [
+        "assets/img/cases/lab0/artifact-agent.jpg"
+      ],
+      "video": "assets/video/work/lab0-artifacts.mp4"
+    },
+    {
+      "id": "deck",
+      "h": "The PwC *pitch* deck",
+      "p": [
+        "In August we designed the pitch deck Lab0 took to PwC. It carries the film’s visual language into a document: traction, live customers, implementation time, market and team on one page."
+      ],
+      "img": [
+        "assets/img/work/lab0-deck-5.jpg"
+      ]
+    },
+    {
+      "id": "gained",
+      "h": "What Lab0 gained",
+      "p": [
+        "Lab0 received a primary launch cut and a separate Demo Day version, so the team could choose the cut that fit the occasion while keeping one explanation of the product.",
+        "The showcase gave them short scenes for each capability, and the deck gave the same story a form for a sales conversation. Other founders noticed the launch film too: one reached out to the studio after seeing it."
+      ]
+    }
+  ]
+}
