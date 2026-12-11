@@ -424,6 +424,10 @@
         <div class="ad-grid2">${field('Client', cin(c, 'client', 'Deccan AI'))}${field('Short name', cin(c, 'short', 'Deccan AI · EnterpriseOS'))}</div>
         ${field('Intro', carea(c, 'lede', 3, 'One or two lines under the title.'))}
         ${flags}
+        <div class="ad-sec"><h3>Story and projects <span>${(c.blocks || []).filter((x) => x.project).length ? `${(c.blocks || []).filter((x) => x.project).length} projects, each with its own page, and the sections that tell the overall story. ` : 'The story, top to bottom. '}Drag to reorder; open one to edit it and see it in the preview.</span></h3>
+          <ol class="ad-blks" data-sort="blocks">${(c.blocks || []).map((b, i) => blockEd(c, b, i)).join('')}</ol>
+          <button class="ad-link" data-cadd-blk>${icon.plus}Add a section</button>
+        </div>
         <div class="ad-sec"><h3>Client logo <span>The small mark shown with the case study’s name while its page is open. Use a one-colour PNG on a transparent background; without one, the client’s initial shows.</span></h3>
           <ul class="ad-tiles">${c.logo ? `<li class="ad-tile ad-tile--logo"><img src="${esc(urlFor(c.logo))}" alt="">
               <span class="ad-tile__acts"><button class="ad-ico" data-clogo="pick" title="Replace">${icon.swap}</button><button class="ad-ico" data-clogo="drop" title="Remove">${icon.x}</button></span></li>`
@@ -439,10 +443,6 @@
         <div class="ad-sec"><h3>Numbers <span>The big figures under the intro.</span></h3>${pairsHTML(c, 'results', 'Number', 'What it counts', 'Add a number')}</div>
         <div class="ad-sec"><h3>Details <span>The list at the top of its page.</span></h3>${pairsHTML(c, 'meta', 'Label', 'Value', 'Add a detail')}
           ${field('Live link', cin(c, 'live', 'https://', 'url'))}</div>
-        <div class="ad-sec"><h3>Sections <span>The story, top to bottom. Drag to reorder; open one to edit it.</span></h3>
-          <ol class="ad-blks" data-sort="blocks">${(c.blocks || []).map((b, i) => blockEd(c, b, i)).join('')}</ol>
-          <button class="ad-link" data-cadd-blk>${icon.plus}Add a section</button>
-        </div>
         ${servicesHTML(r)}${factsHTML(r)}
       </div>`;
     }
@@ -508,7 +508,7 @@
     return `<li class="ad-blk${open ? ' is-open' : ''}" data-i="${i}">
         <div class="ad-blk__head" draggable="true">
           <span class="ad-grip" title="Drag to reorder">${icon.grip}</span>
-          <button class="ad-blk__t" data-blk="${esc(b.id)}" aria-expanded="${open}"><b>${esc(plainT(b.h)) || 'Untitled section'}</b><span>${holds.length ? `Text, ${holds.join(', ')}` : 'Text'}</span></button>
+          <button class="ad-blk__t" data-blk="${esc(b.id)}" aria-expanded="${open}"><b>${esc(plainT(b.h)) || 'Untitled section'}</b><span>${b.project ? 'Project · ' : ''}${holds.length ? `Text, ${holds.join(', ')}` : 'Text'}</span></button>
           <span class="ad-blk__move"><button class="ad-ico" data-cmove="${i}:-1" title="Move up" ${i === 0 ? 'disabled' : ''}>${icon.up}</button><button class="ad-ico" data-cmove="${i}:1" title="Move down" ${i === n - 1 ? 'disabled' : ''}>${icon.down}</button></span>
         </div>${body}
       </li>`;
@@ -675,7 +675,7 @@
     if (b.dataset.act === 'new') return newProject();
     if (b.dataset.act === 'back') { S.sel = null; S.page = false; S.openBlk = null; renderPanel(); return refreshPreview(true); }
     if (b.dataset.page) { S.page = b.dataset.page === '1'; lastFocus = {}; renderPanel({ keep: true }); return refreshPreview(true); }
-    if (row && b.matches('[data-edit]')) { S.sel = row.dataset.file; S.page = false; S.openBlk = null; lastFocus = {}; renderPanel(); return refreshPreview(true); }
+    if (row && b.matches('[data-edit]')) { S.sel = row.dataset.file; S.page = !!(S.cards.get(S.sel) || {}).case_study; S.openBlk = null; lastFocus = {}; renderPanel(); return refreshPreview(true); }
     if (row && b.matches('[data-star]')) { const c = S.cards.get(row.dataset.file); c.highlight = !c.highlight; renderPanel({ keep: true }); return changed(); }
     if (row && b.dataset.move) {
       const files = listFor(S.tab).map((w) => w.file), i = files.indexOf(row.dataset.file), j = i + Number(b.dataset.move);
