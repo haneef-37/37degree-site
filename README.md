@@ -98,6 +98,6 @@ editor; the right side is the real site drawn with your unpublished changes, in 
 - **Where it saves** is set in `admin/config.js` (owner, repo, branch). Point the branch at the one the live site
   is published from.
 - The long case studies (Kampanion, Sidecar, Deccan) are edited the same way. Their write-ups live in
-  `content/cases/<id>.json`: title, intro, dates, pictures, numbers, details and the sections of the story, each
+  `content/cases/<id>.json`: title, intro, client logo, dates, pictures, numbers, details and the sections of the story, each
   with its text and optional points, pictures, clip, numbers, quote, scorecard or schedule. Sections can be added,
   deleted and dragged into order. `js/data.js` keeps an old copy only as an offline fallback.

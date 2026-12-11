@@ -134,6 +134,8 @@
       id: idOf(c.file),
       client: String(c.client || '').trim(),
       logo: safeImg(c.logo) ? c.logo : null,
+      // its width ÷ height, so the mark is sized like the other logos
+      logoAr: safeImg(c.logo) && Number(c.logo_ar) > 0 ? Number(c.logo_ar) : undefined,
       title: rich(c.title) || '',
       short: String(c.short || c.client || '').trim(),
       lede: rich(c.lede) || '',

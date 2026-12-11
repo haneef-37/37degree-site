@@ -143,6 +143,8 @@
   // logos are drawn as masks in the surrounding text colour, sized by how much ink they put down (shape × density),
   // so a wide dense wordmark and a small open mark look equally big
   const LOGO_BY_SRC = Object.fromEntries(LOGOS.map((l) => [l.src, l]));
+  // a case study's own logo, set in the admin panel, when it isn't one of the marks above
+  Object.values(CASES).forEach((C) => { if (C.logo && C.logoAr && !LOGO_BY_SRC[C.logo]) LOGO_BY_SRC[C.logo] = { ar: C.logoAr, d: 0.3, name: C.client }; });
   function logoHTML(src, base, label) {
     const l = LOGO_BY_SRC[src] || { ar: 4, d: 0.3, name: label || '' };
     const h = Math.round(base * clamp(Math.pow(0.9 / (l.ar * (l.d || 0.3)), 0.35), 0.6, 1.35));

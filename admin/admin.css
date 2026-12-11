@@ -250,3 +250,5 @@ textarea.ad-input { resize: vertical; min-height: 76px; }
 .ad-blks.is-sorting .ad-blk__body { display: none; }
 .ad-facts--tall li { grid-template-columns: 1fr 28px; row-gap: 6px; padding-bottom: 6px; }
 .ad-facts--tall li textarea { grid-column: 1; grid-row: 2; }
+.ad-tile--logo { cursor: default; background: #F9F7F6; }
+.ad-tile--logo img { object-fit: contain; padding: 18%; }

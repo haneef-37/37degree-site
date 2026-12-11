@@ -402,6 +402,11 @@
         <div class="ad-grid2">${field('Client', cin(c, 'client', 'Deccan AI'))}${field('Short name', cin(c, 'short', 'Deccan AI · EnterpriseOS'))}</div>
         ${field('Intro', carea(c, 'lede', 3, 'One or two lines under the title.'))}
         ${flags}
+        <div class="ad-sec"><h3>Client logo <span>The small mark shown with the case study’s name while its page is open. Use a one-colour PNG on a transparent background; without one, the client’s initial shows.</span></h3>
+          <ul class="ad-tiles">${c.logo ? `<li class="ad-tile ad-tile--logo"><img src="${esc(urlFor(c.logo))}" alt="">
+              <span class="ad-tile__acts"><button class="ad-ico" data-clogo="pick" title="Replace">${icon.swap}</button><button class="ad-ico" data-clogo="drop" title="Remove">${icon.x}</button></span></li>`
+            : `<li class="ad-add"><button data-clogo="pick">${icon.plus}<span>Add a logo</span></button></li>`}</ul>
+        </div>
         <div class="ad-sec"><h3>Dates <span>Where it sits on the calendar, and the dates printed at the top of its page.</span></h3>
           <div class="ad-grid2">${field('On the calendar, from', text(r, 'date', '', 'date'))}${field('to', text(r, 'end', '', 'date'))}</div>
           <div class="ad-grid2">${field('On its page, from', cin(c, 'start', '', 'date'))}${field('to', cin(c, 'end', '', 'date'))}</div>
@@ -697,7 +702,16 @@
       }
       return false;
     }
-    if (d.cadd) (getPath(c, d.cadd) || (setPath(c, d.cadd, []), getPath(c, d.cadd))).push(d.row === 'day' ? { label: '', from: 1, to: 1 } : ['', '']);
+    if (d.clogo === 'pick') {
+      const [path] = await pickFiles('photos', false);
+      if (!path) return false;
+      // drawn as a silhouette in the page's ink, so it needs a see-through background
+      if (/\.jpe?g$/i.test(path)) { toast('A logo needs a transparent background: use a PNG.', 'bad'); return false; }
+      const u = S.uploads.get(path);
+      c.logo = path;
+      c.logo_ar = u && u.w && u.h ? Math.round((u.w / u.h) * 1000) / 1000 : 4;
+    } else if (d.clogo === 'drop') { c.logo = ''; delete c.logo_ar; }
+    else if (d.cadd) (getPath(c, d.cadd) || (setPath(c, d.cadd, []), getPath(c, d.cadd))).push(d.row === 'day' ? { label: '', from: 1, to: 1 } : ['', '']);
     else if (d.cdel) { const [arr, i] = parentOf(c, d.cdel); arr.splice(Number(i), 1); }
     else if (d.cpick) {
       const paths = await pickFiles('photos');
