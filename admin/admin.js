@@ -23,6 +23,8 @@
   const MAX_IMG = 20 * 1024 * 1024, MAX_CLIP = 60 * 1024 * 1024;
 
   const icon = {
+    eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.9 5.8A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.7M14.5 17.900a9 9 0 0 1-2.5.6C6 18.5 2.5 12 2.5 12a17 17 0 0 1 4-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     grip: '<svg viewBox="0 0 16 16" aria-hidden="true"><g fill="currentColor"><circle cx="6" cy="4" r="1.1"/><circle cx="10" cy="4" r="1.1"/><circle cx="6" cy="8" r="1.1"/><circle cx="10" cy="8" r="1.1"/><circle cx="6" cy="12" r="1.1"/><circle cx="10" cy="12" r="1.1"/></g></svg>',
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     up: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 9.5 8 5.5l4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -239,6 +241,7 @@
   };
   function previewURL() {
     const q = new URLSearchParams({ preview: ++previewN });
+    if (S.sel ? isQuoteRow(S.cards.get(S.sel)) : S.tab === 'quotes') { q.set('view', 'stories'); return `../index.html?${q}`; }
     if (S.tab === 'all' || (S.sel && !listFor('selected').some((w) => w.file === S.sel))) q.set('filter', 'all');
     return `../index.html?${q}${S.sel && S.page ? hashFor(S.sel) : ''}`;
   }
@@ -275,7 +278,7 @@
         setTimeout(() => {
           if (n !== previewN) return;
           scrollers.forEach((s) => { const el = doc.querySelector(s); if (el && at[s]) { el.scrollLeft = at[s][0]; el.scrollTop = at[s][1]; } });
-          const tile = focus && (doc.querySelector(`.col--wall [data-open-id="${focus}"]`) || doc.querySelector(`.ag-wall [data-open-id="${focus}"]`));
+          const tile = focus && (doc.querySelector(`.col--wall [data-open-id="${focus}"]`) || doc.querySelector(`.ag-wall [data-open-id="${focus}"]`) || doc.querySelector(`.card[data-id="${focus}"]`));
           if (tile && tile !== lastFocus.el && focus !== lastFocus.id) tile.scrollIntoView({ inline: 'center', block: 'center' });
           lastFocus = { id: focus };
           if (wantSec) { showSection(doc, wantSec); wantSec = null; }
@@ -331,6 +334,18 @@
 
   /* ── Panel: the list ──────────────────────────────── */
   const thumbHTML = (w) => (w.thumb ? `<img src="${esc(urlFor(w.thumb))}" alt="" loading="lazy">` : w.clip ? `<video src="${esc(urlFor(w.clip))}#t=0.5" muted preload="metadata"></video>` : `<i>${esc((w.client || '·')[0])}</i>`);
+  const isQuoteRow = (r) => r && r.card === 'Testimonial';
+  const quoteItems = () => rowsNow().filter(isQuoteRow).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const visBtn = (r) => `<button class="ad-ico ad-vis" data-vis aria-pressed="${!!r.publish}" title="${r.publish ? 'On the site: click to hide it' : 'Hidden: click to show it on the site'}">${r.publish ? icon.eye : icon.eyeOff}</button>`;
+  function quotesListHTML() {
+    return quoteItems().map((r) => `<li class="ad-row${isDirty(r.file) ? ' is-dirty' : ''}" data-file="${esc(r.file)}">
+        <button class="ad-row__open" data-edit aria-label="Edit ${esc(r.name)}">
+          <span class="ad-thumb ad-thumb--face">${(r.photos || [])[0] ? `<img src="${esc(urlFor(r.photos[0]))}" alt="" loading="lazy">` : `<i>${esc((r.name || '·')[0])}</i>`}</span>
+          <span class="ad-row__t"><b>${esc(r.name || 'New testimonial')}</b><span>${esc(r.summary || '')}</span><span class="ad-tags">${r.client ? `<span class="ad-tag">${esc(r.client)}</span>` : ''}${r.publish ? '' : '<span class="ad-tag ad-tag--off">Hidden</span>'}</span></span>
+        </button>
+        <span class="ad-row__acts">${visBtn(r)}</span>
+      </li>`).join('') || '<li class="ad-empty">No testimonials yet.</li>';
+  }
   function listHTML() {
     const sel = listFor('selected'), all = listFor('all'), list = S.tab === 'all' ? all : sel;
     const row = (w, i) => {
@@ -343,21 +358,23 @@
           <span class="ad-row__t"><b>${esc(w.client)}</b><span>${esc(w.title)}</span><span class="ad-tags">${badge}${off}</span></span>
         </button>
         <span class="ad-row__acts">
+          ${visBtn(w.r)}
           <button class="ad-ico ad-star" data-star aria-pressed="${!!w.r.highlight}" title="${w.r.highlight ? 'In Selected work: click to take it out' : 'Add to Selected work'}">${icon.star}</button>
           <span class="ad-move"><button class="ad-ico" data-move="-1" title="Move up" ${i === 0 ? 'disabled' : ''}>${icon.up}</button><button class="ad-ico" data-move="1" title="Move down" ${i === list.length - 1 ? 'disabled' : ''}>${icon.down}</button></span>
         </span>
       </li>`;
     };
     return `<div class="ad-panel__head">
-        <h1>Work</h1>
-        <button class="ad-btn ad-btn--primary ad-btn--sm" data-act="new">${icon.plus}New project</button>
+        <h1>${S.tab === 'quotes' ? 'Testimonials' : 'Work'}</h1>
+        ${S.tab === 'quotes' ? `<button class="ad-btn ad-btn--primary ad-btn--sm" data-act="new-quote">${icon.plus}New testimonial</button>` : `<button class="ad-btn ad-btn--primary ad-btn--sm" data-act="new">${icon.plus}New project</button>`}
       </div>
       <div class="ad-tabs" role="tablist">
         <button role="tab" data-tab="selected" aria-selected="${S.tab === 'selected'}">Selected work <i>${sel.length}</i></button>
         <button role="tab" data-tab="all" aria-selected="${S.tab === 'all'}">All work <i>${all.length}</i></button>
+        <button role="tab" data-tab="quotes" aria-selected="${S.tab === 'quotes'}">Testimonials <i>${quoteItems().length}</i></button>
       </div>
-      <p class="ad-hint">${S.tab === 'selected' ? 'What Projects opens on, in this order. Drag to reorder; the star adds or removes a piece.' : 'Every project, in the order “All work” shows them. Hidden ones and ones without a picture sit at the end.'}</p>
-      <ol class="ad-list" data-sort="work">${list.map(row).join('') || '<li class="ad-empty">Nothing here yet.</li>'}</ol>`;
+      <p class="ad-hint">${S.tab === 'quotes' ? 'The notes from clients in Story. Open one to change its words, name or photo; the eye shows or hides it.' : S.tab === 'selected' ? 'What Projects opens on, in this order. Drag to reorder; the star adds or removes a piece.' : 'Every project, in the order “All work” shows them. Hidden ones and ones without a picture sit at the end. The eye shows or hides a piece.'}</p>
+      ${S.tab === 'quotes' ? `<ol class="ad-list">${quotesListHTML()}</ol>` : `<ol class="ad-list" data-sort="work">${list.map(row).join('') || '<li class="ad-empty">Nothing here yet.</li>'}</ol>`}`;
   }
 
   /* ── Panel: one project ───────────────────────────── */
@@ -398,6 +415,22 @@
       <div class="ad-chips">${SERVICES.map((s) => `<button class="ad-chip" data-service="${s}" aria-pressed="${(r.services || []).includes(s)}">${s}</button>`).join('')}</div></div>`;
   function editorHTML(file) {
     const r = S.cards.get(file), w = workItems().find((x) => x.file === file) || {};
+    if (isQuoteRow(r)) {
+      const pic = (r.photos || [])[0];
+      return `<div class="ad-panel__head ad-panel__head--ed">
+        <button class="ad-ico ad-back" data-act="back" title="Back to the list">${icon.back}</button>
+        <div class="ad-crumb"><b>${esc(r.name || 'New testimonial')}</b><span>${esc(r.client || '')}</span></div>
+      </div><div class="ad-form">
+        ${field('Their words', `<textarea class="ad-input" data-k="summary" rows="5" placeholder="What they said, without quotation marks.">${esc(r.summary)}</textarea>`)}
+        <div class="ad-grid2">${field('Name', text(r, 'name', 'Omar Alsafadi'))}${field('Role, company', text(r, 'client', 'Founder, Aria Music'))}</div>
+        <div class="ad-sec"><h3>Photo <span>Their face, shown small on the note. Without one, their initial shows.</span></h3>
+          <ul class="ad-tiles">${pic ? `<li class="ad-tile"><img src="${esc(urlFor(pic))}" alt=""><span class="ad-tile__acts"><button class="ad-ico" data-swap="photos:0" title="Replace">${icon.swap}</button><button class="ad-ico" data-drop="photos:0" title="Remove">${icon.x}</button></span></li>` : `<li class="ad-add"><button data-pick="face">${icon.plus}<span>Add a photo</span></button></li>`}</ul>
+        </div>
+        ${field('Date', text(r, 'date', '', 'date'), 'Where the note sits on the Story calendar.')}
+        <div class="ad-sec ad-sec--flags">${toggle(r, 'publish', 'Published', 'Off hides it from the site without deleting it.')}</div>
+        <button class="ad-link ad-link--danger" data-act="delete">Delete this testimonial</button>
+      </div>`;
+    }
     const isCase = !!w.isCase;
     const head = `<div class="ad-panel__head ad-panel__head--ed">
         <button class="ad-ico ad-back" data-act="back" title="Back to the list">${icon.back}</button>
@@ -673,7 +706,15 @@
     const row = b.closest('.ad-row'), r = S.sel && S.cards.get(S.sel);
     if (b.dataset.tab) { S.tab = b.dataset.tab; renderPanel(); return refreshPreview(true); }
     if (b.dataset.act === 'new') return newProject();
-    if (b.dataset.act === 'back') { S.sel = null; S.page = false; S.openBlk = null; renderPanel(); return refreshPreview(true); }
+    if (b.dataset.act === 'new-quote') {
+      const file = `${L.DIR}/testimonial-${hex(6)}.json`;
+      S.cards.set(file, { name: '', card: 'Testimonial', kind: 'Note', date: today(), client: '', summary: '', photos: [], highlight: true, placeholder_date: true, publish: true });
+      S.fresh.add(file); S.sel = file; S.page = false;
+      renderPanel(); changed();
+      const t = $('[data-k="summary"]', panel); return t && t.focus();
+    }
+    if (row && b.matches('[data-vis]')) { const c = S.cards.get(row.dataset.file); c.publish = !c.publish; renderPanel({ keep: true }); return changed(); }
+    if (b.dataset.act === 'back') { if (isQuoteRow(S.cards.get(S.sel))) S.tab = 'quotes'; S.sel = null; S.page = false; S.openBlk = null; renderPanel(); return refreshPreview(true); }
     if (b.dataset.page) { S.page = b.dataset.page === '1'; lastFocus = {}; renderPanel({ keep: true }); return refreshPreview(true); }
     if (row && b.matches('[data-edit]')) { S.sel = row.dataset.file; S.page = !!(S.cards.get(S.sel) || {}).case_study; S.openBlk = null; lastFocus = {}; renderPanel(); return refreshPreview(true); }
     if (row && b.matches('[data-star]')) { const c = S.cards.get(row.dataset.file); c.highlight = !c.highlight; renderPanel({ keep: true }); return changed(); }
@@ -694,7 +735,7 @@
       const kind = b.dataset.pick, paths = await pickFiles(kind);
       if (!paths.length) return;
       const key = kind === 'clips' ? 'clips' : 'photos';
-      r[key] = [...(r[key] || []), ...paths];
+      r[key] = kind === 'face' ? paths.slice(0, 1) : [...(r[key] || []), ...paths];
     } else if (b.dataset.swap) {
       const [kind, i] = b.dataset.swap.split(':');
       const [path] = await pickFiles(kind === 'photos' && isStill(r.photos[i]) ? 'still' : kind, false);
@@ -702,9 +743,10 @@
       r[kind][i] = path;
     } else if (b.dataset.drop) { const [kind, i] = b.dataset.drop.split(':'); r[kind].splice(Number(i), 1); setKey(r, kind, r[kind]); }
     else if (b.dataset.act === 'delete') {
-      const ok = await dialog({ title: 'Delete this project?', body: '<p>It comes off the site when you publish. To take it down but keep it, switch off “Published” instead.</p>', ok: 'Delete', danger: true });
+      const wasQuote = isQuoteRow(r);
+      const ok = await dialog({ title: wasQuote ? 'Delete this testimonial?' : 'Delete this project?', body: '<p>It comes off the site when you publish. To take it down but keep it, switch off “Published” instead.</p>', ok: 'Delete', danger: true });
       if (!ok) return;
-      S.cards.delete(S.sel); S.fresh.delete(S.sel); S.sel = null; S.page = false;
+      S.cards.delete(S.sel); S.fresh.delete(S.sel); S.sel = null; S.page = false; if (wasQuote) S.tab = 'quotes';
       renderPanel(); return changed();
     } else return;
     renderPanel({ keep: true });

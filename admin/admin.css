@@ -111,6 +111,10 @@ code { font: 500 12px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border
 .ad-row__acts { flex: none; display: flex; align-items: center; }
 .ad-move { display: flex; width: 0; overflow: hidden; transition: width .15s; }
 .ad-row:hover .ad-move, .ad-row:focus-within .ad-move { width: 56px; }
+.ad-vis { color: var(--ink); }
+.ad-vis svg { width: 16px; height: 16px; }
+.ad-vis[aria-pressed="false"] { color: var(--faint); }
+.ad-thumb--face img { border-radius: 999px; }
 .ad-star { color: var(--faint); }
 .ad-star svg { width: 15px; height: 15px; }
 .ad-star path { fill: none; }
