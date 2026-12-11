@@ -1,0 +1,19 @@
+{
+  "name": "An event guests *met* before the venue",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-02-01",
+  "end": "2026-04-25",
+  "client": "Superteam UAE",
+  "case_study": "superteam-uae",
+  "services": [
+    "Event",
+    "Branding",
+    "Website",
+    "Copy",
+    "Print"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}

@@ -1,0 +1,191 @@
+{
+ "title": "A new reason to *watch*, every month",
+ "short": "Solana Ecosystem Call · monthly campaigns",
+ "client": "Solana Ecosystem Call",
+ "lede": "Since March 2026 we have been the design team behind the Solana Ecosystem Call’s monthly campaigns: a themed web tool for each edition, artwork for the chapters, and the images that carry the jokes on the live show.",
+ "start": "2026-03-01",
+ "end": "2026-12-11",
+ "duration": "10 months, ongoing",
+ "logo": "assets/img/logos/sec.png",
+ "live": "https://ecosystemcall.com/",
+ "tags": [
+  "Campaign",
+  "Web app",
+  "Print",
+  "Copy"
+ ],
+ "stack": [
+  "assets/img/cases/solana-ecosystem-call/cover.jpg",
+  "assets/img/work/sec8-murder-1.jpg",
+  "assets/img/work/sec4-footify-1.jpg",
+  "assets/img/work/sec6-toyify-1.jpg",
+  "assets/img/work/sec-poster-1.jpg"
+ ],
+ "results": [
+  [
+   "10",
+   "Monthly editions on retainer, March to December"
+  ],
+  [
+   "6",
+   "Edition web tools designed and built"
+  ],
+  [
+   "~22",
+   "Superteam chapters with their own July billboard"
+  ]
+ ],
+ "meta": [
+  [
+   "Company",
+   "Solana Ecosystem Call, the monthly community call for the Solana ecosystem, hosted by SOL Brothers"
+  ],
+  [
+   "Industry",
+   "Crypto · Community · Live broadcast"
+  ],
+  [
+   "Engagement",
+   "Marketing design retainer since March 2026"
+  ],
+  [
+   "Scope",
+   "Monthly campaign tools, chapter artwork, show graphics, event collateral"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "A monthly show needs a fresh *reason* to tune in",
+   "p": [
+    "The Solana Ecosystem Call goes live on the last Thursday of every month: news, launches and the people building on Solana, in one broadcast. The format repeats. The reason to show up cannot.",
+    "So each edition is a standalone creative build with its own theme. Our retainer with Benny and the SEC team started on 1 March 2026 and covers whatever that month’s idea needs. Some months that is a single image that has to land a joke on one slide. Other months it is a campaign that has to work for around 22 local chapters at once.",
+    "The pattern we settled into: give every viewer something personal to make and post before the show, give the chapters something of their own, and give the hosts pictures that do half the punchline for them."
+   ],
+   "img": [
+    "assets/img/work/sec-poster-1.jpg"
+   ]
+  },
+  {
+   "id": "first-calls",
+   "h": "March and April: the first *two* calls",
+   "p": [
+    "The retainer began with the first edition. The SOL Brothers broadcast aired on 26 March and the second show followed on 30 April.",
+    "From the start the brief was the same as it is now: make each month’s call feel like an event of its own, in a visual world people recognise as the Ecosystem Call."
+   ],
+   "img": [
+    "assets/img/work/sec-poster-2.jpg",
+    "assets/img/work/sec-poster-3.jpg"
+   ]
+  },
+  {
+   "id": "felt-crimes",
+   "h": "May: the Felt Crimes *Division*",
+   "p": [
+    "The third edition turned the audience into Muppet-style suspects. We built the intake as a noir case file: a dim evidence board, a typed form clipped to it, and one instruction to sign in with X and file your Solana crime.",
+    "The site pulls your handle and profile picture, runs the suspect through the lab and pins a felt mugshot to the board, ready to download and share. Sticky notes beside the form carry the practical details, including when the next call is and where to RSVP, so the joke and the invitation sit in the same frame."
+   ],
+   "img": [
+    "assets/img/work/sec3-felt-1.jpg",
+    "assets/img/work/sec3-felt-5.jpg",
+    "assets/img/work/sec3-felt-2.jpg"
+   ]
+  },
+  {
+   "id": "world-cup",
+   "h": "June: a World Cup player *card* for every viewer",
+   "p": [
+    "For the June call we built the Solana World Cup 2026: sign in with X and get your own player card, drawn in a 90s anime noir style under stadium floodlights.",
+    "Every card carries a rating, a rarity, a position and a Superteam chapter, so the site keeps score. A board shows the rarest pulls so far, a leaderboard ranks the players, and a standings table counts cards by team. One person’s card became a reason for their whole side to turn up.",
+    "The same month we worked through the show’s social creative with Benny in a live review: topical Photoshop gags, a children’s-book cover for a guide to earning a retweet, and infomercial-style imagery for the call’s go-to-market spots. That session also picked the next month’s theme: bad commercials."
+   ],
+   "img": [
+    "assets/img/work/sec4-footify-1.jpg",
+    "assets/img/work/sec4-footify-2.jpg",
+    "assets/img/work/sec4-footify-3.jpg",
+    "assets/img/work/sec4-footify-4.jpg"
+   ]
+  },
+  {
+   "id": "salesmen",
+   "h": "July: Solana *Salesmen*",
+   "p": [
+    "Bad commercials became Solana Salesmen, a satirical recruitment portal in full 1990s GeoCities dress: starfield background, rainbow type, a visitor counter and a flashing Apply Now button. Wanted: closers. No experience, no shame, no gas fees.",
+    "Connect your X account and the portal makes you Salesman of the Month, with a placard to post and a matching cover image for your profile.",
+    "The useful work here was cutting. An early version offered style pickers and a token price-tag poster. In review with Benny we agreed that every extra choice was a place for people to drop off, and that a price-tag poster only works for people who already have a token to talk about. We removed both and centred the whole flow on three things anyone can use: the profile, the cover and the placard."
+   ],
+   "img": [
+    "assets/img/work/sec5-salesmen-1.jpg"
+   ]
+  },
+  {
+   "id": "billboards",
+   "h": "July: a billboard for *every* chapter",
+   "p": [
+    "The same edition had to reach the local Superteam chapters. We designed a billboard poster series for roughly 22 of them, each one built around a nominated Solana product, plus a teaser and interstitials for the campaign.",
+    "For the broadcast itself we reviewed the run of show with Benny joke by joke and made one image for each. A live slide only has room for one idea, so each picture had to carry its punchline alone: a wallet logo under cobwebs for a product nobody has opened in years, hands coming out of graves for the accounts an algorithm change brought back to the timeline."
+   ]
+  },
+  {
+   "id": "toyify",
+   "h": "August: Toyify and the Breakpoint *ticket*",
+   "p": [
+    "With Breakpoint 2026 set for London in November, the August call gave away a ticket. The way in was Toyify: connect with X and get yourself as a boxed, collectible action figure.",
+    "We built the campaign site as a toy shop after closing time, with figures on the shelves, a golden BP26 admit-one ticket, and a feed of fresh boxes coming off the line as people post theirs. The page also does the plain job of explaining what the call is and when it runs, for everyone arriving from a friend’s post."
+   ],
+   "img": [
+    "assets/img/work/sec6-toyify-1.jpg",
+    "assets/img/work/sec6-toyify-2.jpg",
+    "assets/img/work/sec6-toyify-3.jpg"
+   ]
+  },
+  {
+   "id": "solana-high",
+   "h": "September: Solana High, class of *’26*",
+   "p": [
+    "Back-to-school month became a yearbook. Solana High opens on a leather-bound book on a scratched wooden desk. Connect X to join the class and the yearbook builds your portrait and hands you a senior superlative.",
+    "It is the quietest of the tools and one of the most shareable. Everyone wants to know what they were voted most likely to do."
+   ],
+   "img": [
+    "assets/img/work/sec7-solhigh-1.jpg"
+   ]
+  },
+  {
+   "id": "murder-board",
+   "h": "October: the Murder *Board*",
+   "p": [
+    "For Halloween the premise was one line: someone killed you at the party, and two of your mutuals did it. Log in with X, solve your own murder, then share the board.",
+    "We built it as a cartoon haunted house in slime green and purple, with a Most Wanted list, a wall of the latest victims and a bounty for playing before the show on 29 October. Naming two mutuals on every board means each share pulls two more people toward the call."
+   ],
+   "img": [
+    "assets/img/work/sec8-murder-1.jpg",
+    "assets/img/work/sec8-murder-2.jpg"
+   ]
+  },
+  {
+   "id": "breakpoint",
+   "h": "November: London, and chocolate for *Breakpoint*",
+   "p": [
+    "November took the call to London in Breakpoint month, and the retainer covered the edition as usual.",
+    "Breakpoint also gave us a brief that had nothing to do with a screen: chocolate. We designed a Rocky Chocky bar wrapper with a golden ticket inside, planned from October alongside a set of coasters. It is the same idea as the web tools in a different material. Something small with the campaign on it that a person wants to keep, and to show someone else."
+   ]
+  },
+  {
+   "id": "december",
+   "h": "December: the *tenth* edition",
+   "p": [
+    "The tenth edition airs a few days before Christmas, and its tool is in build as we write this.",
+    "The reviews have been about restraint again. Make the character most of the card. Strip the decoration back by half. Keep anything playful for the loading screen, where it fills the wait, instead of putting it between a person and the thing they came to post."
+   ]
+  },
+  {
+   "id": "gained",
+   "h": "What SEC *gained*",
+   "p": [
+    "Three audiences get something each month. A viewer gets a personal thing to make and post: a mugshot, a player card, a placard, a toy, a yearbook page, a suspect board. A chapter gets artwork of its own, as in July. The hosts get images that land a joke in the second it is on screen.",
+    "Because the tools all start from an X profile, every share is also an invitation to the next call, and the Murder Board showed how far that can go by putting two more names on each one.",
+    "For the SEC team the retainer means the monthly theme can be ambitious without a new production team each time. The idea is agreed at the start of the month and there is a working site, artwork and show graphics by the last Thursday."
+   ]
+  }
+ ]
+}

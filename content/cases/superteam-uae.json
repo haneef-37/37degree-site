@@ -1,0 +1,126 @@
+{
+  "title": "An event guests *met* before the venue",
+  "short": "Superteam UAE · Solana Economic Zone Dubai",
+  "client": "Superteam UAE",
+  "lede": "Event design for the Solana Economic Zone in Dubai: one identity carried from a link on a phone to a personal invitation to the graphics on the venue floor, alongside the chapter’s own website.",
+  "start": "2026-02-01",
+  "end": "2026-04-25",
+  "duration": "About 3 months",
+  "logo": "assets/img/logos/superteam.png",
+  "live": "https://sezdubaix37.framer.website",
+  "tags": [
+    "Event",
+    "Branding",
+    "Website",
+    "Copy",
+    "Print"
+  ],
+  "stack": [
+    "assets/img/cases/superteam-uae/cover.jpg",
+    "assets/img/work/site-sez-dubai-26-3.jpg",
+    "assets/img/work/site-sez-dubai-26-2.jpg",
+    "assets/img/work/site-st-uae-1.jpg"
+  ],
+  "results": [
+    [
+      "6 days",
+      "20–25 April at Alserkal Avenue, on one identity"
+    ],
+    [
+      "5",
+      "Themed agenda days, each with its own place on the site"
+    ],
+    [
+      "3",
+      "Workstreams in one scope: website, on-ground engagement, communication assets"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Superteam UAE, the Solana community in the Emirates, and its Solana Economic Zone event in Dubai"
+    ],
+    [
+      "Industry",
+      "Crypto · Community · Events"
+    ],
+    [
+      "Engagement",
+      "Event design, from February 2026"
+    ],
+    [
+      "Scope",
+      "Event identity and copy, event website, guest and speaker invitations, venue graphics, print"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "brief",
+      "h": "One identity, read at three *distances*",
+      "p": [
+        "Solana Economic Zone brings founders, builders, investors and policy leaders to Dubai for six days in April. For most of them the event starts long before the venue does.",
+        "A potential guest meets it as a link on a phone. A speaker meets it as an invitation. An attendee on the floor might only glance at a backdrop or a standee on the way to a session. The identity had to be legible at each of those distances, and it had to feel like the same event every time.",
+        "So we scoped the work along the guest’s journey: the website first, then the invitations, then the physical graphics."
+      ]
+    },
+    {
+      "id": "website",
+      "h": "The website gives the RSVP a clear *place*",
+      "p": [
+        "The direction is Dubai in daylight: blue sky, palms, the calligraphy of the Museum of the Future, with postage stamps and ticket stubs as the recurring graphic device. It reads as an invitation to a place as much as to a conference.",
+        "The first screen answers the two questions every guest has, when and where: 20–25 April, Alserkal Avenue. Next to it, a ticket-shaped panel keeps the call to action in view the whole way down the page, so registering never has to be looked for.",
+        "Below that the page works through what a guest needs in order. Speakers come grouped by what they bring: regulatory, ecosystem, investment, institutional finance, RWA and technical. The agenda gives each day a theme, from Policy and Regulation through Trading, Institutional and Payments to an AI and Crypto demo day. Then side events, and the questions people actually ask: visas, hotels, grants, sponsorship.",
+        "We designed it responsive, refined the copy and calls to action, and built it in Framer."
+      ],
+      "img": [
+        "assets/img/work/site-sez-dubai-26-1.jpg",
+        "assets/img/work/site-sez-dubai-26-2.jpg",
+        "assets/img/work/site-sez-dubai-26-3.jpg",
+        "assets/img/work/site-sez-dubai-26-4.jpg",
+        "assets/img/work/site-sez-dubai-26-6.jpg"
+      ]
+    },
+    {
+      "id": "guest-card",
+      "h": "An invitation that makes the guest part of the *artwork*",
+      "p": [
+        "An event like this travels by people saying they are going. We wanted the invitation itself to do that job.",
+        "The scope paired each invitation with a personalised link. Open it and you get a card with your name on it in the event’s identity, ready to download and share. One object works twice: in private it is an invitation, in public it is a personal announcement.",
+        "For the organisers that gives every invitation a specific reason to travel beyond the person it was sent to. Speaker invites and guest invites were planned on the same system, so a speaker’s announcement and a guest’s card look like parts of one event."
+      ]
+    },
+    {
+      "id": "venue",
+      "h": "The same graphics at venue *scale*",
+      "p": [
+        "The on-ground part of the scope started with a map of the physical touchpoints, from arrival to the stage, and creative direction for the booth and backdrop. Each touchpoint was treated as a prompt to do something: scan, sign up, share.",
+        "Around that sat the communication assets an event team reaches for every day: banners in print and digital formats, posters and standees, social creatives in multiple sizes, email banners, all specified print-ready.",
+        "Putting web, invitations and print in one scope meant the team could review how the identity carried across formats, at every size from a phone screen to a backdrop."
+      ]
+    },
+    {
+      "id": "chapter-site",
+      "h": "The chapter’s own *home*",
+      "p": [
+        "Our Superteam UAE work also includes the chapter website: the home for Solana’s builders in the Emirates, built in Framer.",
+        "It is a darker, calmer counterpart to the event site. A globe turned to the Gulf sits behind one line, We lead Solana’s growth in the UAE, and the page then does the chapter’s daily jobs: upcoming events, the projects that trust the team, members, perks, and how to make the move to Dubai.",
+        "The two sites point at each other. The chapter site carries a standing link to the Solana Economic Zone in Dubai, and the event site lists its side events straight from Superteam’s own events calendar."
+      ],
+      "img": [
+        "assets/img/work/site-st-uae-1.jpg",
+        "assets/img/work/site-st-uae-2.jpg",
+        "assets/img/work/site-st-uae-3.jpg",
+        "assets/img/work/site-st-uae-5.jpg"
+      ]
+    },
+    {
+      "id": "gained",
+      "h": "What Superteam UAE *gained*",
+      "p": [
+        "A common visual direction for every moment before and during the event, instead of a website, an invite and a set of banners made separately and reconciled later.",
+        "A website that puts the date, the place and the ticket in front of a guest in the first screen and keeps the RSVP within reach after that.",
+        "And an invitation designed to be passed on. The guest card is the clearest expression of the whole idea: the guest becomes part of the artwork, and every invitation has a reason to travel beyond the person it was sent to."
+      ]
+    }
+  ]
+}
