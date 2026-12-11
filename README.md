@@ -109,3 +109,7 @@ A case study in `content/cases/` is on the site only while a published card in `
 ### Working without a sign-in
 
 While `signIn` is `false` in `admin/config.js`, the panel opens without a GitHub key on a copy of the site running on your own computer (`python3 -m http.server 4370`, then `/admin/`). It reads the files in your folder; changes stay in the browser, and only Publish asks for the sign-in. Set `signIn: true` once the site is live.
+
+### Clients and their projects
+
+In a case study file, a section marked `"project": true` is a project inside that client's story. The client's page shows the opening sections, the pictures, then a tile for every project; each tile opens the project's own page (`#work/<client>/<section>`), with Next and a way back. Sections without the mark stay part of the story. `"when"` adds a date line to a project. Both are set in the admin, in the section's editor.

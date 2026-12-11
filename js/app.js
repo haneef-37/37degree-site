@@ -1343,7 +1343,7 @@
     return `<button class="pp-next" ${n.attr}>
         ${n.pic ? `<span class="pp-next__pic"><img src="${n.pic}" alt="" loading="lazy"></span>` : ''}
         <span class="pp-next__txt">
-          <span class="pp-next__k">Next ${n.kind}</span>
+          <span class="pp-next__k">${n.label || `Next ${n.kind}`}</span>
           <span class="pp-next__t">${strip(n.title)}</span>
           <span class="pp-next__c">${n.client} · ${n.len}</span>
         </span>
@@ -1373,6 +1373,40 @@
     const n = CASES[CASE_ORDER[(CASE_ORDER.indexOf(C.id) + 1) % CASE_ORDER.length]];
     return { attr: `data-case-next="${n.id}"`, kind: 'case study', pic: n.cover, client: n.client, title: n.title, len: n.duration };
   }
+  // A client's case study can hold projects: the page tells the whole story, shows a tile for each project, and each
+  // tile opens that project's own page.
+  const partsOf = (C) => C.blocks.filter((b) => b.project);
+  const partNo = (i) => String(i + 1).padStart(2, '0');
+  function partsHTML(C) {
+    const parts = partsOf(C);
+    return `<section class="pp-sec pp-parts" id="sec-projects">
+        <h2>${parts.length} project${parts.length > 1 ? 's' : ''} with ${C.client}</h2>
+        <div class="pp-parts__grid">${parts.map((b, i) => `<button class="pp-part" data-case-part="${C.id}/${b.id}">
+            <span class="pp-part__pic">${b.img ? `<img src="${b.img[0]}" alt="" loading="lazy">` : b.video ? `<video src="${b.video}#t=0.5" muted playsinline preload="metadata"></video>` : `<i>${partNo(i)}</i>`}</span>
+            <span class="pp-part__txt"><span class="pp-part__k">${partNo(i)}${b.when ? ` · ${b.when}` : ''}</span><span class="pp-part__t">${strip(b.h)}</span></span>
+            <span class="pp-next__go">${icon.arrow}</span>
+          </button>`).join('')}</div>
+      </section>`;
+  }
+  // what comes before the first project opens the story; the pictures of the whole; the projects; then how it closes
+  function clientBodyHTML(C) {
+    const first = C.blocks.findIndex((b) => b.project);
+    const html = (list) => list.map((b) => blockHTML(b, C)).join('');
+    return html(C.blocks.slice(0, first)) + shotsHTML(C.stack) + partsHTML(C) + html(C.blocks.slice(first).filter((b) => !b.project));
+  }
+  function partHTML(C, b) {
+    const parts = partsOf(C), i = parts.indexOf(b), n = parts[i + 1];
+    const next = n
+      ? { attr: `data-case-part="${C.id}/${n.id}"`, kind: 'project', pic: n.img && n.img[0], client: C.client, title: n.h, len: n.when || `${i + 2} of ${parts.length}` }
+      : { attr: `data-case-bar="${C.id}"`, label: 'Back to', pic: C.cover, client: C.client, title: C.title, len: `${parts.length} projects` };
+    return `<article class="paper paper--part">
+        <p class="pp-meta"><button class="pp-back" data-case-bar="${C.id}">${icon.arrow}<span>${C.client}</span></button><span>${b.when ? `${b.when} · ` : ''}Project ${i + 1} of ${parts.length}</span></p>
+        <header class="pp-hero"><h1>${strip(b.h)}</h1></header>
+        ${blockHTML({ ...b, h: '', img: null }, C)}
+        ${shotsHTML(b.img)}
+        ${endHTML(next)}
+      </article>`;
+  }
   function sheetHTML(C) {
     // the numbers row already says the result, so the list doesn't repeat it
     const facts = [...C.meta.filter(([k]) => !(C.results && k === 'Result')), ...(C.live ? [['Live', `<a href="${C.live}" target="_blank" rel="noopener">${C.live.replace(/^https?:\/\//, '')} ↗</a>`]] : [])];
@@ -1384,8 +1418,7 @@
         </header>
         <dl class="pp-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         ${C.results ? `<div class="pp-results">${C.results.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>` : ''}
-        ${C.blocks.map((b) => blockHTML(b, C)).join('')}
-        ${shotsHTML(C.stack)}
+        ${partsOf(C).length ? clientBodyHTML(C) : C.blocks.map((b) => blockHTML(b, C)).join('') + shotsHTML(C.stack)}
         ${endHTML(nextCase(C))}
       </article>`;
   }
@@ -1558,9 +1591,21 @@
     markVisited(ev.id);
   }
 
+  function openPart(id, pid) {
+    const C = CASES[id], b = C && C.blocks.find((x) => x.project && x.id === pid);
+    if (!b) return openCase(id);
+    closeAll(true);
+    const key = `${id}/${pid}`;
+    sheetScroll.delete(key);
+    showSheet(partHTML(C, b), key);
+    open = { kind: 'sheet', id: key, el: $(`.card--case[data-case="${id}"]`, mq.matches ? agenda : track) };
+    stepIn('sheet', `#work/${key}`);
+    setOwner(C.logo ? { logo: C.logo } : { mono: C.client[0] }, C.short);
+  }
   function openCase(id, section, srcEl, opts = {}) {
     const C = CASES[id];
     if (!C) return;
+    if (section && C.blocks.some((b) => b.project && b.id === section)) return openPart(id, section);
     closeAll(true);
     const caseCard = $(`.card--case[data-case="${id}"]`, mq.matches ? agenda : track);
     showSheet(sheetHTML(C), id);
@@ -1743,7 +1788,7 @@
     // the board: a piece opens big
     const ex = t.closest('.board .ex');
     if (ex) return panMoved ? undefined : openPiece(Number(ex.dataset.ex), $('img', ex));
-    const pic = open && open.kind === 'sheet' && !t.closest('.pp-next') && t.closest('.paper img');
+    const pic = open && open.kind === 'sheet' && !t.closest('.pp-next') && !t.closest('.pp-part') && t.closest('.paper img');
     if (pic) return openViewer(pic.getAttribute('src'), pic);
     // "Work with us" is a plain link to the booking page (BOOK), in a new tab
     if (t.closest('.cta, .pp-btn')) return;
@@ -1753,6 +1798,12 @@
     if (t.closest('.wall__more')) return setFilter('all');
     // clicking the margins around the paper puts it away
     if (t.closest('[data-close]') || t === focusEl || t === scrim || t === sheet) return closeAll();
+    const partBtn = t.closest('[data-case-part]');
+    if (partBtn) {
+      const [id, pid] = partBtn.dataset.casePart.split('/');
+      closeAll(true);
+      return requestAnimationFrame(() => openPart(id, pid));
+    }
     const nextBtn = t.closest('[data-case-next]');
     if (nextBtn) {
       const id = nextBtn.dataset.caseNext;
@@ -1799,12 +1850,12 @@
   mq.addEventListener('change', render);
 
   function fromHash() {
-    const m = location.hash.match(/^#work\/([\w-]+)/);
-    if (!m || (open && open.id === m[1])) return;
+    const m = location.hash.match(/^#work\/([\w-]+)(?:\/([\w-]+))?/);
+    if (!m || (open && open.id === (m[2] ? `${m[1]}/${m[2]}` : m[1]))) return;
     if (!(history.state && history.state.open)) history.replaceState(null, '', here());
     if (CASES[m[1]]) {
       if (!mq.matches) scrollToDate(CASES[m[1]].start, `[data-case="${m[1]}"]`);
-      return setTimeout(() => openCase(m[1]), 250);
+      return setTimeout(() => openCase(m[1], m[2]), 250);
     }
     const ev = BY_ID[m[1]];
     if (!ev || !isProject(ev)) return;

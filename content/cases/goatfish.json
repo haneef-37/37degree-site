@@ -1,140 +1,186 @@
 {
-  "title": "Frames for a year of Web3 *stories*",
-  "short": "Goatfish · Web3 media agency",
-  "client": "Goatfish",
-  "lede": "Goatfish is a Web3 media agency. We started in January 2026 with its own brand and website, then became the design desk behind its client productions: we design the frames, Goatfish's animator takes them into motion.",
-  "start": "2026-01-01",
-  "end": "2026-12-11",
-  "duration": "11 months, ongoing",
-  "logo": "assets/img/logos/goatfish.png",
-  "live": "https://www.goatfish.xyz",
-  "tags": ["Branding", "Website", "Video", "Event"],
-  "stack": [
-    "assets/img/cases/goatfish/cover.jpg",
-    "assets/img/work/superteam-au-launch-1.jpg",
-    "assets/img/work/goatfish-site-light-2.jpg",
-    "assets/img/work/superteam-au-poster-1.jpg"
+ "title": "Frames for a year of Web3 *stories*",
+ "short": "Goatfish · Web3 media agency",
+ "client": "Goatfish",
+ "lede": "Goatfish is a Web3 media agency. We started in January 2026 with its own brand and website, then became the design desk behind its client productions: we design the frames, Goatfish's animator takes them into motion.",
+ "start": "2026-01-01",
+ "end": "2026-12-11",
+ "duration": "11 months, ongoing",
+ "logo": "assets/img/logos/goatfish.png",
+ "live": "https://www.goatfish.xyz",
+ "tags": [
+  "Branding",
+  "Website",
+  "Video",
+  "Event"
+ ],
+ "stack": [
+  "assets/img/cases/goatfish/cover.jpg",
+  "assets/img/work/superteam-au-launch-1.jpg",
+  "assets/img/work/goatfish-site-light-2.jpg",
+  "assets/img/work/superteam-au-poster-1.jpg"
+ ],
+ "results": [
+  [
+   "6",
+   "Pieces in the November production batch"
   ],
-  "results": [
-    ["6", "Pieces in the November production batch"],
-    ["175s", "Running time across that batch"],
-    ["5", "Videos storyboarded in October"],
-    ["3", "Flint releases designed in one month"]
+  [
+   "175s",
+   "Running time across that batch"
   ],
-  "meta": [
-    ["Company", "Goatfish"],
-    ["Industry", "Web3 media and video production"],
-    ["Engagement", "Creative collaboration since January 2026"],
-    ["Scope", "Brand refresh, Framer website, event design, storyboards and video frames"]
+  [
+   "5",
+   "Videos storyboarded in October"
   ],
-  "blocks": [
-    {
-      "id": "brief",
-      "h": "An agency that needed a *design* desk",
-      "p": [
-        "Goatfish tells stories through video for Web3 teams. It came to us for two things: its own brand and website, and a steady hand on the design stage of the videos it makes for clients.",
-        "Early on we agreed a simple handoff. We design the frames. Goatfish's animator takes them into motion. That split held for the whole year, across product reveals, explainers and show intros.",
-        "It also set the shape of the work. Goatfish could bring us in for one stage of a single production, or hand us a batch that ran across several client brands at once."
-      ]
-    },
-    {
-      "id": "site",
-      "h": "A brand and a site Goatfish could *run* itself",
-      "p": [
-        "The first job was Goatfish itself. We refreshed the brand and designed and built the landing page in Framer, in light and dark.",
-        "The page leads with the line \"we tell stories through videos\" and the showreel, then explains the name: a school of small fish swimming together to look like one much larger fish. Strength in numbers, which is how the agency describes its own community.",
-        "The work section was built to hold a clip or stills for each project next to the original social link. We planned the homepage around roughly 15 clients, with team profiles to follow once the photography was ready. The contact form was set up to send enquiries to a sheet the team owns.",
-        "At handoff we gave Goatfish a remix link, so the site was copied into its own Framer workspace. The team can go live, edit projects, links and credits without us, and add us back as an editor when a component needs work."
-      ],
-      "img": [
-        "assets/img/work/goatfish-site-light-1.jpg",
-        "assets/img/work/goatfish-site-dark-1.jpg",
-        "assets/img/work/goatfish-site-light-2.jpg",
-        "assets/img/work/goatfish-site-dark-2.jpg",
-        "assets/img/work/goatfish-site-light-3.jpg",
-        "assets/img/work/goatfish-site-dark-3.jpg"
-      ]
-    },
-    {
-      "id": "oro-moca",
-      "h": "ORO and MOCA",
-      "p": [
-        "Two more brands, ORO and MOCA, sat on the same engagement from the start. Our records keep them with Goatfish under one branding and website project that began in January 2026 and has since closed."
-      ]
-    },
-    {
-      "id": "flint",
-      "h": "Flint: three releases in one *month*",
-      "p": [
-        "Flint is a fully onchain perpetuals exchange on Solana. In November Goatfish produced three pieces for it, and we designed the frames for each: Spot (43 seconds), Trading Comp (45 seconds) and Mainnet Alpha (45 seconds).",
-        "The Mainnet Alpha script had the most to carry. It moves a trader from onchain execution to multi-collateral and cross margin, then closes on the invitation to join the closed alpha. Our frames had to give each of those ideas its own beat inside 45 seconds.",
-        "Designing all three together meant Flint's releases looked like one product speaking, even though each video had a different job."
-      ],
-      "metrics": [
-        ["43s", "Spot"],
-        ["45s", "Trading Comp"],
-        ["45s", "Mainnet Alpha"]
-      ]
-    },
-    {
-      "id": "phantom",
-      "h": "Phantom × Frontier Traders",
-      "p": [
-        "A 15-second piece in the same November batch. At that length there is room for one idea, so the frames were designed to land it and get out of the way."
-      ]
-    },
-    {
-      "id": "superteam-au",
-      "h": "Superteam Australia: The Outback *Frontier*",
-      "p": [
-        "For Superteam Australia we designed the event identity for The Outback Frontier: a launch event on 22 April and a developer event on 23 April in Melbourne, with a matching Sydney edition.",
-        "Each city gets its own landmark and its own sky under the same title lettering, so a square social post and a tall poster read as one series.",
-        "The relationship carried into video later in the year. For First Light, the Superteam Australia podcast, we storyboarded the 13-second intro that Goatfish produced."
-      ],
-      "img": [
-        "assets/img/work/superteam-au-launch-1.jpg",
-        "assets/img/work/superteam-au-launch-2.jpg",
-        "assets/img/work/superteam-au-poster-1.jpg",
-        "assets/img/work/superteam-au-poster-3.jpg",
-        "assets/img/work/superteam-au-poster-2.jpg",
-        "assets/img/work/superteam-au-poster-4.jpg"
-      ]
-    },
-    {
-      "id": "spotlight",
-      "h": "Superteam Spotlight",
-      "p": [
-        "A separate 14-second Spotlight piece for Superteam, designed alongside the First Light intro in the November batch."
-      ]
-    },
-    {
-      "id": "borderless",
-      "h": "Borderless UNP: an explainer in *storyboards*",
-      "p": [
-        "For the Borderless UNP explainer we storyboarded for Goatfish, using its deBridge work as the motion reference so the animator had a known style to build towards.",
-        "In early October the brief grew by three new videos. We worked from rough drafts to cleaned-up frames and handed them over as each one was ready, and Goatfish's team animated and finished the films. The final revised set was approved and shared with the client on 14 October."
-      ]
-    },
-    {
-      "id": "debridge",
-      "h": "deBridge, video two",
-      "p": [
-        "deBridge runs through this partnership twice: as the motion reference for the explainer storyboards, and as a production in its own right. At the end of September we completed our part of a second deBridge video with Goatfish."
-      ]
-    },
-    {
-      "id": "gained",
-      "h": "What Goatfish gained",
-      "p": [
-        "A site it owns and edits, and a design partner it can plug into a production at whatever stage it needs.",
-        "The numbers show how that was used. In October we delivered storyboard design for five videos. The November batch was six pieces totalling 175 seconds: three Flint releases, Phantom × Frontier Traders and two Superteam productions.",
-        "The split stayed the same throughout. We design the frames, Goatfish's animator moves them, and the agency can take on a batch across several client brands without rebuilding the process each time."
-      ],
-      "quote": {
-        "text": "Puru, you’ve made it so smooth that none of us have any idea, yet the work is getting done.",
-        "who": "Prado",
-        "role": "Founder, Goatfish"
-      }
-    }
+  [
+   "3",
+   "Flint releases designed in one month"
   ]
+ ],
+ "meta": [
+  [
+   "Company",
+   "Goatfish"
+  ],
+  [
+   "Industry",
+   "Web3 media and video production"
+  ],
+  [
+   "Engagement",
+   "Creative collaboration since January 2026"
+  ],
+  [
+   "Scope",
+   "Brand refresh, Framer website, event design, storyboards and video frames"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "An agency that needed a *design* desk",
+   "p": [
+    "Goatfish tells stories through video for Web3 teams. It came to us for two things: its own brand and website, and a steady hand on the design stage of the videos it makes for clients.",
+    "Early on we agreed a simple handoff. We design the frames. Goatfish's animator takes them into motion. That split held for the whole year, across product reveals, explainers and show intros.",
+    "It also set the shape of the work. Goatfish could bring us in for one stage of a single production, or hand us a batch that ran across several client brands at once."
+   ]
+  },
+  {
+   "id": "site",
+   "h": "A brand and a site Goatfish could *run* itself",
+   "p": [
+    "The first job was Goatfish itself. We refreshed the brand and designed and built the landing page in Framer, in light and dark.",
+    "The page leads with the line \"we tell stories through videos\" and the showreel, then explains the name: a school of small fish swimming together to look like one much larger fish. Strength in numbers, which is how the agency describes its own community.",
+    "The work section was built to hold a clip or stills for each project next to the original social link. We planned the homepage around roughly 15 clients, with team profiles to follow once the photography was ready. The contact form was set up to send enquiries to a sheet the team owns.",
+    "At handoff we gave Goatfish a remix link, so the site was copied into its own Framer workspace. The team can go live, edit projects, links and credits without us, and add us back as an editor when a component needs work."
+   ],
+   "img": [
+    "assets/img/work/goatfish-site-light-1.jpg",
+    "assets/img/work/goatfish-site-dark-1.jpg",
+    "assets/img/work/goatfish-site-light-2.jpg",
+    "assets/img/work/goatfish-site-dark-2.jpg",
+    "assets/img/work/goatfish-site-light-3.jpg",
+    "assets/img/work/goatfish-site-dark-3.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "oro-moca",
+   "h": "ORO and MOCA",
+   "p": [
+    "Two more brands, ORO and MOCA, sat on the same engagement from the start. Our records keep them with Goatfish under one branding and website project that began in January 2026 and has since closed."
+   ],
+   "project": true
+  },
+  {
+   "id": "flint",
+   "h": "Flint: three releases in one *month*",
+   "p": [
+    "Flint is a fully onchain perpetuals exchange on Solana. In November Goatfish produced three pieces for it, and we designed the frames for each: Spot (43 seconds), Trading Comp (45 seconds) and Mainnet Alpha (45 seconds).",
+    "The Mainnet Alpha script had the most to carry. It moves a trader from onchain execution to multi-collateral and cross margin, then closes on the invitation to join the closed alpha. Our frames had to give each of those ideas its own beat inside 45 seconds.",
+    "Designing all three together meant Flint's releases looked like one product speaking, even though each video had a different job."
+   ],
+   "metrics": [
+    [
+     "43s",
+     "Spot"
+    ],
+    [
+     "45s",
+     "Trading Comp"
+    ],
+    [
+     "45s",
+     "Mainnet Alpha"
+    ]
+   ],
+   "project": true
+  },
+  {
+   "id": "phantom",
+   "h": "Phantom × Frontier Traders",
+   "p": [
+    "A 15-second piece in the same November batch. At that length there is room for one idea, so the frames were designed to land it and get out of the way."
+   ],
+   "project": true
+  },
+  {
+   "id": "superteam-au",
+   "h": "Superteam Australia: The Outback *Frontier*",
+   "p": [
+    "For Superteam Australia we designed the event identity for The Outback Frontier: a launch event on 22 April and a developer event on 23 April in Melbourne, with a matching Sydney edition.",
+    "Each city gets its own landmark and its own sky under the same title lettering, so a square social post and a tall poster read as one series.",
+    "The relationship carried into video later in the year. For First Light, the Superteam Australia podcast, we storyboarded the 13-second intro that Goatfish produced."
+   ],
+   "img": [
+    "assets/img/work/superteam-au-launch-1.jpg",
+    "assets/img/work/superteam-au-launch-2.jpg",
+    "assets/img/work/superteam-au-poster-1.jpg",
+    "assets/img/work/superteam-au-poster-3.jpg",
+    "assets/img/work/superteam-au-poster-2.jpg",
+    "assets/img/work/superteam-au-poster-4.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "spotlight",
+   "h": "Superteam Spotlight",
+   "p": [
+    "A separate 14-second Spotlight piece for Superteam, designed alongside the First Light intro in the November batch."
+   ],
+   "project": true
+  },
+  {
+   "id": "borderless",
+   "h": "Borderless UNP: an explainer in *storyboards*",
+   "p": [
+    "For the Borderless UNP explainer we storyboarded for Goatfish, using its deBridge work as the motion reference so the animator had a known style to build towards.",
+    "In early October the brief grew by three new videos. We worked from rough drafts to cleaned-up frames and handed them over as each one was ready, and Goatfish's team animated and finished the films. The final revised set was approved and shared with the client on 14 October."
+   ],
+   "project": true
+  },
+  {
+   "id": "debridge",
+   "h": "deBridge, video two",
+   "p": [
+    "deBridge runs through this partnership twice: as the motion reference for the explainer storyboards, and as a production in its own right. At the end of September we completed our part of a second deBridge video with Goatfish."
+   ],
+   "project": true
+  },
+  {
+   "id": "gained",
+   "h": "What Goatfish gained",
+   "p": [
+    "A site it owns and edits, and a design partner it can plug into a production at whatever stage it needs.",
+    "The numbers show how that was used. In October we delivered storyboard design for five videos. The November batch was six pieces totalling 175 seconds: three Flint releases, Phantom × Frontier Traders and two Superteam productions.",
+    "The split stayed the same throughout. We design the frames, Goatfish's animator moves them, and the agency can take on a batch across several client brands without rebuilding the process each time."
+   ],
+   "quote": {
+    "text": "Puru, you’ve made it so smooth that none of us have any idea, yet the work is getting done.",
+    "who": "Prado",
+    "role": "Founder, Goatfish"
+   }
+  }
+ ]
 }

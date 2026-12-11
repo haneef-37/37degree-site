@@ -76,7 +76,8 @@
    "img": [
     "assets/img/work/sec-poster-2.jpg",
     "assets/img/work/sec-poster-3.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "felt-crimes",
@@ -89,7 +90,8 @@
     "assets/img/work/sec3-felt-1.jpg",
     "assets/img/work/sec3-felt-5.jpg",
     "assets/img/work/sec3-felt-2.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "world-cup",
@@ -104,7 +106,8 @@
     "assets/img/work/sec4-footify-2.jpg",
     "assets/img/work/sec4-footify-3.jpg",
     "assets/img/work/sec4-footify-4.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "salesmen",
@@ -116,7 +119,8 @@
    ],
    "img": [
     "assets/img/work/sec5-salesmen-1.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "billboards",
@@ -124,7 +128,8 @@
    "p": [
     "The same edition had to reach the local Superteam chapters. We designed a billboard poster series for roughly 22 of them, each one built around a nominated Solana product, plus a teaser and interstitials for the campaign.",
     "For the broadcast itself we reviewed the run of show with Benny joke by joke and made one image for each. A live slide only has room for one idea, so each picture had to carry its punchline alone: a wallet logo under cobwebs for a product nobody has opened in years, hands coming out of graves for the accounts an algorithm change brought back to the timeline."
-   ]
+   ],
+   "project": true
   },
   {
    "id": "toyify",
@@ -137,7 +142,8 @@
     "assets/img/work/sec6-toyify-1.jpg",
     "assets/img/work/sec6-toyify-2.jpg",
     "assets/img/work/sec6-toyify-3.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "solana-high",
@@ -148,7 +154,8 @@
    ],
    "img": [
     "assets/img/work/sec7-solhigh-1.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "murder-board",
@@ -160,7 +167,8 @@
    "img": [
     "assets/img/work/sec8-murder-1.jpg",
     "assets/img/work/sec8-murder-2.jpg"
-   ]
+   ],
+   "project": true
   },
   {
    "id": "breakpoint",
@@ -168,7 +176,8 @@
    "p": [
     "November took the call to London in Breakpoint month, and the retainer covered the edition as usual.",
     "Breakpoint also gave us a brief that had nothing to do with a screen: chocolate. We designed a Rocky Chocky bar wrapper with a golden ticket inside, planned from October alongside a set of coasters. It is the same idea as the web tools in a different material. Something small with the campaign on it that a person wants to keep, and to show someone else."
-   ]
+   ],
+   "project": true
   },
   {
    "id": "december",
@@ -176,7 +185,8 @@
    "p": [
     "The tenth edition airs a few days before Christmas, and its tool is in build as we write this.",
     "The reviews have been about restraint again. Make the character most of the card. Strip the decoration back by half. Keep anything playful for the loading screen, where it fills the wait, instead of putting it between a person and the thing they came to post."
-   ]
+   ],
+   "project": true
   },
   {
    "id": "gained",

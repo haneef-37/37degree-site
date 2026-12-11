@@ -1,128 +1,132 @@
 {
-  "title": "Positioning Dench as a *revenue* engine, then storyboarding the film",
-  "short": "Dench · Launch film",
-  "client": "Dench",
-  "lede": "Dench did not want to launch as another AI CRM. We worked out the positioning with the team, wrote the script routes, and storyboarded a launch film that is now in motion.",
-  "start": "2026-09-22",
-  "end": "2026-12-11",
-  "duration": "Ongoing since September 2026",
-  "tags": [
-    "Strategy",
-    "Copy",
-    "Video",
-    "Motion"
+ "title": "Positioning Dench as a *revenue* engine, then storyboarding the film",
+ "short": "Dench · Launch film",
+ "client": "Dench",
+ "lede": "Dench did not want to launch as another AI CRM. We worked out the positioning with the team, wrote the script routes, and storyboarded a launch film that is now in motion.",
+ "start": "2026-09-22",
+ "end": "2026-12-11",
+ "duration": "Ongoing since September 2026",
+ "tags": [
+  "Strategy",
+  "Copy",
+  "Video",
+  "Motion"
+ ],
+ "stack": [
+  "assets/img/cases/dench/cover.jpg",
+  "assets/img/cases/dench/storyboard-finds-buyers.jpg",
+  "assets/img/cases/dench/glass-ui-slack.jpg",
+  "assets/img/cases/dench/automations-light.jpg"
+ ],
+ "results": [],
+ "meta": [
+  [
+   "Company",
+   "Dench"
   ],
-  "stack": [
-    "assets/img/cases/dench/cover.jpg",
-    "assets/img/cases/dench/storyboard-finds-buyers.jpg",
-    "assets/img/cases/dench/glass-ui-slack.jpg",
-    "assets/img/cases/dench/automations-light.jpg"
+  [
+   "Industry",
+   "AI · Sales and revenue software"
   ],
-  "results": [],
-  "meta": [
-    [
-      "Company",
-      "Dench"
-    ],
-    [
-      "Industry",
-      "AI · Sales and revenue software"
-    ],
-    [
-      "Engagement",
-      "Discovery from September 2026, launch film in progress"
-    ],
-    [
-      "Scope",
-      "Positioning, scripts, storyboard, product UI for film, motion"
-    ]
+  [
+   "Engagement",
+   "Discovery from September 2026, launch film in progress"
   ],
-  "blocks": [
-    {
-      "id": "brief",
-      "h": "More than an *AI CRM*",
-      "p": [
-        "Dench came to us in September with a launch film to make and a category problem to solve first. The product finds buyers, qualifies them and builds the pipeline to work them. Calling it an AI CRM would file it next to tools that do far less.",
-        "The team’s brief was clear about the enemy: the grunt work of selling, spread across tools that do not talk to each other. Our job was to find the words for what Dench is, then build a film around them."
-      ],
-      "img": [
-        "assets/img/cases/dench/buyers-globe.jpg"
-      ]
-    },
-    {
-      "id": "positioning",
-      "h": "A CRM records. A revenue engine *acts*.",
-      "p": [
-        "We wrote the positioning before any script. The line we kept coming back to: a CRM records what happened, a revenue engine makes the next thing happen.",
-        "That gave the film its category, the revenue engine, and its promise to the person watching. Their job was never to update the CRM. It was to find the next buyer and close the deal.",
-        "We also set two rules for the writing. No competitor names, and no number claims the team could not stand behind."
-      ],
-      "img": [
-        "assets/img/cases/dench/end-card-wordmark.jpg"
-      ]
-    },
-    {
-      "id": "scripts",
-      "h": "Three script *routes*",
-      "p": [
-        "In October we wrote three routes on the same positioning so the team could choose a tone, not just a set of lines.",
-        "The script kept moving after that first round. Later versions tried a cold open built from film references before cutting to the product. The current structure is simple: the job you were hired for, the engine that does the rest, and where it lives."
-      ],
-      "list": [
-        "Direct: reframe the CRM as a database your team has to feed, then show Dench doing the feeding.",
-        "A stark open: the lines every rep says and never gets to, then the product that does the work.",
-        "Evolution of the CRM: place Dench as the next step after the system of record."
-      ]
-    },
-    {
-      "id": "storyboard",
-      "h": "The storyboard: find, qualify, *build*",
-      "p": [
-        "The storyboard follows the three verbs in the script. Dench finds your next buyers, qualifies them, and builds the pipeline to work them.",
-        "Each beat is a product moment redrawn for film. A search for the right companies turns into a globe of faces. A lead card fills in with fit and signals. A campaign view shows personalised drafts ready to send.",
-        "The team gave us a dummy workspace so every frame could start from the real product."
-      ],
-      "img": [
-        "assets/img/cases/dench/storyboard-finds-buyers.jpg",
-        "assets/img/cases/dench/storyboard-enrich-qualify-build.jpg",
-        "assets/img/cases/dench/lead-high-fit.jpg",
-        "assets/img/cases/dench/campaign-personalised-drafts.jpg"
-      ]
-    },
-    {
-      "id": "automations",
-      "h": "Reviewing the *automation* UI",
-      "p": [
-        "In November we reviewed the storyboard with the team, frame by frame. The automation section changed the most.",
-        "Early frames used generic visuals for AI at work. We replaced them with specific use cases: a phone call, Slack, a meeting recording, workflows that run overnight. To show several automations at once we designed a glass UI that floats product moments over the scene.",
-        "The same review added a beat for where Dench lives: in your meetings, in Slack, in Claude. One leads frame was swapped for an outreach sequence, and a metric on meeting bookings came out because there was no data to verify it."
-      ],
-      "img": [
-        "assets/img/cases/dench/glass-ui-meetings.jpg",
-        "assets/img/cases/dench/glass-ui-slack.jpg"
-      ]
-    },
-    {
-      "id": "motion",
-      "h": "Motion and *readability*",
-      "p": [
-        "First previews of the launch cut went to the team at the end of November. The notes were about pacing, sound, voiceover and the opening frame.",
-        "The largest change was the palette. The first version of the storyboard was dark. In early December we tested a light version, with an off-white background and white cards. It read better and the team preferred it. We also added colour to the people Dench finds, so the eye lands on the result.",
-        "We are now working through the remaining revisions, including a new animation of Dench joining a call."
-      ],
-      "img": [
-        "assets/img/cases/dench/search-dark.jpg",
-        "assets/img/cases/dench/buyers-qualified.jpg",
-        "assets/img/cases/dench/automations-light.jpg"
-      ]
-    },
-    {
-      "id": "status",
-      "h": "Where the film *stands*",
-      "p": [
-        "The launch film is in progress and has not been released. The frames on this page are storyboard frames, not the final cut.",
-        "So far Dench has a positioning it can use beyond the film, a script built on it, and a storyboard that shows the product doing the work the line promises."
-      ]
-    }
+  [
+   "Scope",
+   "Positioning, scripts, storyboard, product UI for film, motion"
   ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "More than an *AI CRM*",
+   "p": [
+    "Dench came to us in September with a launch film to make and a category problem to solve first. The product finds buyers, qualifies them and builds the pipeline to work them. Calling it an AI CRM would file it next to tools that do far less.",
+    "The team’s brief was clear about the enemy: the grunt work of selling, spread across tools that do not talk to each other. Our job was to find the words for what Dench is, then build a film around them."
+   ],
+   "img": [
+    "assets/img/cases/dench/buyers-globe.jpg"
+   ]
+  },
+  {
+   "id": "positioning",
+   "h": "A CRM records. A revenue engine *acts*.",
+   "p": [
+    "We wrote the positioning before any script. The line we kept coming back to: a CRM records what happened, a revenue engine makes the next thing happen.",
+    "That gave the film its category, the revenue engine, and its promise to the person watching. Their job was never to update the CRM. It was to find the next buyer and close the deal.",
+    "We also set two rules for the writing. No competitor names, and no number claims the team could not stand behind."
+   ],
+   "img": [
+    "assets/img/cases/dench/end-card-wordmark.jpg"
+   ]
+  },
+  {
+   "id": "scripts",
+   "h": "Three script *routes*",
+   "p": [
+    "In October we wrote three routes on the same positioning so the team could choose a tone, not just a set of lines.",
+    "The script kept moving after that first round. Later versions tried a cold open built from film references before cutting to the product. The current structure is simple: the job you were hired for, the engine that does the rest, and where it lives."
+   ],
+   "list": [
+    "Direct: reframe the CRM as a database your team has to feed, then show Dench doing the feeding.",
+    "A stark open: the lines every rep says and never gets to, then the product that does the work.",
+    "Evolution of the CRM: place Dench as the next step after the system of record."
+   ],
+   "project": true
+  },
+  {
+   "id": "storyboard",
+   "h": "The storyboard: find, qualify, *build*",
+   "p": [
+    "The storyboard follows the three verbs in the script. Dench finds your next buyers, qualifies them, and builds the pipeline to work them.",
+    "Each beat is a product moment redrawn for film. A search for the right companies turns into a globe of faces. A lead card fills in with fit and signals. A campaign view shows personalised drafts ready to send.",
+    "The team gave us a dummy workspace so every frame could start from the real product."
+   ],
+   "img": [
+    "assets/img/cases/dench/storyboard-finds-buyers.jpg",
+    "assets/img/cases/dench/storyboard-enrich-qualify-build.jpg",
+    "assets/img/cases/dench/lead-high-fit.jpg",
+    "assets/img/cases/dench/campaign-personalised-drafts.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "automations",
+   "h": "Reviewing the *automation* UI",
+   "p": [
+    "In November we reviewed the storyboard with the team, frame by frame. The automation section changed the most.",
+    "Early frames used generic visuals for AI at work. We replaced them with specific use cases: a phone call, Slack, a meeting recording, workflows that run overnight. To show several automations at once we designed a glass UI that floats product moments over the scene.",
+    "The same review added a beat for where Dench lives: in your meetings, in Slack, in Claude. One leads frame was swapped for an outreach sequence, and a metric on meeting bookings came out because there was no data to verify it."
+   ],
+   "img": [
+    "assets/img/cases/dench/glass-ui-meetings.jpg",
+    "assets/img/cases/dench/glass-ui-slack.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "motion",
+   "h": "Motion and *readability*",
+   "p": [
+    "First previews of the launch cut went to the team at the end of November. The notes were about pacing, sound, voiceover and the opening frame.",
+    "The largest change was the palette. The first version of the storyboard was dark. In early December we tested a light version, with an off-white background and white cards. It read better and the team preferred it. We also added colour to the people Dench finds, so the eye lands on the result.",
+    "We are now working through the remaining revisions, including a new animation of Dench joining a call."
+   ],
+   "img": [
+    "assets/img/cases/dench/search-dark.jpg",
+    "assets/img/cases/dench/buyers-qualified.jpg",
+    "assets/img/cases/dench/automations-light.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "status",
+   "h": "Where the film *stands*",
+   "p": [
+    "The launch film is in progress and has not been released. The frames on this page are storyboard frames, not the final cut.",
+    "So far Dench has a positioning it can use beyond the film, a script built on it, and a storyboard that shows the product doing the work the line promises."
+   ]
+  }
+ ]
 }

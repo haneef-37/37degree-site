@@ -1,200 +1,209 @@
 {
-  "title": "One company, *four* audiences, a year of design",
-  "short": "Deccan AI · Year-long design partnership",
-  "client": "Deccan AI",
-  "lede": "Deccan AI came to us in February 2026 for a website. By December we were its marketing design team on retainer: website, design system, a launch film, research launches, six conferences and events, and a rebrand for its expert network.",
-  "start": "2026-02-09",
-  "end": "2026-12-11",
-  "duration": "10 months, ongoing",
-  "logo": "assets/img/logos/deccan.png",
-  "live": "https://deccan.ai",
-  "tags": [
-    "Website",
-    "Branding",
-    "Campaign",
-    "Event",
-    "Video",
-    "Motion",
-    "Print"
+ "title": "One company, *four* audiences, a year of design",
+ "short": "Deccan AI · Year-long design partnership",
+ "client": "Deccan AI",
+ "lede": "Deccan AI came to us in February 2026 for a website. By December we were its marketing design team on retainer: website, design system, a launch film, research launches, six conferences and events, and a rebrand for its expert network.",
+ "start": "2026-02-09",
+ "end": "2026-12-11",
+ "duration": "10 months, ongoing",
+ "logo": "assets/img/logos/deccan.png",
+ "live": "https://deccan.ai",
+ "tags": [
+  "Website",
+  "Branding",
+  "Campaign",
+  "Event",
+  "Video",
+  "Motion",
+  "Print"
+ ],
+ "stack": [
+  "assets/img/cases/deccan-ai/cover.jpg",
+  "assets/img/work/deccan-bumblebee-still.jpg",
+  "assets/img/cases/deccan-ai/neurips-meet-the-team.jpg",
+  "assets/img/cases/deccan-ai/experts-home-hero.jpg",
+  "assets/img/cases/deccan-ai/voxclash-tts-teaser.jpg"
+ ],
+ "results": [
+  [
+   "10 months",
+   "Client since February 2026, on retainer since 15 August"
   ],
-  "stack": [
-    "assets/img/cases/deccan-ai/cover.jpg",
-    "assets/img/work/deccan-bumblebee-still.jpg",
-    "assets/img/cases/deccan-ai/neurips-meet-the-team.jpg",
-    "assets/img/cases/deccan-ai/experts-home-hero.jpg",
-    "assets/img/cases/deccan-ai/voxclash-tts-teaser.jpg"
+  [
+   "4 days",
+   "To design the EnterpriseOS launch page"
   ],
-  "results": [
-    [
-      "10 months",
-      "Client since February 2026, on retainer since 15 August"
-    ],
-    [
-      "4 days",
-      "To design the EnterpriseOS launch page"
-    ],
-    [
-      "6",
-      "Conferences and events designed for, from Malmö to Sydney"
-    ]
-  ],
-  "meta": [
-    [
-      "Company",
-      "Deccan AI"
-    ],
-    [
-      "Industry",
-      "AI · Data, environments and evaluation for frontier models"
-    ],
-    [
-      "Engagement",
-      "Website project from February 2026, marketing design retainer since 15 August 2026"
-    ],
-    [
-      "Scope",
-      "Website and design system, launch film, research and social campaigns, conference booths and print, Deccan Experts rebrand and website"
-    ]
-  ],
-  "blocks": [
-    {
-      "id": "brief",
-      "h": "The audience kept *changing*",
-      "p": [
-        "Deccan AI builds the data, environments and benchmarks that frontier AI labs and enterprises train and test their models on. It first worked with us on its web presence. Then the audience kept changing.",
-        "An enterprise buyer needed to evaluate a platform. An AI researcher at a conference wanted to inspect a dataset. A domain expert wanted to know how to join paid training projects. Each of them needed a different explanation from the same company, and each explanation needed design.",
-        "The website project was completed, and on 15 August 2026 the work became a monthly marketing design retainer covering motion, brand system, illustration, website updates and whatever the marketing calendar called for that week. This is the whole year, project by project."
-      ]
-    },
-    {
-      "id": "website",
-      "h": "A website refresh and the *system* behind it",
-      "p": [
-        "The year started with the main website: a refreshed homepage with datasets, case study, blog and research pages around it. Once the retainer began the site became a standing workstream. We unified the homepage client logos into one set, reworked the dataset-page icons, produced imagery for the data pages and made the blog images brand compliant.",
-        "Underneath that we built the website design system in Figma. We extracted the brand from the live site, audited the website designs against it and reviewed the style guide: a colour system with named palettes, gradients, type and an imagery library. When the Experts team later needed guidelines of their own, this was the style book they pointed to.",
-        "The leaderboard pages, About Us and Careers followed as the programme grew."
-      ],
-      "img": [
-        "assets/img/work/site-deccan-site-1.jpg",
-        "assets/img/work/site-deccan-site-2.jpg",
-        "assets/img/cases/deccan-ai/style-guide-colour-system.jpg"
-      ]
-    },
-    {
-      "id": "enterpriseos",
-      "h": "EnterpriseOS: a launch page in *four* days",
-      "p": [
-        "EnterpriseOS is Deccan's platform for running enterprise operations on AI-native workflows. The product was ready and needed a page that would hold up in front of CXOs, operations leaders and compliance heads.",
-        "We designed it in four days. The page opens on a problem buyers already feel, then answers one buyer question per section. An operations lead can follow the implementation steps while a compliance buyer goes straight to Helix, the reliability layer. Deccan supplied the copy and built the page. The launch has its own case study on this site."
-      ],
-      "img": [
-        "assets/img/dec-cover.png",
-        "assets/img/dec-05.png"
-      ]
-    },
-    {
-      "id": "bumblebee",
-      "h": "Bumblebee: a film that shows *scale* and detail at once",
-      "p": [
-        "Bumblebee is Deccan's Physical AI dataset: human demonstrations recorded in factories, homes and outdoor settings. A buyer needs to believe two things about a dataset like this, that there is a lot of it and that each sample is good.",
-        "The launch film opens on three human-demonstration clips. One continuous camera move pulls back to a grid of recordings, then returns to individual examples. Scale and detail sit in the same sequence, so Deccan can show both without cutting between them. We built it as a motion piece with continuous-camera choreography.",
-        "The launch kept producing work: the report turned into a one-pager for events, the report cover adapted for the blog, a data partnership programme poster with an animated version, and one-pagers for other offers, including agent maintenance."
-      ],
-      "img": [
-        "assets/img/work/deccan-bumblebee-still.jpg",
-        "assets/img/cases/deccan-ai/aime-one-pager.jpg"
-      ],
-      "video": "assets/video/work/deccan-bumblebee.mp4"
-    },
-    {
-      "id": "research",
-      "h": "Research launches, on the research team's *clock*",
-      "p": [
-        "Research drops come with a date and no slack. In October Deccan scheduled one for 11 to 12 October and asked us to pause everything else. The launch was VoxClash TTS 2.0, a live, blind-preference text-to-speech leaderboard now ranking models across nine Indic languages.",
-        "One launch needed a teaser with its own illustration, a LinkedIn carousel, a version of that carousel edited for ads, chart images for the research blog and a set of square social graphics. We shipped them in the order the launch needed them, teaser first.",
-        "The same rhythm ran all year: newsletter visuals for Epoch, blog covers, the TTS leaderboard redesigned to match the brand, a teaser for the VoxClash speech-to-speech leaderboard, and thumbnails for Source Code, Deccan's video series."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/voxclash-tts-teaser.jpg",
-        "assets/img/cases/deccan-ai/voxclash-launch-carousel.jpg",
-        "assets/img/cases/deccan-ai/source-code-thumbnails.jpg"
-      ]
-    },
-    {
-      "id": "eccv",
-      "h": "ECCV: an after-hours *invitation*",
-      "p": [
-        "For ECCV 2026 in Malmö, Deccan hosted After Hours, an invite-only evening on 11 September. The venue was not final when the invitation had to go out, so the brief ruled out landmarks. We built the Luma flyer and LinkedIn ads on atmosphere instead: low light, glassware, the event name set large. We designed the ads in two versions across three sizes.",
-        "The team also needed something to hand over. We designed one-pagers for data collection, data annotation and multimodal work, turned the Bumblebee report carousel into a printed one-pager, updated the business cards, and made an easel poster to point guests to the room."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/eccv-after-hours.jpg",
-        "assets/img/cases/deccan-ai/eccv-data-one-pager.jpg"
-      ]
-    },
-    {
-      "id": "iros",
-      "h": "IROS: a booth built for the *robotics* floor",
-      "p": [
-        "IROS put Deccan in front of robotics researchers, so the booth led with one line: the data foundation for Physical AI. We designed the backwall, the top and side panels and the cabinet front to the organiser's panel specifications, plus a capabilities standee and a giveaway standee for an NVIDIA Jetson Orin Nano draw.",
-        "Promotion ran alongside the print: Luma covers and flyers, a poster, LinkedIn image ads, a document ad and four video ads. The giveaway standee was later reused as a Luma flyer, and the one-pagers carried over from ECCV with new QR codes."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/iros-booth-backwall.jpg",
-        "assets/img/cases/deccan-ai/iros-giveaway-standee.jpg"
-      ]
-    },
-    {
-      "id": "frontier",
-      "h": "Frontier 2030 and Grounded in Context: two rooms, two *moods*",
-      "p": [
-        "Frontier 2030: What Breaks First was an invite-only evening on 8 October about what will shape frontier AI by 2030. The brief asked for forward-looking and cutting edge. We designed the Partiful page poster in several directions and adapted it into a LinkedIn post.",
-        "Grounded in Context was an event in Delhi. We made the coming-soon poster and its Luma version around India Gate at dusk, with a single beam of light carrying the brand's blue into a warmer palette."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/frontier-2030-grounded-in-context.jpg"
-      ]
-    },
-    {
-      "id": "neurips",
-      "h": "NeurIPS: Booth #63, from the *backwall* to the tee",
-      "p": [
-        "NeurIPS 2026 at ICC Sydney, 7 to 10 December, was the biggest event of the year and we designed all of it. The booth was a six-by-three-metre peninsula with a screen, drawn as print-ready panels with an alternate layout, a roll-up banner reworked when the vendor's template changed, and a standee for a three-prize giveaway.",
-        "On the table: an eight-page booklet covering environments, benchmarks, evals and Physical AI data capture, taken through several print rounds for readability and prepared in light and blue-accent versions, plus business cards for the travelling team.",
-        "On LinkedIn: the Luma cover, an announcement post, a countdown series, a how-to-find-us map of the expo floor with Booth #63 as the hero, and a Catch me at NeurIPS template for team members to post from their own accounts. Days later the same templates were reworked for the Invest Telangana Global Summit in Hyderabad.",
-        "And the merchandise: tees and polos with lines only this crowd would wear, such as Fine-tuning is my cardio and Trying to Hill Climb Yet Another Hot New Benchmark, alongside a robot mascot, tote bags, notebooks, pens and stickers, all delivered as print-ready files."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/neurips-booth-panels.jpg",
-        "assets/img/cases/deccan-ai/neurips-announcement.jpg",
-        "assets/img/cases/deccan-ai/neurips-countdown.jpg",
-        "assets/img/cases/deccan-ai/neurips-meet-the-team.jpg",
-        "assets/img/cases/deccan-ai/neurips-booklet.jpg",
-        "assets/img/cases/deccan-ai/neurips-tees.jpg"
-      ]
-    },
-    {
-      "id": "experts",
-      "h": "Deccan Experts: a rebrand around *judgment*",
-      "p": [
-        "Deccan Experts is the network of domain specialists who train and evaluate AI for Deccan's clients. It became a rebrand and website workstream in its own right, started as a sprint.",
-        "The research turned up the fact the site had to be built around. Roughly nine in ten assignments were matched after signup, so a website organised around visible vacancies gave applicants the wrong expectation. We built the story around the judgment specialists contribute, and around what happens after you sign up.",
-        "From there we developed the brand prism and competitor map, the moodboard, the brand system and brand book, and the website: home, about, blog, testimonials and help centre, handed off with foundations, components and a clickable prototype so the team could review the journey from first impression to application.",
-        "The identity also went into YouTube playlist thumbnails, conference print and social."
-      ],
-      "img": [
-        "assets/img/cases/deccan-ai/experts-home-hero.jpg",
-        "assets/img/cases/deccan-ai/experts-homepage.jpg",
-        "assets/img/cases/deccan-ai/experts-foundations.jpg"
-      ]
-    },
-    {
-      "id": "gained",
-      "h": "What Deccan gained",
-      "p": [
-        "The sales team has a page to send to enterprise buyers. The research team has a way to demonstrate physical AI data and a launch kit that ships on its dates. The events team had booths, print and promotion for every conference on the calendar. The Experts team has a clearer invitation for applicants.",
-        "Deccan also has one design system under all of it, so a booklet in Sydney, a leaderboard teaser and a careers page read as the same company. That is why a website project turned into a retainer."
-      ]
-    }
+  [
+   "6",
+   "Conferences and events designed for, from Malmö to Sydney"
   ]
+ ],
+ "meta": [
+  [
+   "Company",
+   "Deccan AI"
+  ],
+  [
+   "Industry",
+   "AI · Data, environments and evaluation for frontier models"
+  ],
+  [
+   "Engagement",
+   "Website project from February 2026, marketing design retainer since 15 August 2026"
+  ],
+  [
+   "Scope",
+   "Website and design system, launch film, research and social campaigns, conference booths and print, Deccan Experts rebrand and website"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "The audience kept *changing*",
+   "p": [
+    "Deccan AI builds the data, environments and benchmarks that frontier AI labs and enterprises train and test their models on. It first worked with us on its web presence. Then the audience kept changing.",
+    "An enterprise buyer needed to evaluate a platform. An AI researcher at a conference wanted to inspect a dataset. A domain expert wanted to know how to join paid training projects. Each of them needed a different explanation from the same company, and each explanation needed design.",
+    "The website project was completed, and on 15 August 2026 the work became a monthly marketing design retainer covering motion, brand system, illustration, website updates and whatever the marketing calendar called for that week. This is the whole year, project by project."
+   ]
+  },
+  {
+   "id": "website",
+   "h": "A website refresh and the *system* behind it",
+   "p": [
+    "The year started with the main website: a refreshed homepage with datasets, case study, blog and research pages around it. Once the retainer began the site became a standing workstream. We unified the homepage client logos into one set, reworked the dataset-page icons, produced imagery for the data pages and made the blog images brand compliant.",
+    "Underneath that we built the website design system in Figma. We extracted the brand from the live site, audited the website designs against it and reviewed the style guide: a colour system with named palettes, gradients, type and an imagery library. When the Experts team later needed guidelines of their own, this was the style book they pointed to.",
+    "The leaderboard pages, About Us and Careers followed as the programme grew."
+   ],
+   "img": [
+    "assets/img/work/site-deccan-site-1.jpg",
+    "assets/img/work/site-deccan-site-2.jpg",
+    "assets/img/cases/deccan-ai/style-guide-colour-system.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "enterpriseos",
+   "h": "EnterpriseOS: a launch page in *four* days",
+   "p": [
+    "EnterpriseOS is Deccan's platform for running enterprise operations on AI-native workflows. The product was ready and needed a page that would hold up in front of CXOs, operations leaders and compliance heads.",
+    "We designed it in four days. The page opens on a problem buyers already feel, then answers one buyer question per section. An operations lead can follow the implementation steps while a compliance buyer goes straight to Helix, the reliability layer. Deccan supplied the copy and built the page. The launch has its own case study on this site."
+   ],
+   "img": [
+    "assets/img/dec-cover.png",
+    "assets/img/dec-05.png"
+   ],
+   "project": true
+  },
+  {
+   "id": "bumblebee",
+   "h": "Bumblebee: a film that shows *scale* and detail at once",
+   "p": [
+    "Bumblebee is Deccan's Physical AI dataset: human demonstrations recorded in factories, homes and outdoor settings. A buyer needs to believe two things about a dataset like this, that there is a lot of it and that each sample is good.",
+    "The launch film opens on three human-demonstration clips. One continuous camera move pulls back to a grid of recordings, then returns to individual examples. Scale and detail sit in the same sequence, so Deccan can show both without cutting between them. We built it as a motion piece with continuous-camera choreography.",
+    "The launch kept producing work: the report turned into a one-pager for events, the report cover adapted for the blog, a data partnership programme poster with an animated version, and one-pagers for other offers, including agent maintenance."
+   ],
+   "img": [
+    "assets/img/work/deccan-bumblebee-still.jpg",
+    "assets/img/cases/deccan-ai/aime-one-pager.jpg"
+   ],
+   "video": "assets/video/work/deccan-bumblebee.mp4",
+   "project": true
+  },
+  {
+   "id": "research",
+   "h": "Research launches, on the research team's *clock*",
+   "p": [
+    "Research drops come with a date and no slack. In October Deccan scheduled one for 11 to 12 October and asked us to pause everything else. The launch was VoxClash TTS 2.0, a live, blind-preference text-to-speech leaderboard now ranking models across nine Indic languages.",
+    "One launch needed a teaser with its own illustration, a LinkedIn carousel, a version of that carousel edited for ads, chart images for the research blog and a set of square social graphics. We shipped them in the order the launch needed them, teaser first.",
+    "The same rhythm ran all year: newsletter visuals for Epoch, blog covers, the TTS leaderboard redesigned to match the brand, a teaser for the VoxClash speech-to-speech leaderboard, and thumbnails for Source Code, Deccan's video series."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/voxclash-tts-teaser.jpg",
+    "assets/img/cases/deccan-ai/voxclash-launch-carousel.jpg",
+    "assets/img/cases/deccan-ai/source-code-thumbnails.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "eccv",
+   "h": "ECCV: an after-hours *invitation*",
+   "p": [
+    "For ECCV 2026 in Malmö, Deccan hosted After Hours, an invite-only evening on 11 September. The venue was not final when the invitation had to go out, so the brief ruled out landmarks. We built the Luma flyer and LinkedIn ads on atmosphere instead: low light, glassware, the event name set large. We designed the ads in two versions across three sizes.",
+    "The team also needed something to hand over. We designed one-pagers for data collection, data annotation and multimodal work, turned the Bumblebee report carousel into a printed one-pager, updated the business cards, and made an easel poster to point guests to the room."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/eccv-after-hours.jpg",
+    "assets/img/cases/deccan-ai/eccv-data-one-pager.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "iros",
+   "h": "IROS: a booth built for the *robotics* floor",
+   "p": [
+    "IROS put Deccan in front of robotics researchers, so the booth led with one line: the data foundation for Physical AI. We designed the backwall, the top and side panels and the cabinet front to the organiser's panel specifications, plus a capabilities standee and a giveaway standee for an NVIDIA Jetson Orin Nano draw.",
+    "Promotion ran alongside the print: Luma covers and flyers, a poster, LinkedIn image ads, a document ad and four video ads. The giveaway standee was later reused as a Luma flyer, and the one-pagers carried over from ECCV with new QR codes."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/iros-booth-backwall.jpg",
+    "assets/img/cases/deccan-ai/iros-giveaway-standee.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "frontier",
+   "h": "Frontier 2030 and Grounded in Context: two rooms, two *moods*",
+   "p": [
+    "Frontier 2030: What Breaks First was an invite-only evening on 8 October about what will shape frontier AI by 2030. The brief asked for forward-looking and cutting edge. We designed the Partiful page poster in several directions and adapted it into a LinkedIn post.",
+    "Grounded in Context was an event in Delhi. We made the coming-soon poster and its Luma version around India Gate at dusk, with a single beam of light carrying the brand's blue into a warmer palette."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/frontier-2030-grounded-in-context.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "neurips",
+   "h": "NeurIPS: Booth #63, from the *backwall* to the tee",
+   "p": [
+    "NeurIPS 2026 at ICC Sydney, 7 to 10 December, was the biggest event of the year and we designed all of it. The booth was a six-by-three-metre peninsula with a screen, drawn as print-ready panels with an alternate layout, a roll-up banner reworked when the vendor's template changed, and a standee for a three-prize giveaway.",
+    "On the table: an eight-page booklet covering environments, benchmarks, evals and Physical AI data capture, taken through several print rounds for readability and prepared in light and blue-accent versions, plus business cards for the travelling team.",
+    "On LinkedIn: the Luma cover, an announcement post, a countdown series, a how-to-find-us map of the expo floor with Booth #63 as the hero, and a Catch me at NeurIPS template for team members to post from their own accounts. Days later the same templates were reworked for the Invest Telangana Global Summit in Hyderabad.",
+    "And the merchandise: tees and polos with lines only this crowd would wear, such as Fine-tuning is my cardio and Trying to Hill Climb Yet Another Hot New Benchmark, alongside a robot mascot, tote bags, notebooks, pens and stickers, all delivered as print-ready files."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/neurips-booth-panels.jpg",
+    "assets/img/cases/deccan-ai/neurips-announcement.jpg",
+    "assets/img/cases/deccan-ai/neurips-countdown.jpg",
+    "assets/img/cases/deccan-ai/neurips-meet-the-team.jpg",
+    "assets/img/cases/deccan-ai/neurips-booklet.jpg",
+    "assets/img/cases/deccan-ai/neurips-tees.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "experts",
+   "h": "Deccan Experts: a rebrand around *judgment*",
+   "p": [
+    "Deccan Experts is the network of domain specialists who train and evaluate AI for Deccan's clients. It became a rebrand and website workstream in its own right, started as a sprint.",
+    "The research turned up the fact the site had to be built around. Roughly nine in ten assignments were matched after signup, so a website organised around visible vacancies gave applicants the wrong expectation. We built the story around the judgment specialists contribute, and around what happens after you sign up.",
+    "From there we developed the brand prism and competitor map, the moodboard, the brand system and brand book, and the website: home, about, blog, testimonials and help centre, handed off with foundations, components and a clickable prototype so the team could review the journey from first impression to application.",
+    "The identity also went into YouTube playlist thumbnails, conference print and social."
+   ],
+   "img": [
+    "assets/img/cases/deccan-ai/experts-home-hero.jpg",
+    "assets/img/cases/deccan-ai/experts-homepage.jpg",
+    "assets/img/cases/deccan-ai/experts-foundations.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "gained",
+   "h": "What Deccan gained",
+   "p": [
+    "The sales team has a page to send to enterprise buyers. The research team has a way to demonstrate physical AI data and a launch kit that ships on its dates. The events team had booths, print and promotion for every conference on the calendar. The Experts team has a clearer invitation for applicants.",
+    "Deccan also has one design system under all of it, so a booklet in Sydney, a leaderboard teaser and a careers page read as the same company. That is why a website project turned into a retainer."
+   ]
+  }
+ ]
 }

@@ -700,6 +700,31 @@ button.card.has-photos:hover .stack img:nth-child(2) { transform: translate(var(
 .days__bar span { color: color-mix(in srgb, var(--paper-2) 55%, transparent); margin-left: 6px; }
 @keyframes grow { from { transform: scaleX(.2); opacity: 0; } }
 
+/* a client's projects: a tile each, and each opens its own page */
+.pp-sec h2:empty { display: none; }
+.pp-parts__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.pp-part {
+  position: relative; display: flex; flex-direction: column; text-align: left; padding: 8px 8px 14px;
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: 16px;
+  transition: background .2s, border-color .2s, transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.pp-part:hover { background: color-mix(in srgb, var(--ink) 4%, var(--paper)); border-color: var(--line); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(18, 18, 18, .35); }
+.pp-part__pic { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: color-mix(in srgb, var(--ink) 5%, var(--paper-2)); }
+.pp-part__pic img, .pp-part__pic video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.pp-part:hover .pp-part__pic img { transform: scale(1.04); }
+.pp-part__pic i { font: 300 44px/1 var(--font-sans); letter-spacing: -0.03em; font-style: normal; color: color-mix(in srgb, var(--ink) 28%, transparent); }
+.pp-part__txt { display: grid; gap: 4px; padding: 12px 44px 0 6px; }
+.pp-part__k { font: 400 12px/1.4 var(--font-sans); color: var(--muted); }
+.pp-part__t { font: 500 15px/1.35 var(--font-sans); letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.pp-part .pp-next__go { position: absolute; right: 12px; bottom: 12px; }
+.pp-part:hover .pp-next__go { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+.pp-back { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1.5 var(--font-sans); color: var(--ink); }
+.pp-back svg { width: 14px; height: 14px; transform: rotate(180deg); transition: transform .2s; }
+.pp-back:hover svg { transform: rotate(180deg) translateX(2px); }
+.pp-back:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.paper--part .pp-sec:first-of-type { padding-top: 32px; }
+@media (max-width: 720px) { .pp-parts__grid { grid-template-columns: 1fr; } }
+
 /* the end: next piece of work, then the ask */
 .pp-end { margin: 72px var(--pad) 0; display: grid; gap: 12px; }
 /* next: a tile you can press, cover on the left, a round arrow on the right */

@@ -126,6 +126,9 @@
     if (some(pairs(b.metrics))) out.metrics = pairs(b.metrics);
     if (b.quote && String(b.quote.text || '').trim()) out.quote = { text: rich(b.quote.text), who: rich(b.quote.who) || '', role: rich(b.quote.role) || '' };
     if (some(pairs(b.scorecard))) out.scorecard = pairs(b.scorecard);
+    // a project inside a client's case study: it gets a tile there and a page of its own
+    if (b.project) out.project = true;
+    if (String(b.when || '').trim()) out.when = String(b.when).trim();
     return out;
   }
   function toCase(c) {

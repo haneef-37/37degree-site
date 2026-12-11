@@ -1,197 +1,204 @@
 {
-  "title": "A brand for the work DevX had *grown* into",
-  "short": "DevX Labs · AI transformation partner",
-  "client": "DevX Labs",
-  "lede": "DevX Labs had moved into enterprise AI transformation while its brand still invited small pilots. We have been working with the team since September 2026 on positioning, a new identity and a website designed around who owns the outcome.",
-  "start": "2026-09-13",
-  "end": "2026-12-11",
-  "duration": "3 months, ongoing",
-  "logo": "assets/img/logos/devx.png",
-  "tags": [
-    "Strategy",
-    "Branding",
-    "Website",
-    "Pitch deck",
-    "Print"
+ "title": "A brand for the work DevX had *grown* into",
+ "short": "DevX Labs · AI transformation partner",
+ "client": "DevX Labs",
+ "lede": "DevX Labs had moved into enterprise AI transformation while its brand still invited small pilots. We have been working with the team since September 2026 on positioning, a new identity and a website designed around who owns the outcome.",
+ "start": "2026-09-13",
+ "end": "2026-12-11",
+ "duration": "3 months, ongoing",
+ "logo": "assets/img/logos/devx.png",
+ "tags": [
+  "Strategy",
+  "Branding",
+  "Website",
+  "Pitch deck",
+  "Print"
+ ],
+ "stack": [
+  "assets/img/cases/devx/cover.jpg",
+  "assets/img/cases/devx/platform-engineering-hero.jpg",
+  "assets/img/cases/devx/creative-direction.jpg",
+  "assets/img/cases/devx/case-study-listing.jpg",
+  "assets/img/cases/devx/capability-marks.jpg"
+ ],
+ "results": [
+  [
+   "19",
+   "Website surfaces in the design scope"
   ],
-  "stack": [
-    "assets/img/cases/devx/cover.jpg",
-    "assets/img/cases/devx/platform-engineering-hero.jpg",
-    "assets/img/cases/devx/creative-direction.jpg",
-    "assets/img/cases/devx/case-study-listing.jpg",
-    "assets/img/cases/devx/capability-marks.jpg"
+  [
+   "3",
+   "Competitor homepages benchmarked fold by fold"
   ],
-  "results": [
-    [
-      "19",
-      "Website surfaces in the design scope"
-    ],
-    [
-      "3",
-      "Competitor homepages benchmarked fold by fold"
-    ],
-    [
-      "13",
-      "Folds in the proposed homepage structure"
-    ],
-    [
-      "2",
-      "Case-study detail layouts designed"
-    ]
+  [
+   "13",
+   "Folds in the proposed homepage structure"
   ],
-  "meta": [
-    [
-      "Company",
-      "DevX Labs"
-    ],
-    [
-      "Industry",
-      "AI consulting and delivery for enterprises"
-    ],
-    [
-      "Engagement",
-      "Brand and website project, from September 2026"
-    ],
-    [
-      "Scope",
-      "Positioning, identity, website design, case-study system, deck styles, illustration, business cards"
-    ]
-  ],
-  "blocks": [
-    {
-      "id": "brief",
-      "h": "The work had moved upmarket. The website still invited *small* pilots.",
-      "p": [
-        "DevX Labs was taking on enterprise AI transformation projects. Its founders felt the brand still made buyers see a young team they could try on something small.",
-        "Most prospects arrive through a technology partner and already know the name. The site did not need to introduce DevX. It needed to confirm that DevX could own a consequential piece of work.",
-        "The project covers the identity, a brand system the internal team can run on its own, and the design of the website through to a developer-ready Figma handoff. DevX's in-house team builds the site. It has been designed and is not live yet."
-      ]
-    },
-    {
-      "id": "positioning",
-      "h": "Put the person who *owns* the number first",
-      "p": [
-        "We started with a Brand Prism workshop with the founders, then turned it into a brand brief and a review of the category.",
-        "For the homepage we benchmarked the client's draft structure against Searce, BCG X and Quantiphi, fold by fold. All three could talk credibly about business outcomes, so the word alone would not set DevX apart. DevX had a more specific answer: an Outcome Manager who agrees a measure with the client and tracks it through delivery. None of the three sites had an equivalent role.",
-        "We proposed putting that role and the project evidence ahead of the services catalogue, and moved outcome-based pricing out of the headline. Knowing who will answer for a result tells a buyer more about the engagement than a pricing phrase."
-      ],
-      "list": [
-        [
-          "Proof before the catalogue",
-          "Outcomes and tracked case studies move above capabilities and industries."
-        ],
-        [
-          "Name the buyer's problem",
-          "A short fold on why most AI work stalls, before DevX talks about itself."
-        ],
-        [
-          "Show the people",
-          "Named leaders and client voices, because the brief asked for a human voice."
-        ],
-        [
-          "Own the Outcome Manager",
-          "One named person accountable for each number from day one."
-        ]
-      ],
-      "img": [
-        "assets/img/cases/devx/homepage-hero.jpg"
-      ]
-    },
-    {
-      "id": "rebrand",
-      "h": "Explaining the rebrand to the *team*",
-      "p": [
-        "A rebrand changes more than a logo. We built a presentation that takes people through it: what a rebrand covers, the creative direction, how the mark is constructed, and every place the new identity has to show up, from pitch decks and proposals to hiring posts and partner listings.",
-        "It gives the internal team one account of why the brand was changing and what would change with it."
-      ],
-      "img": [
-        "assets/img/cases/devx/rebrand-touchpoints.jpg",
-        "assets/img/cases/devx/creative-direction.jpg"
-      ]
-    },
-    {
-      "id": "direction",
-      "h": "Living Signal: the direction we *locked*",
-      "p": [
-        "The mood board the founders chose in the first week paired people and technology: a nature-led base with a technical layer over it. The brief was to age DevX up without making it old.",
-        "Our first two brand directions leaned on a violet, cosmic palette. The founders read that as the default look of AI companies and missed the human side. After that feedback on 28 September we reworked the direction and locked it within days.",
-        "The locked direction is called Living Signal. It captures nature in motion, birds, seed heads, clouds, and passes it through a digital layer of colour, grain and pixel blocks. The palette runs from coral, pink and lime to cobalt and deep navy."
-      ],
-      "img": [
-        "assets/img/cases/devx/locked-direction-colour.jpg",
-        "assets/img/cases/devx/locked-direction-mockups.jpg"
-      ]
-    },
-    {
-      "id": "logo",
-      "h": "A mark built on direction and *momentum*",
-      "p": [
-        "The logo went through several rounds of concepts before the final mark. It is a solid square cut by a rising diagonal, with a small block at its base. We drew it to carry direction, growth and momentum without using a literal rocket.",
-        "The wordmark sets devx in a sans serif and labs in an italic serif. The handoff covered the logo and icon in black and white, the colour palettes for light and dark mode, the type system in Inter Display and Teodor, and examples of the identity in use."
-      ],
-      "img": [
-        "assets/img/cases/devx/logo-construction.jpg",
-        "assets/img/cases/devx/logo-living-signal.jpg"
-      ]
-    },
-    {
-      "id": "decks",
-      "h": "Slides and charts the team can *reuse*",
-      "p": [
-        "DevX is a consulting company and makes decks constantly. Outsourcing each one was never the plan, so the system had to work in the internal team's hands.",
-        "We designed slide layouts and a set of data styles in the new identity: KPI rows, pixel grids, bars, comparisons and process diagrams, with the rules for when to use each."
-      ],
-      "img": [
-        "assets/img/work/devx-why-now.jpg",
-        "assets/img/work/devx-pixel-grid.jpg",
-        "assets/img/work/devx-kpi-row.jpg"
-      ]
-    },
-    {
-      "id": "website",
-      "h": "A site organised around *outcomes*",
-      "p": [
-        "We mapped the information architecture first, then designed the homepage once the brand direction was locked. The homepage design follows the positioning work: the promise, the partners, the proof, then the catalogue.",
-        "The capability pages came next, starting with Platform Engineering as the template for the other four: AI-Native Experiences, Agents and Enterprise Autonomy, Data and Decision Intelligence, and AI Assurance and Governance. Each opens on what the buyer gets, shows the product thinking in interface form, and ends on what changed for a client.",
-        "The industries page, built first for banking, financial services and insurance, and the About page use the same structure and the same components."
-      ],
-      "img": [
-        "assets/img/cases/devx/platform-engineering-hero.jpg",
-        "assets/img/cases/devx/industries-page.jpg",
-        "assets/img/cases/devx/about-page.jpg"
-      ]
-    },
-    {
-      "id": "case-studies",
-      "h": "Case studies that lead with *what moved*",
-      "p": [
-        "A positioning built on outcomes needs case studies that can carry it. We wrote two formats for telling client stories, then designed the listing page and two layouts for the detail page.",
-        "The listing opens on a few long partnerships told in full, each with one number, and sets every other project out as a single clear result. The detail page answers the same question the homepage asks: what result did the client need, and what changed."
-      ],
-      "img": [
-        "assets/img/cases/devx/case-study-listing.jpg",
-        "assets/img/cases/devx/case-study-detail.jpg"
-      ]
-    },
-    {
-      "id": "illustration",
-      "h": "Marks, illustrations and *cards*",
-      "p": [
-        "Each of the five capabilities has its own pixel-built mark, set on the Living Signal gradients, so a page or a slide can be recognised by practice at a glance.",
-        "We are also drawing the illustrations for the platform and capability pages, and designed business card variations in the new identity."
-      ],
-      "img": [
-        "assets/img/cases/devx/capability-marks.jpg"
-      ]
-    },
-    {
-      "id": "gained",
-      "h": "What DevX gained",
-      "p": [
-        "DevX now has a position it can defend against much larger firms: a named person who owns the outcome, and case studies built to prove it.",
-        "It has an identity that reads as an established company without losing the team's energy, a final logo, and a design language that holds across the homepage, capability, industry, case-study and About pages.",
-        "The positioning brief, the homepage and the case-study format share one organising question: what result did the client need, and who owned it."
-      ]
-    }
+  [
+   "2",
+   "Case-study detail layouts designed"
   ]
+ ],
+ "meta": [
+  [
+   "Company",
+   "DevX Labs"
+  ],
+  [
+   "Industry",
+   "AI consulting and delivery for enterprises"
+  ],
+  [
+   "Engagement",
+   "Brand and website project, from September 2026"
+  ],
+  [
+   "Scope",
+   "Positioning, identity, website design, case-study system, deck styles, illustration, business cards"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "The work had moved upmarket. The website still invited *small* pilots.",
+   "p": [
+    "DevX Labs was taking on enterprise AI transformation projects. Its founders felt the brand still made buyers see a young team they could try on something small.",
+    "Most prospects arrive through a technology partner and already know the name. The site did not need to introduce DevX. It needed to confirm that DevX could own a consequential piece of work.",
+    "The project covers the identity, a brand system the internal team can run on its own, and the design of the website through to a developer-ready Figma handoff. DevX's in-house team builds the site. It has been designed and is not live yet."
+   ]
+  },
+  {
+   "id": "positioning",
+   "h": "Put the person who *owns* the number first",
+   "p": [
+    "We started with a Brand Prism workshop with the founders, then turned it into a brand brief and a review of the category.",
+    "For the homepage we benchmarked the client's draft structure against Searce, BCG X and Quantiphi, fold by fold. All three could talk credibly about business outcomes, so the word alone would not set DevX apart. DevX had a more specific answer: an Outcome Manager who agrees a measure with the client and tracks it through delivery. None of the three sites had an equivalent role.",
+    "We proposed putting that role and the project evidence ahead of the services catalogue, and moved outcome-based pricing out of the headline. Knowing who will answer for a result tells a buyer more about the engagement than a pricing phrase."
+   ],
+   "list": [
+    [
+     "Proof before the catalogue",
+     "Outcomes and tracked case studies move above capabilities and industries."
+    ],
+    [
+     "Name the buyer's problem",
+     "A short fold on why most AI work stalls, before DevX talks about itself."
+    ],
+    [
+     "Show the people",
+     "Named leaders and client voices, because the brief asked for a human voice."
+    ],
+    [
+     "Own the Outcome Manager",
+     "One named person accountable for each number from day one."
+    ]
+   ],
+   "img": [
+    "assets/img/cases/devx/homepage-hero.jpg"
+   ]
+  },
+  {
+   "id": "rebrand",
+   "h": "Explaining the rebrand to the *team*",
+   "p": [
+    "A rebrand changes more than a logo. We built a presentation that takes people through it: what a rebrand covers, the creative direction, how the mark is constructed, and every place the new identity has to show up, from pitch decks and proposals to hiring posts and partner listings.",
+    "It gives the internal team one account of why the brand was changing and what would change with it."
+   ],
+   "img": [
+    "assets/img/cases/devx/rebrand-touchpoints.jpg",
+    "assets/img/cases/devx/creative-direction.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "direction",
+   "h": "Living Signal: the direction we *locked*",
+   "p": [
+    "The mood board the founders chose in the first week paired people and technology: a nature-led base with a technical layer over it. The brief was to age DevX up without making it old.",
+    "Our first two brand directions leaned on a violet, cosmic palette. The founders read that as the default look of AI companies and missed the human side. After that feedback on 28 September we reworked the direction and locked it within days.",
+    "The locked direction is called Living Signal. It captures nature in motion, birds, seed heads, clouds, and passes it through a digital layer of colour, grain and pixel blocks. The palette runs from coral, pink and lime to cobalt and deep navy."
+   ],
+   "img": [
+    "assets/img/cases/devx/locked-direction-colour.jpg",
+    "assets/img/cases/devx/locked-direction-mockups.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "logo",
+   "h": "A mark built on direction and *momentum*",
+   "p": [
+    "The logo went through several rounds of concepts before the final mark. It is a solid square cut by a rising diagonal, with a small block at its base. We drew it to carry direction, growth and momentum without using a literal rocket.",
+    "The wordmark sets devx in a sans serif and labs in an italic serif. The handoff covered the logo and icon in black and white, the colour palettes for light and dark mode, the type system in Inter Display and Teodor, and examples of the identity in use."
+   ],
+   "img": [
+    "assets/img/cases/devx/logo-construction.jpg",
+    "assets/img/cases/devx/logo-living-signal.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "decks",
+   "h": "Slides and charts the team can *reuse*",
+   "p": [
+    "DevX is a consulting company and makes decks constantly. Outsourcing each one was never the plan, so the system had to work in the internal team's hands.",
+    "We designed slide layouts and a set of data styles in the new identity: KPI rows, pixel grids, bars, comparisons and process diagrams, with the rules for when to use each."
+   ],
+   "img": [
+    "assets/img/work/devx-why-now.jpg",
+    "assets/img/work/devx-pixel-grid.jpg",
+    "assets/img/work/devx-kpi-row.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "website",
+   "h": "A site organised around *outcomes*",
+   "p": [
+    "We mapped the information architecture first, then designed the homepage once the brand direction was locked. The homepage design follows the positioning work: the promise, the partners, the proof, then the catalogue.",
+    "The capability pages came next, starting with Platform Engineering as the template for the other four: AI-Native Experiences, Agents and Enterprise Autonomy, Data and Decision Intelligence, and AI Assurance and Governance. Each opens on what the buyer gets, shows the product thinking in interface form, and ends on what changed for a client.",
+    "The industries page, built first for banking, financial services and insurance, and the About page use the same structure and the same components."
+   ],
+   "img": [
+    "assets/img/cases/devx/platform-engineering-hero.jpg",
+    "assets/img/cases/devx/industries-page.jpg",
+    "assets/img/cases/devx/about-page.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "case-studies",
+   "h": "Case studies that lead with *what moved*",
+   "p": [
+    "A positioning built on outcomes needs case studies that can carry it. We wrote two formats for telling client stories, then designed the listing page and two layouts for the detail page.",
+    "The listing opens on a few long partnerships told in full, each with one number, and sets every other project out as a single clear result. The detail page answers the same question the homepage asks: what result did the client need, and what changed."
+   ],
+   "img": [
+    "assets/img/cases/devx/case-study-listing.jpg",
+    "assets/img/cases/devx/case-study-detail.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "illustration",
+   "h": "Marks, illustrations and *cards*",
+   "p": [
+    "Each of the five capabilities has its own pixel-built mark, set on the Living Signal gradients, so a page or a slide can be recognised by practice at a glance.",
+    "We are also drawing the illustrations for the platform and capability pages, and designed business card variations in the new identity."
+   ],
+   "img": [
+    "assets/img/cases/devx/capability-marks.jpg"
+   ],
+   "project": true
+  },
+  {
+   "id": "gained",
+   "h": "What DevX gained",
+   "p": [
+    "DevX now has a position it can defend against much larger firms: a named person who owns the outcome, and case studies built to prove it.",
+    "It has an identity that reads as an established company without losing the team's energy, a final logo, and a design language that holds across the homepage, capability, industry, case-study and About pages.",
+    "The positioning brief, the homepage and the case-study format share one organising question: what result did the client need, and who owned it."
+   ]
+  }
+ ]
 }

@@ -229,7 +229,14 @@
     for (const [path, u] of S.uploads) json = json.split(path).join(u.url);
     return json;
   }
-  const hashFor = (file) => { const r = S.cards.get(file); return r ? `#work/${r.case_study && r.card === 'Project' ? r.case_study : L.idOf(file)}` : ''; };
+  const hashFor = (file) => {
+    const r = S.cards.get(file);
+    if (!r) return '';
+    if (!(r.case_study && r.card === 'Project')) return `#work/${L.idOf(file)}`;
+    // a project inside the case study that is open in the editor: the preview shows that project's own page
+    const c = S.cards.get(`${L.CASES_DIR}/${r.case_study}.json`), blk = c && S.openBlk && (c.blocks || []).find((b) => b.id === S.openBlk);
+    return `#work/${r.case_study}${blk && blk.project ? `/${blk.id}` : ''}`;
+  };
   function previewURL() {
     const q = new URLSearchParams({ preview: ++previewN });
     if (S.tab === 'all' || (S.sel && !listFor('selected').some((w) => w.file === S.sel))) q.set('filter', 'all');
@@ -483,6 +490,8 @@
     const part = (k, label, hint, html) => (b[k] == null ? '' : `<div class="ad-part"><h4><b>${label}</b><span>${hint}</span><button class="ad-ico" data-cpart-del="${p}.${k}" title="Remove the ${label.toLowerCase()}">${icon.x}</button></h4>${html}</div>`);
     const body = !open ? '' : `<div class="ad-blk__body">
         ${field('Heading', cin(c, `${p}.h`, 'Start where users *already* are'), 'Wrap one word in *asterisks* to set it in italics.')}
+        <div class="ad-part ad-part--add"><span>On the client’s page, this is</span><div class="ad-chips"><button class="ad-chip" data-cproj="${i}" aria-pressed="${!!b.project}" title="On: a tile on the client’s page that opens on its own. Off: a section of the story.">A project with its own page</button></div></div>
+        ${b.project ? field('When', cin(c, `${p}.when`, 'July 2026'), 'Shown on its tile and its page. Optional.') : ''}
         ${field('Text', `<textarea class="ad-input" data-cp="${p}.p" rows="6" placeholder="What happened, and why it mattered.">${esc((b.p || []).join('\n\n'))}</textarea>`, 'Leave an empty line between paragraphs.')}
         ${part('list', 'Points', 'A short list: a few words in bold, then a line.', pairsHTML(c, `${p}.list`, 'In bold', 'The line after it', 'Add a point', true))}
         ${part('days', 'Schedule', 'A bar for each stage, across the days of the project.', b.days ? `${field('Days in all', cin(c, `${p}.days.total`, '', 'number', 'data-num min="1"'))}
@@ -712,7 +721,9 @@
         const li = $('.ad-blk.is-open', panel);
         li && li.scrollIntoView({ block: 'nearest' });
         // the preview turns to the section you opened
-        if (S.page) { try { showSection(views[shown].contentDocument, S.openBlk); } catch (_) {} }
+        const isPart = (c.blocks || []).some((x) => x.project);
+        if (isPart) { S.page = true; wantSec = S.openBlk; renderPanel({ keep: true }); refreshPreview(true); }
+        else if (S.page) { try { showSection(views[shown].contentDocument, S.openBlk); } catch (_) {} }
         else { S.page = true; wantSec = S.openBlk; renderPanel({ keep: true }); refreshPreview(true); }
       }
       return false;
@@ -740,7 +751,8 @@
       const [blk, k] = parentOf(c, d.cpart);
       if (k === 'video') { const [path] = await pickFiles('clips', false); if (!path) return false; blk.video = path; }
       else blk[k] = NEW_PART[k]();
-    } else if (d.cpartDel) { const [blk, k] = parentOf(c, d.cpartDel); delete blk[k]; }
+    } else if (d.cproj != null) { const blk = c.blocks[Number(d.cproj)]; if (blk.project) { delete blk.project; delete blk.when; } else blk.project = true; }
+    else if (d.cpartDel) { const [blk, k] = parentOf(c, d.cpartDel); delete blk[k]; }
     else if (d.cmove) {
       const [i, by] = d.cmove.split(':').map(Number), j = i + by;
       if (j < 0 || j >= c.blocks.length) return false;

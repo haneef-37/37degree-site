@@ -1,129 +1,134 @@
 {
-  "title": "Three films for the *question* a demo can’t answer",
-  "short": "Almanac · Demo Day films",
-  "client": "Almanac",
-  "lede": "Ahead of YC Demo Day, Almanac needed founders and investors to see what they could safely hand over. We wrote and produced a brand film and two product cuts, and ran the launch content around them.",
-  "start": "2026-08-24",
-  "end": "2026-09-24",
-  "duration": "1 month",
-  "logo": "assets/img/logos/almanac.png",
-  "tags": [
-    "Video",
-    "Motion",
-    "Copy",
-    "Campaign",
-    "Print"
+ "title": "Three films for the *question* a demo can’t answer",
+ "short": "Almanac · Demo Day films",
+ "client": "Almanac",
+ "lede": "Ahead of YC Demo Day, Almanac needed founders and investors to see what they could safely hand over. We wrote and produced a brand film and two product cuts, and ran the launch content around them.",
+ "start": "2026-08-24",
+ "end": "2026-09-24",
+ "duration": "1 month",
+ "logo": "assets/img/logos/almanac.png",
+ "tags": [
+  "Video",
+  "Motion",
+  "Copy",
+  "Campaign",
+  "Print"
+ ],
+ "stack": [
+  "assets/img/cases/almanac/cover.jpg",
+  "assets/img/work/almanac-i-am-almanac-still.jpg",
+  "assets/img/work/almanac-nothing-left-behind-still.jpg",
+  "assets/img/cases/almanac/take-a-week-off-offline.jpg"
+ ],
+ "results": [
+  [
+   "3",
+   "Films: one brand piece, two product cuts"
   ],
-  "stack": [
-    "assets/img/cases/almanac/cover.jpg",
-    "assets/img/work/almanac-i-am-almanac-still.jpg",
-    "assets/img/work/almanac-nothing-left-behind-still.jpg",
-    "assets/img/cases/almanac/take-a-week-off-offline.jpg"
-  ],
-  "results": [
-    [
-      "3",
-      "Films: one brand piece, two product cuts"
-    ],
-    [
-      "4 days",
-      "From kickoff to the first finished film"
-    ]
-  ],
-  "meta": [
-    [
-      "Company",
-      "Almanac (YC S26)"
-    ],
-    [
-      "Industry",
-      "AI · Company memory and operations"
-    ],
-    [
-      "Engagement",
-      "Project partnership from August 2026"
-    ],
-    [
-      "Scope",
-      "Scripts, storyboards, three films, launch content, web, editorial and merch"
-    ]
-  ],
-  "blocks": [
-    {
-      "id": "brief",
-      "h": "What happens to the company when the founder takes *three* days off?",
-      "p": [
-        "Almanac’s best work is often invisible. A customer gets an answer. An overdue invoice gets chased. A commitment survives the move from a Slack thread to a contract. A founder watching a software demo might understand every feature and still wonder what they could safely hand over.",
-        "So we stopped showing the model and showed the job that finished. Within a day of kickoff the first scripts were with the team. Together we merged the wiki and always-on use cases into one story, and chose motion-led text and interface over generated footage for the product cuts.",
-        "Each film had to stand alone, so the team could choose which question to answer first."
-      ],
-      "img": [
-        "assets/img/cases/almanac/cover.jpg"
-      ]
-    },
-    {
-      "id": "i-am-almanac",
-      "h": "I am Almanac: the product in the *first* person",
-      "p": [
-        "The brand film gives Almanac a voice. The script opens in a beige office running at double speed, with people copying context from one tool and pasting it into another. The narrator sets up the problem in two lines: we gave AI intelligence, and made humans carry the memory.",
-        "Then Almanac walks in and introduces itself. It works with Alex. The camera dives through his phone and the film turns into motion design: people, customers, projects, decisions and promises gathered from Slack, mail, calls and docs. It answers a question, sends the document, and flags the one incident that cannot wait.",
-        "We wrote a second pass of the voiceover to give the character more personality, then cut it back so the jokes never got ahead of the product."
-      ],
-      "img": [
-        "assets/img/cases/almanac/i-am-almanac-alex.jpg",
-        "assets/img/work/almanac-i-am-almanac-still.jpg"
-      ],
-      "video": "assets/video/work/almanac-i-am-almanac.mp4"
-    },
-    {
-      "id": "nothing-left-behind",
-      "h": "Nothing gets left behind: it *texts* first",
-      "p": [
-        "The continuity cut starts on a phone full of work apps. A meeting with Northwind is two hours away. Before Alex can finish typing a prep prompt, Almanac has sent the briefing: last call, open questions, decisions needed.",
-        "The script repeats that move at increasing speed. A calendar clash is resolved in the conversation. Slack is summarised before he opens it. The right pricing document is found before he looks. The viewer never sees a dashboard, only work arriving finished in a message thread."
-      ],
-      "img": [
-        "assets/img/cases/almanac/nothing-left-behind-notification.jpg",
-        "assets/img/work/almanac-nothing-left-behind-still.jpg"
-      ],
-      "video": "assets/video/work/almanac-nothing-left-behind.mp4"
-    },
-    {
-      "id": "take-a-week-off",
-      "h": "Take a week off: trust, shown by *timestamps*",
-      "p": [
-        "The pain is not busyness. A small team can’t stop, because stopping costs something real. So the film removes the founder and shows what didn’t break.",
-        "The script is built on timestamps. At 2:14 a.m. a customer asks about their service agreement. The paperwork holds one answer, but an earlier Slack conversation records the four-hour window the team actually promised. That discrepancy gives the scene a reason to exist. It shows why remembering the conversation matters.",
-        "On screen the story stays inside a chat. Alex tells the team he is taking the week, the replies pile up, and Almanac answers: I got you covered. His status changes to offline, back Monday. Messages, sound and music carry the story. There is no voiceover."
-      ],
-      "img": [
-        "assets/img/work/almanac-take-a-week-off-still.jpg",
-        "assets/img/cases/almanac/take-a-week-off-offline.jpg"
-      ],
-      "video": "assets/video/work/almanac-take-a-week-off.mp4"
-    },
-    {
-      "id": "launch",
-      "h": "The weeks around *Demo Day*",
-      "p": [
-        "A film needs a launch around it. We ran a content workshop with the Almanac team, then wrote daily posts for three of them on X and LinkedIn, each in a different register: stories for investors, real product screenshots, and technical breakdowns.",
-        "We wrote the captions for each film release and the script and announcement copy for Almanac’s payments partnership, and set the release plan: one founder posts the film, the others amplify it, and everyone replies in the first hours."
-      ]
-    },
-    {
-      "id": "around",
-      "h": "Hero, magazine and *merch*",
-      "p": [
-        "Alongside the three films, our work included a homepage hero rework, the S26 Wiki magazine and batch merchandise. These gave the launch a presence on the site and in the hands of the YC community."
-      ]
-    },
-    {
-      "id": "gained",
-      "h": "What Almanac gained",
-      "p": [
-        "The three-film set gave the founders different openings for different conversations. I am Almanac introduces the brand. Nothing gets left behind makes the case for continuity. Take a week off lets a founder see what trusting the product might feel like.",
-        "The first film was finished four days after kickoff and the second two days later, so the team had new work to post through the run-up to Demo Day. The brand film was completed after it."
-      ]
-    }
+  [
+   "4 days",
+   "From kickoff to the first finished film"
   ]
+ ],
+ "meta": [
+  [
+   "Company",
+   "Almanac (YC S26)"
+  ],
+  [
+   "Industry",
+   "AI · Company memory and operations"
+  ],
+  [
+   "Engagement",
+   "Project partnership from August 2026"
+  ],
+  [
+   "Scope",
+   "Scripts, storyboards, three films, launch content, web, editorial and merch"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "What happens to the company when the founder takes *three* days off?",
+   "p": [
+    "Almanac’s best work is often invisible. A customer gets an answer. An overdue invoice gets chased. A commitment survives the move from a Slack thread to a contract. A founder watching a software demo might understand every feature and still wonder what they could safely hand over.",
+    "So we stopped showing the model and showed the job that finished. Within a day of kickoff the first scripts were with the team. Together we merged the wiki and always-on use cases into one story, and chose motion-led text and interface over generated footage for the product cuts.",
+    "Each film had to stand alone, so the team could choose which question to answer first."
+   ],
+   "img": [
+    "assets/img/cases/almanac/cover.jpg"
+   ]
+  },
+  {
+   "id": "i-am-almanac",
+   "h": "I am Almanac: the product in the *first* person",
+   "p": [
+    "The brand film gives Almanac a voice. The script opens in a beige office running at double speed, with people copying context from one tool and pasting it into another. The narrator sets up the problem in two lines: we gave AI intelligence, and made humans carry the memory.",
+    "Then Almanac walks in and introduces itself. It works with Alex. The camera dives through his phone and the film turns into motion design: people, customers, projects, decisions and promises gathered from Slack, mail, calls and docs. It answers a question, sends the document, and flags the one incident that cannot wait.",
+    "We wrote a second pass of the voiceover to give the character more personality, then cut it back so the jokes never got ahead of the product."
+   ],
+   "img": [
+    "assets/img/cases/almanac/i-am-almanac-alex.jpg",
+    "assets/img/work/almanac-i-am-almanac-still.jpg"
+   ],
+   "video": "assets/video/work/almanac-i-am-almanac.mp4",
+   "project": true
+  },
+  {
+   "id": "nothing-left-behind",
+   "h": "Nothing gets left behind: it *texts* first",
+   "p": [
+    "The continuity cut starts on a phone full of work apps. A meeting with Northwind is two hours away. Before Alex can finish typing a prep prompt, Almanac has sent the briefing: last call, open questions, decisions needed.",
+    "The script repeats that move at increasing speed. A calendar clash is resolved in the conversation. Slack is summarised before he opens it. The right pricing document is found before he looks. The viewer never sees a dashboard, only work arriving finished in a message thread."
+   ],
+   "img": [
+    "assets/img/cases/almanac/nothing-left-behind-notification.jpg",
+    "assets/img/work/almanac-nothing-left-behind-still.jpg"
+   ],
+   "video": "assets/video/work/almanac-nothing-left-behind.mp4",
+   "project": true
+  },
+  {
+   "id": "take-a-week-off",
+   "h": "Take a week off: trust, shown by *timestamps*",
+   "p": [
+    "The pain is not busyness. A small team can’t stop, because stopping costs something real. So the film removes the founder and shows what didn’t break.",
+    "The script is built on timestamps. At 2:14 a.m. a customer asks about their service agreement. The paperwork holds one answer, but an earlier Slack conversation records the four-hour window the team actually promised. That discrepancy gives the scene a reason to exist. It shows why remembering the conversation matters.",
+    "On screen the story stays inside a chat. Alex tells the team he is taking the week, the replies pile up, and Almanac answers: I got you covered. His status changes to offline, back Monday. Messages, sound and music carry the story. There is no voiceover."
+   ],
+   "img": [
+    "assets/img/work/almanac-take-a-week-off-still.jpg",
+    "assets/img/cases/almanac/take-a-week-off-offline.jpg"
+   ],
+   "video": "assets/video/work/almanac-take-a-week-off.mp4",
+   "project": true
+  },
+  {
+   "id": "launch",
+   "h": "The weeks around *Demo Day*",
+   "p": [
+    "A film needs a launch around it. We ran a content workshop with the Almanac team, then wrote daily posts for three of them on X and LinkedIn, each in a different register: stories for investors, real product screenshots, and technical breakdowns.",
+    "We wrote the captions for each film release and the script and announcement copy for Almanac’s payments partnership, and set the release plan: one founder posts the film, the others amplify it, and everyone replies in the first hours."
+   ],
+   "project": true
+  },
+  {
+   "id": "around",
+   "h": "Hero, magazine and *merch*",
+   "p": [
+    "Alongside the three films, our work included a homepage hero rework, the S26 Wiki magazine and batch merchandise. These gave the launch a presence on the site and in the hands of the YC community."
+   ],
+   "project": true
+  },
+  {
+   "id": "gained",
+   "h": "What Almanac gained",
+   "p": [
+    "The three-film set gave the founders different openings for different conversations. I am Almanac introduces the brand. Nothing gets left behind makes the case for continuity. Take a week off lets a founder see what trusting the product might feel like.",
+    "The first film was finished four days after kickoff and the second two days later, so the team had new work to post through the run-up to Demo Day. The brand film was completed after it."
+   ]
+  }
+ ]
 }
