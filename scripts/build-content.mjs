@@ -43,7 +43,7 @@ const read = (dir) => readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
 });
 const rows = read(DIR);
 const events = build(rows);
-const cases = buildCases(read(CASES_DIR));
+const cases = buildCases(read(CASES_DIR), rows);
 const sizes = sizesIn('assets/img');
 writeFileSync(OUT, render(events, sizes, cases));
 console.log(`Wrote ${OUT}: ${events.length} cards (${rows.length - events.length} unpublished or skipped), ${Object.keys(cases).length} case studies, ${Object.keys(sizes).length} image sizes.`);

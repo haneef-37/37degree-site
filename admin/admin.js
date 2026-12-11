@@ -209,7 +209,7 @@
   function previewData() {
     const sizes = { ...((window.CMS && window.CMS.sizes) || {}) };
     for (const [path, u] of S.uploads) if (u.w && /\.(jpe?g|png)$/i.test(path)) sizes[path] = [u.w, u.h];
-    let json = JSON.stringify({ events: L.build(rowsNow()), cases: L.buildCases(caseRowsNow()), sizes });
+    let json = JSON.stringify({ events: L.build(rowsNow(), S.sel), cases: L.buildCases(caseRowsNow(), rowsNow(), S.sel), sizes });
     // files that aren't on the site yet are shown straight from this browser
     for (const [path, u] of S.uploads) json = json.split(path).join(u.url);
     return json;
@@ -885,7 +885,7 @@
         const m = cmsWas.match(/^window\.CMS\.sizes = (\{.*\});$/m);
         const sizes = m ? JSON.parse(m[1]) : {};
         for (const p of fresh) { const u = S.uploads.get(p); if (u.w && /\.(jpe?g|png)$/i.test(p)) sizes[p] = [u.w, u.h]; }
-        const cms = L.render(L.build(rowsNow()), inBuildOrder(sizes), L.buildCases(caseRowsNow()));
+        const cms = L.render(L.build(rowsNow()), inBuildOrder(sizes), L.buildCases(caseRowsNow(), rowsNow()));
         if (cms !== cmsWas) entries.push({ path: L.OUT, mode: '100644', type: 'blob', content: cms });
         if (!entries.length) break;
         const edited = changes.filter((f) => !orderOnly(f)), reordered = edited.length < changes.length;

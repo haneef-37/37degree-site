@@ -96,10 +96,11 @@
 
   /* ── Cards → the site's content ─────────────────────── */
   // rows: every card, each with its `file` (content/calendar/<id>.json)
-  function build(rows) {
+  // show: one unpublished card to let through all the same (the admin's preview of the piece that is open)
+  function build(rows, show) {
     const byPath = new Map(rows.map((r) => [r.file, r]));
     return rows
-      .filter((r) => r.publish)
+      .filter((r) => r.publish || (show && r.file === show))
       // by date; cards on the same day keep their "order within the day", then their name
       .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.order ?? 999) - (b.order ?? 999) || (a.name || '').localeCompare(b.name || ''))
       .map((r) => toEvent(r, byPath))
@@ -156,8 +157,10 @@
     return out;
   }
   // caseRows: every case study, each with its `file` (content/cases/<id>.json)
-  function buildCases(caseRows) {
-    return Object.fromEntries(caseRows.filter((c) => c.start && String(c.title || '').trim()).map((c) => [idOf(c.file), toCase(c)]));
+  // rows: the cards. A case study is on the site only while a published card points at it, so one can be written and kept hidden.
+  function buildCases(caseRows, rows, show) {
+    const live = rows && new Set(rows.filter((r) => r.case_study && (r.publish || (show && r.file === show))).map((r) => r.case_study));
+    return Object.fromEntries(caseRows.filter((c) => c.start && String(c.title || '').trim() && (!live || live.has(idOf(c.file)))).map((c) => [idOf(c.file), toCase(c)]));
   }
 
   // js/cms.js, to the letter
