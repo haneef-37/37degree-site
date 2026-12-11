@@ -1,0 +1,16 @@
+{
+  "name": "A name and a first *introduction*",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-08-01",
+  "end": "2026-08-01",
+  "client": "9nidhi",
+  "case_study": "9nidhi",
+  "services": [
+    "Naming",
+    "Pitch deck"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}

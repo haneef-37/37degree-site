@@ -321,7 +321,7 @@
   const PROJECTS = ALL.flatMap((ev) => {
     if (ev.type === 'case') {
       const C = CASES[ev.case];
-      return [{ ev, client: C.client, title: strip(C.title), tags: CASE_TAGS[ev.case] || [], pics: C.stack, isCase: true }];
+      return [{ ev, client: C.client, title: strip(C.title), tags: ev.services && ev.services.length ? ev.services : CASE_TAGS[ev.case] || [], pics: C.stack || [], isCase: true }];
     }
     if (ev.type !== 'project' && ev.type !== 'moment') return [];
     const clip = ev.clips && ev.clips[0];
@@ -373,6 +373,7 @@
       const v = $('video', m);
       if (v) return wallClips.observe(v);
       const img = $('img', m);
+      if (!img) return;
       const shape = () => m.classList.toggle('is-set', img.naturalHeight > img.naturalWidth * 0.8);
       img.complete && img.naturalWidth ? shape() : img.addEventListener('load', shape, { once: true });
     });

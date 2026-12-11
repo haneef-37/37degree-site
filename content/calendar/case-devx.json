@@ -1,0 +1,19 @@
+{
+  "name": "A brand for the work DevX had *grown* into",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-09-13",
+  "end": "2026-12-11",
+  "client": "DevX Labs",
+  "case_study": "devx",
+  "services": [
+    "Strategy",
+    "Branding",
+    "Website",
+    "Pitch deck",
+    "Print"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}

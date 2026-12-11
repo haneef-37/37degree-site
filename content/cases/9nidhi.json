@@ -1,0 +1,56 @@
+{
+ "title": "A name and a first *introduction*",
+ "short": "9nidhi · naming and intro deck",
+ "client": "9nidhi",
+ "lede": "For 9nidhi we worked on two things that belong together: what it is called, and the deck that introduces it.",
+ "start": "2026-08-01",
+ "end": "2026-08-01",
+ "duration": "August 2026",
+ "tags": [
+  "Naming",
+  "Pitch deck"
+ ],
+ "stack": [
+  "assets/img/cases/9nidhi/cover.jpg"
+ ],
+ "results": [],
+ "meta": [
+  [
+   "Company",
+   "9nidhi"
+  ],
+  [
+   "Engagement",
+   "Project, August 2026"
+  ],
+  [
+   "Scope",
+   "Naming, introductory deck"
+  ]
+ ],
+ "blocks": [
+  {
+   "id": "brief",
+   "h": "Naming the company and writing its first *introduction*",
+   "p": [
+    "Our commission for 9nidhi paired two decisions that are often made separately. What will the company be called, and how will someone meeting it for the first time understand what that name stands for?",
+    "The deliverables were the name and an introductory deck."
+   ]
+  },
+  {
+   "id": "deck",
+   "h": "One piece of work, not two",
+   "p": [
+    "The deck gave the name its first real context. On a cover, a name can prompt a question. On the slides that follow, the company has to answer it.",
+    "Treating them as one piece of work meant the team had both an identity to introduce and something it could put in front of another person to make that introduction."
+   ]
+  },
+  {
+   "id": "gained",
+   "h": "What 9nidhi gained",
+   "p": [
+    "A name, and a deck that explains it to someone hearing it for the first time."
+   ]
+  }
+ ]
+}

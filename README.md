@@ -101,3 +101,7 @@ editor; the right side is the real site drawn with your unpublished changes, in 
   `content/cases/<id>.json`: title, intro, client logo, dates, pictures, numbers, details and the sections of the story, each
   with its text and optional points, pictures, clip, numbers, quote, scorecard or schedule. Sections can be added,
   deleted and dragged into order. `js/data.js` keeps an old copy only as an offline fallback.
+
+### Hidden case studies
+
+A case study in `content/cases/` is on the site only while a published card in `content/calendar/` points at it (`case_study`). The twelve client case studies (`case-<client>.json`) start hidden: open one in the admin to see it in the preview, and turn on Published to put it live.

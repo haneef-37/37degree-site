@@ -1,0 +1,128 @@
+{
+  "title": "Getting artists to their *profile*",
+  "short": "Aria Music · music app for artists and fans",
+  "client": "Aria Music",
+  "lede": "Aria had more than 2,000 tracks and a signup that took about 90 seconds. We redesigned the path from first launch to an artist's first upload, then the features that let fans pay for what artists release.",
+  "start": "2026-04-03",
+  "end": "2026-05-21",
+  "duration": "7 weeks",
+  "logo": "assets/img/logos/aria.png",
+  "tags": [
+    "Product design"
+  ],
+  "stack": [
+    "assets/img/cases/aria/cover.jpg",
+    "assets/img/cases/aria/artist-setup.jpg",
+    "assets/img/cases/aria/track-visibility.jpg",
+    "assets/img/cases/aria/gifted-subs.jpg"
+  ],
+  "results": [
+    [
+      "~90s",
+      "Signup time described in the original brief"
+    ],
+    [
+      "2",
+      "Setup screens between login and music"
+    ],
+    [
+      "3",
+      "Steps to create an artist profile"
+    ]
+  ],
+  "meta": [
+    [
+      "Company",
+      "Aria Music"
+    ],
+    [
+      "Industry",
+      "Music and entertainment"
+    ],
+    [
+      "Engagement",
+      "Product design, April to May 2026"
+    ],
+    [
+      "Scope",
+      "Onboarding, artist creation, exclusives, gifted subscriptions, mobile and web"
+    ]
+  ],
+  "blocks": [
+    {
+      "id": "brief",
+      "h": "Aria had 2,000 tracks. Its artists still struggled to find their own *profiles*.",
+      "p": [
+        "Aria's project brief described steady downloads, more than 2,000 tracks and a signup that took roughly 90 seconds. Once inside, artists struggled to find their profile or understand how exclusive releases worked.",
+        "The store screenshots spoke mainly to listeners. The person Aria needed to upload music was getting a different invitation at every step.",
+        "The app was being rewritten for a release at the end of April, so the new flows had to be ready for the developers by then."
+      ]
+    },
+    {
+      "id": "signup",
+      "h": "Two screens, then *music*",
+      "p": [
+        "The signup brief set a target of two screens or fewer. In the new flow a listener logs in with email, Google or Apple, gives a name and picks the genres they like. Then they are in.",
+        "Nobody has to decide at the door whether they are a listener or an artist. Everyone enters the same way, and the artist path starts from inside the app."
+      ],
+      "img": [
+        "assets/img/cases/aria/listener-signup.jpg"
+      ]
+    },
+    {
+      "id": "artist",
+      "h": "An artist profile in *three* steps",
+      "p": [
+        "An artist profile is created from the profile tab: stage name, genre, location. The flow ends on one action, upload your first track, with the option to do it later.",
+        "An empty artist profile keeps asking for the same thing. Until there is music on it, the upload button is the loudest element on the screen."
+      ],
+      "img": [
+        "assets/img/cases/aria/artist-setup.jpg"
+      ]
+    },
+    {
+      "id": "visibility",
+      "h": "Who gets to *hear* a track",
+      "p": [
+        "Aria's team told us many artists did not realise they could upload music behind a paywall. So the important choice inside the profile became who can hear a track.",
+        "Tracks sit in folders, and each folder has a clear setting: private to the artist, invite only, subscribers only, or public. A private workspace, subscriber exclusives and public releases each have a distinct home. Fans see locked exclusives on the artist's profile with one prompt to subscribe."
+      ],
+      "img": [
+        "assets/img/cases/aria/track-visibility.jpg",
+        "assets/img/cases/aria/exclusives-fan-view.jpg"
+      ]
+    },
+    {
+      "id": "gifting",
+      "h": "Gifted subscriptions",
+      "p": [
+        "A fan can gift a subscription to a friend, or drop several on an artist's profile for anyone to claim, first come, first served. We revised the flow once after the founder's feedback.",
+        "The claim has its own moment: a card that says who gifted it and a share step built for socials."
+      ],
+      "img": [
+        "assets/img/cases/aria/gifted-subs.jpg",
+        "assets/img/cases/aria/claim-gift.jpg"
+      ]
+    },
+    {
+      "id": "handoff",
+      "h": "Handed to the developers, on mobile and web",
+      "p": [
+        "Each flow went to Aria's developers as it was finished. Onboarding was handed off first, then gifted subscriptions and exclusives. Web versions of all three followed in May."
+      ]
+    },
+    {
+      "id": "gained",
+      "h": "What Aria gained",
+      "p": [
+        "Aria has a coherent path to put in front of artists and its development team. A listing can introduce the artist experience, signup gets them to their profile, and the profile helps them decide what to release and who hears it.",
+        "The roughly 90 seconds describes the original problem. Two screens was the design target. Completed signups and first uploads are the natural measures after release."
+      ],
+      "quote": {
+        "text": "The best work I have ever gotten!",
+        "who": "Omar Alsafadi",
+        "role": "Founder, Aria Music"
+      }
+    }
+  ]
+}
