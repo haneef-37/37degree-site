@@ -1,0 +1,18 @@
+{
+  "name": "Frames for a year of Web3 *stories*",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-01-01",
+  "end": "2026-12-11",
+  "client": "Goatfish",
+  "case_study": "goatfish",
+  "services": [
+    "Branding",
+    "Website",
+    "Video",
+    "Event"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}
