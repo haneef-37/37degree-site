@@ -1,0 +1,21 @@
+{
+  "name": "One company, *four* audiences, a year of design",
+  "card": "Project",
+  "kind": "Work",
+  "date": "2026-02-09",
+  "end": "2026-12-11",
+  "client": "Deccan AI",
+  "case_study": "deccan-ai",
+  "services": [
+    "Website",
+    "Branding",
+    "Campaign",
+    "Event",
+    "Video",
+    "Motion",
+    "Print"
+  ],
+  "highlight": false,
+  "placeholder_date": false,
+  "publish": false
+}
